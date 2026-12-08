@@ -22,6 +22,26 @@
   }
   button{font-family:inherit;color:var(--ink)}
   header{width:100%;max-width:820px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;flex-wrap:wrap}
+
+  .a11y-panel{position:fixed;top:52px;right:8px;z-index:99998;width:min(250px,calc(100vw - 16px));max-height:calc(100vh - 64px);overflow:auto;background:#fff;border:2px solid #0e7490;border-radius:14px;box-shadow:0 8px 24px #0004;padding:8px;direction:rtl;font-size:14px;color:#0f172a}
+  .a11y-panel h2{margin:0 0 6px;font-size:16px}
+  .a11y-panel .g{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .a11y-panel button.opt{display:flex;width:100%;align-items:center;justify-content:center;gap:4px;margin:0;padding:6px 4px;border-radius:10px;border:2px solid #cbd5e1;background:#f8fafc;font-size:13px;font-weight:700;cursor:pointer;line-height:1.2;min-height:34px}
+  .a11y-panel button.opt[aria-pressed="true"]{background:#0e7490;color:#fff;border-color:#0e7490}
+  .a11y-panel .close{background:#fde047;border:0;border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px;cursor:pointer;margin-top:6px}
+  body.hc{background:#000!important;color:#fff!important}
+  body.hc .card,body.hc .pill,body.hc .tool,body.hc .a11y-panel,body.hc .popup,body.hc .modal{background:#000!important;color:#ffff00!important;border:2px solid #ffff00!important}
+  body.hc .card *{color:#ffff00!important;text-shadow:none!important}
+  body.hc .w{background:transparent!important}
+  body.hc .a11y-panel button.opt{background:#000;color:#ffff00;border-color:#ffff00}
+  body.hc .a11y-panel button.opt[aria-pressed="true"]{background:#ffff00;color:#000}
+  body.bold .card,body.bold .card *{font-weight:900!important}
+  body.spacing .card{letter-spacing:.06em;word-spacing:.25em;line-height:2.1!important}
+  body.spacing .card *{line-height:2.1!important}
+  body.plainfont,body.plainfont *{font-family:Arial,"Noto Sans Hebrew",sans-serif!important}
+  body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
+  body.bigfocus *:focus-visible{outline:5px solid #f97316!important;outline-offset:3px}
+  body.bigbtn button{min-height:52px;font-size:1.15em}
   .nav,.hud{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   body:not(.fit) .card{zoom:var(--z,1)}
   .coinic{width:1.15em;height:1.15em;vertical-align:-.2em}
@@ -323,10 +343,13 @@
   body.fit .row{margin-top:8px}
   body.fit header .nav{display:none}
   .card{position:relative}
-  .mbtn{position:absolute;top:44px;z-index:6;border:none;border-radius:20px;background:#fffffff0;box-shadow:0 3px 10px #0003;padding:6px 10px 4px;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;min-width:74px}
-  .mbtn .mi{font-size:34px;line-height:1.1;display:block}
-  .mbtn .mi .shop-ic{width:46px;height:43px}
-  .mbtn b{font-size:13px;font-weight:800;color:var(--sea2);line-height:1.3}
+  .mbtn{position:absolute;top:32px;z-index:6;border:none;border-radius:20px;background:#fffffff0;box-shadow:0 3px 10px #0003;padding:4px 8px 3px;display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;min-width:62px}
+  .mbtn .mi{font-size:28px;line-height:1.1;display:block}
+  .mbtn .mi .shop-ic{width:38px;height:36px}
+  .mbtn b{font-size:12px;font-weight:800;color:var(--sea2);line-height:1.3}
+  body.fit .mbtn{top:17px}
+  body.fit #toHelp{right:22px!important}
+  body.fit #toShop{left:22px!important}
   .mbtn:active{transform:scale(.96)}
   .cardwrap{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
   .sbtns{display:none;position:absolute;top:18px;z-index:6;gap:6px}
@@ -343,6 +366,7 @@
 <body>
 <header>
   <div class="nav">
+    <button class="tool" id="a11yBtn" aria-label="תפריט נגישות" aria-haspopup="dialog" title="נגישות">♿ נגישות</button>
     <button class="tool" id="homeBtn" title="תפריט">🏠</button>
     <button class="tool" id="backBtn" title="חזור לעמוד הקודם">➡️ חזור</button>
     <button class="tool" id="restartBtn" title="להתחיל את הסיפור מההתחלה">🔄 מההתחלה</button>
@@ -353,8 +377,8 @@
     <span class="pill" id="helpPill" title="עזרי הקראה" style="display:none">🔊 <span id="helps">5</span></span>
     <button class="tool" id="soundBtn" aria-pressed="true">🎵 צלילים</button>
     <button class="tool" id="nikudBtn" aria-pressed="true">נִיקּוּד: פועל</button>
-    <button class="tool" id="smaller" aria-label="אותיות קטנות יותר">א−</button>
-    <button class="tool" id="bigger" aria-label="אותיות גדולות יותר">א+</button>
+    <button class="tool" id="smaller" hidden style="display:none" aria-label="אותיות קטנות יותר">א−</button>
+    <button class="tool" id="bigger" hidden style="display:none" aria-label="אותיות גדולות יותר">א+</button>
   </div>
 </header>
 <main>
@@ -1952,8 +1976,8 @@ function menu(){
     <div class="stories">${Object.entries(STORIES).filter(([,st])=>!st.hard).map(storyCard).join("")}</div>
     ${hardUnlocked() ? `<p class="sub big-sub">🔥 ${show("סִיפּוּרִים קָשִׁים")}</p><p class="sub" style="margin-top:-8px">${show("שְׁתֵּי שׁוּרוֹת בְּכָל לְחִיצָה")}</p><div class="stories">${Object.entries(STORIES).filter(([,st])=>st.hard).map(storyCard).join("")}</div>`
       : `<div class="locked">🔒 <b>${show("סִיפּוּרִים קָשִׁים")}</b><span>${show("סַיֵּם אֶת כָּל שִׁשָּׁת הַסִּיפּוּרִים כְּדֵי לִפְתּוֹחַ שִׁשָּׁה חֲדָשִׁים")} (${easyDone()}/6)</span></div>`}
-    <button class="mbtn" id="toHelp" style="right:44px"><span class="mi">❓</span><b>${show("אֵיךְ מְשַׂחֲקִים?")}</b></button>
-    <button class="mbtn" id="toShop" style="left:44px"><span class="mi">${SHOP_ICON}</span><b>${show("חֲנוּת")}</b></button>`;
+    <button class="mbtn" id="toHelp" style="right:30px"><span class="mi">❓</span><b>${show("אֵיךְ מְשַׂחֲקִים?")}</b></button>
+    <button class="mbtn" id="toShop" style="left:30px"><span class="mi">${SHOP_ICON}</span><b>${show("חֲנוּת")}</b></button>`;
   card.querySelectorAll(".story-card").forEach(b=> b.onclick=()=>{ sfx("whoosh"); clearRun(); startStory(b.dataset.id); });
   if($("resume")) $("resume").onclick = resumeRun;
   $("toShop").onclick = ()=>{ sfx("click"); shop(); };
@@ -2409,6 +2433,36 @@ $("backBtn").onclick = ()=>{ sfx("click"); goBack(); };
 $("restartBtn").onclick = ()=>{ sfx("whoosh"); restartStory(); };
 
 applyPrefs();
+
+/* ===== נגישות ===== */
+const A11Y=[["hc","🌓 ניגודיות"],["bold","🅱️ מודגש"],["spacing","↔️ רווחים"],["plainfont","🔤 גופן פשוט"],["bigbtn","🔘 כפתורים גדולים"],["bigfocus","🔶 סימון בולט"],["noanim","⏸️ בלי תנועה"]];
+let a11y = store.get("a11y",{});
+function applyA11y(){ A11Y.forEach(([k])=>document.body.classList.toggle(k,!!a11y[k])); }
+function a11yReadAloud(){
+  try{ const c=document.querySelector(".card"); if(!c) return;
+    const t=c.cloneNode(true); t.querySelectorAll("button,.hint,svg").forEach(e=>e.remove());
+    speak(t.innerText.trim()); }catch(e){}
+}
+function openA11y(){
+  let p=document.getElementById("a11yPanel"); if(p){ p.remove(); return; }
+  p=document.createElement("div"); p.id="a11yPanel"; p.className="a11y-panel"; p.setAttribute("role","dialog"); p.setAttribute("aria-label","תפריט נגישות");
+  const draw=()=>{ p.innerHTML=`<h2>♿ נגישות</h2>
+    <div class="g"><button class="opt" id="a11yS" aria-label="אותיות קטנות">א− קטן</button><button class="opt" id="a11yB" aria-label="אותיות גדולות">א+ גדול</button>
+    ${A11Y.map(([k,l])=>`<button class="opt" data-k="${k}" aria-pressed="${!!a11y[k]}">${l}</button>`).join("")}
+    <button class="opt" id="a11yReset">↩️ איפוס</button></div>
+    <button class="close" id="a11yClose">סגירה ✖</button>`;
+    p.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ a11y[b.dataset.k]=!a11y[b.dataset.k]; store.set("a11y",a11y); applyA11y(); draw(); });
+    $("a11yS")&&0;
+    p.querySelector("#a11yS").onclick=()=>$("smaller").click();
+    p.querySelector("#a11yB").onclick=()=>$("bigger").click();
+    p.querySelector("#a11yReset").onclick=()=>{ a11y={}; store.set("a11y",a11y); fs=30; store.set("fs",fs); applyPrefs(); applyA11y(); draw(); requestAnimationFrame(fitText); };
+    p.querySelector("#a11yClose").onclick=()=>{ p.remove(); $("a11yBtn").focus(); };
+  };
+  draw(); document.body.appendChild(p); p.querySelector("#a11yClose").focus();
+}
+$("a11yBtn").onclick=openA11y;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const p=document.getElementById("a11yPanel"); if(p) p.remove(); } });
+applyA11y();
 applySound();
 try{ document.title = "ההרפתקאות של "+PLAYER.name.replace(NIKUD_RE,"")+" – משחק קריאה"; }catch(e){}
 if(store.get("profile",false)) menu(); else profileScreen(true);
