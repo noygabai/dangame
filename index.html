@@ -2138,9 +2138,11 @@ function menu(){
     <ul>
       <li>אין הרשמה, סיסמה או חשבון משתמש.</li>
       <li>אנחנו לא מבקשים ולא אוספים אימייל, טלפון, כתובת, תמונה או מיקום.</li>
-      <li>אין במשחק פרסומות, כלי סטטיסטיקה, מעקב, או קובצי עוגיות של צד שלישי.</li>
-      <li>המשחק לא שולח אלינו נתונים. אין לנו שרת שמקבל מידע משחקנים.</li>
+      <li>אין במשחק פרסומות, מעקב אחר שחקנים, או קובצי עוגיות.</li>
+      <li>המשחק לא שולח אלינו את השם, ההתקדמות או כל נתון אישי אחר.</li>
     </ul>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">ספירת ביקורים</h3>
+    <p>כדי לדעת כמה אנשים משתמשים במשחק, אנחנו משתמשים בשירות ספירה אנונימי ללא עוגיות. הוא סופר כניסות בלבד (למשל כמה ביקורים היו ביום, ומאיזו מדינה), ואינו מזהה שחקנים ואינו מקבל שם או כל פרט אישי.</p>
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">מידע שנשמר במכשיר שלכם</h3>
     <p>כדי שההתקדמות לא תלך לאיבוד, המשחק שומר בדפדפן של המכשיר (באחסון מקומי) את הפרטים האלה:</p>
     <ul>
@@ -2703,6 +2705,11 @@ applyA11y();
 applySound();
 try{ document.title = "הרפתקאות הקריאה – משחק קריאה"; }catch(e){}
 if(store.get("profile",false) && store.get("charv2",false)) menu(); else profileScreen(!store.get("profile",false));
+
+// ספירת ביקורים אנונימית (Vercel Analytics, בלי עוגיות). לא פועל בפתיחה מהמחשב
+(function(){ if(!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  const sc=document.createElement("script"); sc.defer=true; sc.src="/_vercel/insights/script.js"; document.head.appendChild(sc); })();
 
 // טיפוגרפיה: מונע מילה בודדת בשורה האחרונה (מדביק את שתי המילים האחרונות)
 (function(){
