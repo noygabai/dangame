@@ -1,9 +1,22 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<!-- © 2026 נוי גבאי. כל הזכויות שמורות. All rights reserved. -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ההרפתקאות של דן – משחק קריאה</title>
+<meta name="author" content="נוי גבאי">
+<meta name="copyright" content="© נוי גבאי. כל הזכויות שמורות.">
+<meta name="description" content="הרפתקאות הקריאה – משחק קריאה בעברית לילדים: סיפורים, דמות אישית וחנות.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="הרפתקאות הקריאה – משחק קריאה בעברית לילדים">
+<meta property="og:description" content="בוחרים דמות, קוראים סיפורים ומרוויחים מטבעות. בואו לשחק!">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og.png">
+<title>הרפתקאות הקריאה – משחק קריאה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
@@ -89,8 +102,9 @@
   .story-card{border:none;border-radius:22px;padding:16px 14px;cursor:pointer;text-align:center;color:#fff;box-shadow:0 5px 0 #0002;transition:transform .15s}
   .story-card:hover{transform:translateY(-4px) rotate(-1deg)}
   .story-card .em{font-size:58px;display:block;animation:bobk 2.6s ease-in-out infinite}
-  .story-card b{display:block;font-size:24px;margin:6px 0 2px}
-  .story-card small{display:block;font-size:16px;opacity:.95;line-height:1.5}
+  .story-card b{overflow-wrap:break-word;display:block;font-size:24px;margin:6px 0 2px}
+  .story-card .lvl{display:inline-block;margin:2px auto 4px;background:#ffffff33;border-radius:999px;padding:1px 12px;font-size:15px;font-weight:700;letter-spacing:1px}
+  .story-card small{overflow-wrap:break-word;display:block;font-size:16px;opacity:.95;line-height:1.5}
   .story-card .best{display:block;margin-top:6px;font-size:20px;letter-spacing:3px}
   .prize{display:flex;align-items:center;justify-content:center;gap:14px;background:#fef9c3;border:3px solid #facc15;border-radius:20px;padding:10px 14px;margin:8px 0;font-size:20px;line-height:1.5;flex-wrap:wrap;text-align:center}
   .prize .ic-svg{width:84px;height:56px}
@@ -357,8 +371,13 @@
   body.fit .sbtns{display:flex}
   .sbtns .tool{background:#ffffffd9;font-size:13px;padding:5px 10px;box-shadow:0 2px 6px #0003}
   .popup{position:fixed;inset:0;background:#0f172a99;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+  /* טיפוגרפיה: בלי מילה בודדת בשורה אחרונה */
+  body{text-wrap:pretty}
+  h1,h2,h3,.title,.sub,.big-sub,.pop-box p,.pop-box li,button,.tool,.pill,.desc,.story-desc,[class*="desc"],[class*="sub"]{text-wrap:balance}
   .pop-box{background:#fffdf7;border-radius:26px;padding:22px 20px;max-width:560px;width:100%;max-height:88dvh;overflow:auto;box-shadow:0 12px 40px #0006;text-align:center}
   .pop-word{font-size:clamp(44px,13vw,84px);font-weight:700;line-height:1.5;color:var(--sea2)}
+  .pop-mean{margin:12px 0 6px;background:#fef9c3;border:2px solid #fde047;border-radius:18px;padding:10px 14px;font-size:clamp(20px,5.5vw,26px);font-weight:600;line-height:1.5;color:#713f12}
+  .pop-mean .pm-e{font-size:1.3em}
   .pop-letters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl;margin:6px 0 4px}
   .pop-letters span{background:#e0f2fe;border-radius:14px;padding:4px 14px;font-size:clamp(30px,9vw,52px);font-weight:600;line-height:1.5}
 </style>
@@ -845,9 +864,9 @@ function speak(text){
     speechSynthesis.speak(u);
   }catch(e){}
 }
-function words(t){
+function words(t,plain){
   t = femMap(t);
-  return t.split(" ").map(w=>/[א-ת]/.test(w) ? `<span class="w" data-t="${esc(personalize(w))}">${show(w)}</span>` : show(w)).join(" ");
+  return t.split(" ").map(w=>/[א-ת]/.test(w) ? `<span class="w" data-t="${esc(personalize(w))}">${plain?personalize(w).replace(NIKUD_RE,""):show(w)}</span>` : show(w)).join(" ");
 }
 function toast(msg){
   document.querySelectorAll(".toast").forEach(t=>t.remove());
@@ -862,12 +881,21 @@ function popup(html){
   $("popOk").onclick = closePopup;
 }
 function closePopup(){ const m=$("popup"); if(m) m.remove(); }
+const DICT={"אנטרקטיקה": ["🧊", "יבשת קרה מאוד בקצה העולם, מכוסה בקרח"], "אוקינוסים": ["🌊", "ימים ענקיים וגדולים מאוד"], "גאוגרפיה": ["🗺️", "לימוד על מדינות, הרים, נהרות וימים"], "גלובוס": ["🌍", "כדור שמראה את כל כדור הארץ"], "יבשת": ["🌍", "חלק גדול מאוד של אדמה, כמו אפריקה"], "בדולח": ["💎", "אבן יקרה, צלולה וזוהרת"], "זכוכית": ["🪟", "חומר שקוף וקשה שאפשר לראות דרכו"], "זרקורים": ["🔦", "פנסים חזקים שמאירים את הבמה"], "מיקרופון": ["🎤", "מכשיר שמגביר את הקול"], "סאונד": ["🔊", "הקולות והצלילים"], "מיקסר": ["🥣", "מכשיר במטבח שמערבב מהר"], "קקטוס": ["🌵", "צמח עם קוצים שגדל במדבר"], "קקטוסים": ["🌵", "צמחים עם קוצים שגדלים במדבר"], "מדבר": ["🏜️", "מקום יבש וחם עם הרבה חול"], "פירמידות": ["🔺", "בניינים ענקיים ועתיקים במצרים"], "הנילוס": ["🌊", "הנהר הארוך של מצרים"], "נילוס": ["🌊", "הנהר הארוך של מצרים"], "פינגוינים": ["🐧", "ציפורים שלא עפות וגרות בקור"], "תמנון": ["🐙", "חיה בים עם שמונה זרועות"], "דולפין": ["🐬", "חיה חכמה וידידותית שחיה בים"], "סנפירים": ["🐟", "חלקים שעוזרים לדג לשחות"], "אלמוגים": ["🪸", "חיות קטנות בים שבונות שוניות צבעוניות"], "דינוזאור": ["🦖", "חיה ענקית שחיה לפני מיליוני שנים"], "אוגר": ["🐹", "חיה קטנה ופרוותית שאוהבת לרוץ בגלגל"], "דרקון": ["🐉", "חיה דמיונית ענקית שנושפת אש"], "נפוליאון": ["👑", "קיסר מפורסם של צרפת"], "קיסר": ["👑", "שליט של ארץ גדולה"], "ממלכה": ["🏰", "ארץ שמלך או מלכה שולטים בה"], "מבצר": ["🏰", "בניין חזק שמגן מפני אויבים"], "מגדל": ["🗼", "בניין גבוה וצר"], "שרביט": ["🪄", "מקל של קסם"], "כשוף": ["✨", "קסם"], "אקדמיה": ["🏫", "בית ספר מיוחד ללימודים"], "אלפן": ["🏫", "בית ספר ללימוד שפה"], "ספרנית": ["📚", "אישה שעובדת בספרייה ומסדרת ספרים"], "ספריה": ["📚", "מקום עם הרבה ספרים להשאלה"], "מוזיאון": ["🖼️", "מקום שמציגים בו דברים חשובים ויפים"], "מדריך": ["🧭", "מי שמסביר ומוביל אחרים"], "שופט": ["🧑‍⚖️", "מי שמחליט מי ניצח או מה נכון"], "שופטים": ["🧑‍⚖️", "אנשים שמחליטים מי ניצח"], "שופטת": ["🧑‍⚖️", "אישה שמחליטה מי ניצח"], "שוער": ["🧤", "שחקן שמגן על השער בכדורגל"], "מאמן": ["📣", "מי שמלמד ומכין שחקנים"], "תחרות": ["🏆", "משחק שכמה אנשים מנסים לנצח בו"], "רמפה": ["🛹", "משטח משופע שמחליקים עליו"], "סקייטבורד": ["🛹", "קרש עם גלגלים שמחליקים עליו"], "גיימר": ["🎮", "מי שאוהב לשחק משחקי מחשב"], "טריילר": ["🎬", "קטע קצר שמציג סרט או משחק חדש"], "פורטל": ["🌀", "דלת קסומה למקום אחר"], "פיקסלים": ["🟦", "נקודות קטנות שמרכיבות תמונה במסך"], "אינטרנט": ["🌐", "רשת שמחברת מחשבים בכל העולם"], "קליטה": ["📶", "היכולת של הטלפון להתחבר לרשת"], "סיסמה": ["🔑", "מילה סודית שפותחת מקום"], "מקלדת": ["⌨️", "לוח כפתורים שמקלידים בו"], "טכנאי": ["🔧", "מי שמתקן מכשירים"], "טורבו": ["🚀", "מהירות גבוהה במיוחד"], "קטיפתי": ["🧸", "רך וחלק כמו קטיפה"], "זהובה": ["🥇", "בצבע זהב"], "כבידה": ["🌍", "הכוח שמושך אותנו אל האדמה"], "חללית": ["🚀", "כלי שטס בחלל"], "מהירות": ["💨", "כמה מהר משהו זז"], "סקרנות": ["🤔", "רצון לדעת ולגלות דברים"], "בהתלהבות": ["🤩", "בשמחה גדולה"], "בזריזות": ["⚡", "במהירות"], "ביאוש": ["😞", "בהרגשה שאין תקווה"], "בגאוה": ["😌", "בהרגשה של גאווה"], "חגיגית": ["🎉", "בצורה שמחה ומיוחדת"], "מסחרר": ["😵‍💫", "משהו שגורם לראש להסתובב"], "מתכרבל": ["🧸", "מתקפל ונצמד כדי להרגיש חם"], "מצטופפים": ["🫂", "מתקרבים מאוד אחד לשני"], "מתעטף": ["🧣", "מכסה את עצמו"], "מתפלאים": ["😮", "מרגישים הפתעה גדולה"], "יתחרט": ["😔", "יצטער על משהו שעשה"], "מזנקים": ["🏃", "קופצים ורצים במהירות קדימה"], "עלולה": ["⚠️", "אולי תקרה, והיא לא טובה"], "עשרות": ["🔟", "הרבה, עשר ועוד עשר ועוד עשר"], "דיוקן": ["🖼️", "ציור או תמונה של פנים של אדם"], "זוהרת": ["✨", "מאירה ונוצצת"], "זוהרות": ["✨", "מאירות ונוצצות"], "פיצוץ": ["💥", "קול חזק ופתאומי"], "מדורה": ["🔥", "אש גדולה שמדליקים בחוץ"], "קפואים": ["🥶", "קרים כמו קרח"], "ירושלים": ["🇮🇱", "בירת ישראל"], "ישראל": ["🇮🇱", "המדינה שלנו"], "צרפת": ["🇫🇷", "מדינה באירופה שהבירה שלה פריז"], "פריז": ["🗼", "העיר הגדולה של צרפת"], "איטליה": ["🇮🇹", "מדינה באירופה בצורת מגף"], "אפריקה": ["🌍", "יבשת גדולה עם אריות ופילים"], "אנגליה": ["🇬🇧", "מדינה באירופה"], "קורסיקה": ["🏝️", "אי יפה בים התיכון"], "בבטחה": ["🛡️", "בלי סכנה"]};
+function dictLookup(w){
+  const base=w.replace(/[\u0591-\u05C7]/g,"").replace(/[^א-ת]/g,"");
+  const cand=[base];
+  let b=base; for(let i=0;i<3&&b.length>3&&"והבלמשכ".includes(b[0]);i++){ b=b.slice(1); cand.push(b); }
+  for(const c of cand){ if(DICT[c]) return DICT[c]; }
+  return null;
+}
 function bindWords(){
   card.querySelectorAll(".w").forEach(el=> el.onclick = ()=>{
     const w = el.dataset.t.replace(/[^\u05d0-\u05ea\u0591-\u05c7'"׳]/g,"");
     const parts = w.match(/[\u05d0-\u05ea][\u0591-\u05c7]*/g) || [w];
     sfx("pop"); el.classList.add("said");
-    popup(`<div class="pop-word">${w}</div><div class="pop-letters">${parts.map(x=>`<span>${x}</span>`).join("")}</div>`);
+    const dm=dictLookup(w);
+    popup(`<div class="pop-word">${w}</div><div class="pop-letters">${parts.map(x=>`<span>${x}</span>`).join("")}</div>${dm?`<div class="pop-mean"><span class="pm-e">${dm[0]}</span> ${dm[1]}</div>`:""}`);
     if(heVoice) speak(el.dataset.t);
   });
 }
@@ -956,7 +984,7 @@ const EMOJI_ART = {"🍾":"bottle","🗺️":"map","🌊":"bigwave","🏝️":"i
   "⛈️":"stormcloud","⚡":"bolt","🌴":"palm","🌳":"tree","⛰️":"cavemound","🐒":"monkey","🍌":"banana","🔑":"key","🦇":"bat","👀":"eyes",
   "💬":"speech","🐻":"bear","🧰":"chest","🔒":"lock","💎":"gem","🪙":"coin","⚽":"ball","✨":"sparkle","🌙":"crescent","🛸":"ufo","👽":"alien",
   "🌕":"moon","🏠":"house","👩":"mom","🎉":"sparkle","🌍":"earth","☄️":"comet","🔴":"redbutton","🛡️":"shield","❓":"question","⛏️":"pickaxe",
-  "🪨":"rock","🕳️":"crater","🤖":"robot","⭐":"bigstar","🦴":"skeleton","🥚":"egg","🧑‍🏫":"guide","🐣":"eggcracked","🦕":"babydino","💚":"heart",
+  "🪨":"rock","🕳️":"crater","🤖":"robot","⭐":"bigstar","🦴":"skeleton","🥚":"egg","🧑‍🏫":"guide","👩‍🎤":"maya","🧙‍♀️":"wiz","🐣":"eggcracked","🦕":"babydino","💚":"heart",
   "🍃":"leaf","🦖":"trex","🔥":"fire","📜":"note","🏆":"trophy","🛍️":"bags","🚀":"rocket","🎁":"chestopen","🌋":"volcano","💛":"crystals","🥇":"goldegg"};
 function artSvg(e, size){
   const a = ART[EMOJI_ART[e]];
@@ -1459,6 +1487,8 @@ Object.assign(ART, {
   trick:{vb:"0 0 80 50",s:`<path d="M4 40 Q40 -6 76 40" stroke="#fff" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round" fill="none" opacity=".9"/>`},
   saba:{vb:"0 0 62 132",s:person("#78716c","#e5e7eb",false,`<circle cx="24" cy="30" r="5" fill="none" stroke="#111827" stroke-width="1.6"/><circle cx="38" cy="30" r="5" fill="none" stroke="#111827" stroke-width="1.6"/><path d="M29 30h4" stroke="#111827" stroke-width="1.6"/>`)},
   yuval:{vb:"0 0 62 132",s:person("#16a34a","#111827",false,"")},
+  maya:{vb:"0 0 62 132",s:person("#7c3aed","#e879f9",true,`<path d="M14 30 Q12 12 31 10 Q50 12 48 30 Q44 20 31 19 Q18 20 14 30Z" fill="#e879f9"/><path d="M33 10 Q40 12 44 20 L40 21 Q38 15 33 13Z" fill="#38bdf8"/><path d="M22 14 L27 19 L24 20 L29 26" stroke="#facc15" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="38" r="2.2" fill="#facc15"/>`)},
+  wiz:{vb:"0 0 62 132",s:person("#6d28d9","#cbd5e1",true,`<path d="M10 20 Q31 15 52 20 Q43 16 35 5 Q32 1 30 1 Q27 5 25 8 Q20 14 10 20Z" fill="#4c1d95"/><path d="M8 20 Q31 26 54 20 Q31 15 8 20Z" fill="#7c3aed"/><circle cx="31" cy="14" r="2.2" fill="#facc15"/><path d="M12 56 L8 96 H54 L50 56Z" fill="#4c1d95" opacity=".0"/>`)},
   teacher:{vb:"0 0 62 132",s:person("#be185d","#7c2d12",true,`<circle cx="24" cy="30" r="5" fill="none" stroke="#7c2d12" stroke-width="1.6"/><circle cx="38" cy="30" r="5" fill="none" stroke="#7c2d12" stroke-width="1.6"/><path d="M29 30h4" stroke="#7c2d12" stroke-width="1.6"/>`)},
   napoleon:{vb:"0 0 62 132",s:person("#1e3a8a","#4b2e12",false,`<path d="M2 20 Q10 2 31 0 Q52 2 60 20 Q31 12 2 20Z" fill="#111827"/><path d="M2 20 Q31 12 60 20 Q31 15 2 20Z" fill="#facc15"/><circle cx="31" cy="9" r="3" fill="#ef4444"/><rect x="10" y="48" width="12" height="5" rx="2" fill="#facc15"/><rect x="40" y="48" width="12" height="5" rx="2" fill="#facc15"/><path d="M31 56 V96" stroke="#facc15" stroke-width="2"/>`)}
 });
@@ -1858,7 +1888,7 @@ STORIES.magic = { title:"סוֹד הָאֲקָדֶמְיָה לְכִשּׁוּ�
 };
 addQuizzes("magic",[{q:"אֵיךְ דָּן הִגִּיעַ אֶל הָאֲקָדֶמְיָה לְכִשּׁוּף?",options:[["דֶּרֶךְ דֶּלֶת נִסְתֶּרֶת בַּסִּפְרִיָּה 📚",1],["בְּמַטּוֹס סִילוֹן",0],["בְּתוֹךְ צוֹלֶלֶת",0]]},{q:"מָה הִשְׁאִיר עוֹף-הַחוֹל בַּיַּעַר הַמְּכֻשָּׁף? ⬇️",answers:["נוצות", "נוצה", "נוצות אור"]}]);
 
-STORIES.baking = { title:"גְּמַר הַקּוֹנְדִּיטוֹרְיָה הַגָּדוֹל", emoji:"🎂", color:"linear-gradient(135deg,#f472b6,#f59e0b)",
+STORIES.baking = { title:"גְּמַר הַקּוֹנְדִּיטוֹרְיָה", emoji:"🎂", color:"linear-gradient(135deg,#f472b6,#f59e0b)",
   blurb:"תַּחֲרוּת אֲפִיָּה מְצֻלֶּמֶת, מִיקְסֶר מְקֻלְקָל וְעוּגַת קוֹמוֹת", win:"הֵכַנְתָּ אֶת עוּגַת הַנִּצָּחוֹן!",
   start:"bk_start", order:["bk_start", "bk_mix", "bk_hand", "bk_ganache", "bk_q1", "bk_oven", "bk_temp", "bk_rack", "bk_q2", "bk_decor", "bk_q3", "bk_end"],
   scenes:{
@@ -1969,30 +1999,159 @@ function swapCard(){ card.classList.remove("swap"); void card.offsetWidth; card.
 const easyIds = () => Object.entries(STORIES).filter(([,st])=>!st.hard).map(([id])=>id);
 const easyDone = () => easyIds().filter(id=>best[id]!==undefined).length;
 const hardUnlocked = () => true;   // הסיפורים הקשים פתוחים, דן מחליט
+const LVL={treasure:1,space:1,dino:1,soccer:1,ocean:1,castle:2,skate:2,game:2,school:2,nowifi:3,geo:3,napoleon:3,concert:3,magic:3,baking:3};
+const LVL_TXT={1:["●○○","קַל · שׁוּרָה אַחַת"],2:["●●○","בֵּינוֹנִי · שְׁתֵּי שׁוּרוֹת"],3:["●●●","קָשֶׁה · בְּלִי נִיקּוּד"]};
+const LVL_PER={treasure:1,space:1,dino:1,soccer:1,ocean:1,castle:2,skate:2,game:2,school:2,nowifi:3,geo:3,napoleon:3,concert:2,magic:2,baking:2};
+Object.keys(LVL_PER).forEach(id=>{ if(STORIES[id]) STORIES[id].per=LVL_PER[id]; });
 function storyCard([id,st]){
   const b = best[id];
   return `<button class="story-card" data-id="${id}" style="background:${st.color}">
-    <span class="em">${st.emoji}</span><b>${show(st.title)}</b><small>${show(st.blurb)}</small>
+    <span class="em">${st.emoji}</span><b>${show(st.title)}</b><span class="lvl" aria-label="רמת קושי: ${LVL_TXT[LVL[id]||1][1].replace(/[\u0591-\u05C7]/g,"")}">${LVL_TXT[LVL[id]||1][0]} ${show(LVL_TXT[LVL[id]||1][1])}</span><small>${show(st.blurb)}</small>
     <span class="best">${STORIES[id].endTotal ? "🎬 "+show("סוֹפִים")+" "+endsSeen(id).size+"/"+STORIES[id].endTotal+(b===undefined?"":" · ") : ""}${b===undefined ? "" : "⭐".repeat(b)+"☆".repeat(Math.max(0,totalStars(id)-b))}</span></button>`;
+}
+
+// רצף יומי + פרס
+function dayKey(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function streakNow(){
+  const st=store.get("streak",null); if(!st) return 0;
+  const today=dayKey(), yest=dayKey(new Date(Date.now()-864e5));
+  return (st.last===today||st.last===yest) ? st.n : 0;
+}
+function streakHtml(){
+  const n=streakNow(); if(!n) return "";
+  return `<span id="streakPill" style="display:inline-block;margin-inline-start:8px;background:#ffedd5;color:#9a3412;border:2px solid #fb923c;border-radius:999px;padding:5px 12px;font-weight:800;font-size:16px">🔥 ${n}</span>`;
+}
+let streakAsked=false;
+function streakCheck(){
+  if(streakAsked||screen!=="menu") return; streakAsked=true;
+  const st=store.get("streak",null), today=dayKey(), yest=dayKey(new Date(Date.now()-864e5));
+  if(st&&st.last===today) return;
+  const n=(st&&st.last===yest) ? st.n+1 : 1;
+  const bonus=(n%7===0);
+  const coins=bonus?15:Math.min(2+n,8);
+  store.set("streak",{last:today,n:n});
+  addCoins(coins);
+  const day=((n-1)%7)+1;
+  const row=[1,2,3,4,5,6,7].map(i=>`<span style="display:inline-block;width:34px;height:34px;line-height:34px;border-radius:50%;margin:2px;font-size:18px;${i<=day?"background:#fb923c;":"background:#e5e7eb;opacity:.7;"}">${i<=day?"🔥":""}</span>`).join("");
+  popup(`<h1 class="title" style="font-size:28px">🔥 ${show(n===1?"יוֹם רִאשׁוֹן!":"רֶצֶף שֶׁל "+n+" יָמִים!")}</h1>
+    <p class="sub" style="font-size:22px">${show(bonus?"בּוֹנוּס שֶׁל שִׁבְעָה יָמִים!":"פְּרָס יוֹמִי")}<br>${show("קִבַּלְתֶּם")} ${coins} 🪙</p>
+    <div style="direction:rtl;margin:8px 0">${row}</div>
+    <p class="sub" style="font-size:17px">${show("חִזְרוּ מָחָר כְּדֵי לְהַמְשִׁיךְ אֶת הָרֶצֶף")}</p>`);
+  try{ sfx("coin"); }catch(e){}
+  const el=$("streakPill"); if(!el){ const prof=$("toProfile"); if(prof) prof.insertAdjacentHTML("afterend",streakHtml()); }
 }
 function menu(){
   screen="menu"; run=null; hud(); swapCard();
   try{ speechSynthesis.cancel(); }catch(e){}
   card.innerHTML = `
     ${stageHtml(MENU_STAGE,0,true)}
-    <h1 class="title">${show("הַהַרְפַּתְקָאוֹת שֶׁל דָּן")}</h1>
-    <div style="text-align:center;margin:-2px 0 10px"><span class="tool" id="toProfile" style="font-size:18px;padding:6px 16px;display:inline-block;cursor:default">${PLAYER.girl?"👧":"👦"} ${esc(PLAYER.name.replace(NIKUD_RE,""))}</span></div>
+    <h1 class="title" style="margin-top:14px">${show("הַרְפַּתְקָאוֹת הַקְּרִיאָה")}</h1>
+    <div style="text-align:center;margin:8px 0 22px"><span class="tool" id="toProfile" style="font-size:18px;padding:6px 16px;display:inline-block;cursor:default;background:#bae6fd;color:#0c4a6e;border:2px solid #38bdf8;box-shadow:0 3px 0 #0284c7">${PLAYER.girl?"👧":"👦"} ${show("שֶׁל")} ${esc(PLAYER.name.replace(NIKUD_RE,""))}</span>${streakHtml()}</div>
     ${resumeHtml()}
-    <p class="sub big-sub">📚 ${show("בְּחַר סִיפּוּר:")}</p>
-    <div class="stories">${Object.entries(STORIES).filter(([,st])=>!st.hard).map(storyCard).join("")}</div>
-    ${hardUnlocked() ? `<p class="sub big-sub">🔥 ${show("סִיפּוּרִים קָשִׁים")}</p><p class="sub" style="margin-top:-8px">${show("שְׁתֵּי שׁוּרוֹת בְּכָל לְחִיצָה")}</p><div class="stories">${Object.entries(STORIES).filter(([,st])=>st.hard).map(storyCard).join("")}</div>`
-      : `<div class="locked">🔒 <b>${show("סִיפּוּרִים קָשִׁים")}</b><span>${show("סַיֵּם אֶת כָּל שִׁשָּׁת הַסִּיפּוּרִים כְּדֵי לִפְתּוֹחַ שִׁשָּׁה חֲדָשִׁים")} (${easyDone()}/6)</span></div>`}
-    <div style="text-align:center;margin:18px 0 4px"><button class="tool" id="resetBtn" style="font-size:15px;padding:6px 14px">🔄 ${show("לְהַתְחִיל מֵהַתְחָלָה")}</button></div>
+    <p class="sub big-sub" style="margin-top:6px;margin-bottom:14px">📚 ${show("בְּחַר סִיפּוּר:")}</p>
+    <div class="stories">${Object.entries(STORIES).map((e,i)=>[e,i]).sort((x,y)=>((LVL[x[0][0]]||1)-(LVL[y[0][0]]||1))||(x[1]-y[1])).map(x=>storyCard(x[0])).join("")}</div>
+    <div style="text-align:center;margin:18px 0 4px"><button class="tool" id="resetBtn" style="font-size:15px;padding:6px 14px;background:#dc2626;color:#fff;border-color:#b91c1c">🔄 ${show("אִפּוּס הַמִּשְׂחָק")}</button></div>
+    <div style="text-align:center;margin:10px 0 6px;font-size:13px;opacity:.7;direction:rtl">© נוי גבאי · כל הזכויות שמורות<br><a href="#" id="lnkA11y" style="color:inherit">הצהרת נגישות</a> · <a href="#" id="lnkPriv" style="color:inherit">הצהרת פרטיות</a> · <a href="#" id="lnkTerms" style="color:inherit">תנאי שימוש</a></div>
     <button class="mbtn" id="toHelp" style="right:30px"><span class="mi">❓</span><b>${show("אֵיךְ מְשַׂחֲקִים?")}</b></button>
     <button class="mbtn" id="toShop" style="left:30px"><span class="mi">${SHOP_ICON}</span><b>${show("חֲנוּת")}</b></button>`;
   card.querySelectorAll(".story-card").forEach(b=> b.onclick=()=>{ sfx("whoosh"); clearRun(); startStory(b.dataset.id); });
   if($("resume")) $("resume").onclick = resumeRun;
   $("toShop").onclick = ()=>{ sfx("click"); shop(); };
+  const legalBox=(t,body)=>popup(`<h1 class="title" style="font-size:28px">${t}</h1><div style="text-align:right;direction:rtl;font-size:17px;line-height:1.75">${body}</div>`);
+  $("lnkA11y").onclick=e=>{ e.preventDefault(); sfx("click"); legalBox("♿ הצהרת נגישות",`<p>"הרפתקאות הקריאה" הוא משחק קריאה בעברית לילדים. אנחנו רוצים שכמה שיותר ילדים יוכלו לשחק בו בנוחות ובעצמאות, וממשיכים לשפר אותו.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">כלי נגישות במשחק</h3>
+    <p>בלחיצה על כפתור ♿ נגישות (בראש המסך) נפתח תפריט עם האפשרויות האלה:</p>
+    <ul>
+      <li><b>ניגודיות:</b> מעבר לצבעים בניגודיות גבוהה.</li>
+      <li><b>מודגש:</b> הדגשת הטקסט.</li>
+      <li><b>רווחים:</b> הגדלת הרווחים בין אותיות, מילים ושורות.</li>
+      <li><b>גופן פשוט:</b> מעבר לגופן קריא וללא עיטורים.</li>
+      <li><b>כפתורים גדולים:</b> הגדלת הכפתורים ואזורי הלחיצה.</li>
+      <li><b>סימון בולט:</b> מסגרת בולטת סביב הפריט הנבחר.</li>
+      <li><b>בלי תנועה:</b> עצירת אנימציות ותנועות.</li>
+    </ul>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">עזרים לקריאה</h3>
+    <ul>
+      <li>הגדלה והקטנה של הטקסט בכל רגע.</li>
+      <li>הצגה והסתרה של ניקוד. הניקוד עוזר לילדים שעדיין לומדים לקרוא.</li>
+      <li>לחיצה על מילה מקריאה אותה ומפרקת אותה לאותיות, לפי הקול העברי שקיים במכשיר.</li>
+      <li>אפשר לכבות את הצלילים.</li>
+      <li>כל הטקסט כתוב מימין לשמאל, ואפשר לשחק בלי לקרוא את הכול בבת אחת: הסיפור מתקדם שורה אחר שורה.</li>
+    </ul>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">התאמה למכשירים</h3>
+    <p>המשחק פועל בדפדפן בטלפון, בטאבלט ובמחשב, ללא הורדה וללא הרשמה. המסך מתאים את עצמו לגודל המכשיר.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">תקן נגישות</h3>
+    <p>אנחנו שואפים להתאים את המשחק לתקן הישראלי ת"י 5568 (הנגשת תכנים באינטרנט) ברמה AA, המבוסס על הנחיות WCAG 2.0, ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות). המשחק עדיין לא עבר בדיקת נגישות מקצועית ואין בהצהרה זו אישור לעמידה מלאה בתקן. אנחנו ממשיכים לבדוק ולתקן.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">מגבלות ידועות</h3>
+    <ul>
+      <li>לא ניתן להבטיח התאמה מלאה לכל מכשיר ודפדפן.</li>
+      <li>חלק מהאיורים והדמויות הם גרפיקה ללא תיאור טקסטואלי, ולכן קוראי מסך עשויים לא להקריא אותם.</li>
+      <li>לא כל הפעולות נבדקו בניווט מקלדת בלבד או עם קורא מסך.</li>
+      <li>הקול של הקראת המילים תלוי במכשיר. אם אין בו קול עברי, ההקראה לא תעבוד.</li>
+    </ul>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">נתקלתם בקושי? פנו לרכזת הנגישות</h3>
+    <p>נשמח לשמוע ונעשה כמיטב יכולתנו לתקן. כדאי לכתוב באיזה מכשיר ודפדפן שיחקתם ומה לא עבד, ואפשר גם לבקש את התוכן בדרך נגישה אחרת.</p>
+    <p><b>רכזת נגישות:</b> נוי גבאי<br><b>טלפון:</b> <a href="tel:0527317927">052-7317927</a><br><b>אימייל:</b> <a href="mailto:nogabai5@gmail.com">nogabai5@gmail.com</a><br><b>וואטסאפ:</b> <a href="https://wa.me/972527317927" target="_blank" rel="noopener">שליחת הודעה</a></p>
+    <p style="opacity:.7;font-size:14px">עודכן לאחרונה: 8 בדצמבר 2026.</p>`); };
+  $("lnkPriv").onclick=e=>{ e.preventDefault(); sfx("click"); legalBox("🔒 הצהרת פרטיות",`<p>הצהרה זו מסבירה איזה מידע המשחק "הרפתקאות הקריאה" שומר, איפה, ולמה. המשחק נועד לילדים, ולכן ניסינו לשמור על מינימום מידע.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">מי אחראית על המשחק</h3>
+    <p>נוי גבאי, יוצרת המשחק. פרטי הקשר בסוף ההצהרה.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">מידע שאנחנו לא אוספים</h3>
+    <ul>
+      <li>אין הרשמה, סיסמה או חשבון משתמש.</li>
+      <li>אנחנו לא מבקשים ולא אוספים אימייל, טלפון, כתובת, תמונה או מיקום.</li>
+      <li>אין במשחק פרסומות, כלי סטטיסטיקה, מעקב, או קובצי עוגיות של צד שלישי.</li>
+      <li>המשחק לא שולח אלינו נתונים. אין לנו שרת שמקבל מידע משחקנים.</li>
+    </ul>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">מידע שנשמר במכשיר שלכם</h3>
+    <p>כדי שההתקדמות לא תלך לאיבוד, המשחק שומר בדפדפן של המכשיר (באחסון מקומי) את הפרטים האלה:</p>
+    <ul>
+      <li>השם או הכינוי שהזנתם, והבחירה בן או בת.</li>
+      <li>מראה הדמות: עור, שיער, בגדים וכובעים.</li>
+      <li>מטבעות, כוכבים, פרסים, ופריטים שנקנו בחנות.</li>
+      <li>התקדמות בסיפורים וההגדרות (ניקוד, גודל טקסט, צלילים, נגישות).</li>
+      <li>תאריך הכניסה האחרונה ומספר הימים ברצף, בשביל הפרס היומי.</li>
+    </ul>
+    <p>המידע הזה נשאר במכשיר, ולא נשלח לשום מקום. מי שמשתמש באותו דפדפן באותו מכשיר יכול לראות את ההתקדמות.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">איך מוחקים</h3>
+    <p>כפתור "איפוס המשחק" בתפריט הראשי מוחק את כל המידע השמור, ויש לאשר אותו לפני המחיקה. אפשר גם לנקות את נתוני האתר בהגדרות הדפדפן.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">שירותים חיצוניים</h3>
+    <ul>
+      <li><b>Google Fonts:</b> גופני המשחק נטענים משרתי Google. בעת הטעינה Google עשויה לקבל כתובת IP ופרטי דפדפן, לפי מדיניות הפרטיות שלה.</li>
+      <li><b>הקראת מילים:</b> ההקראה מתבצעת על ידי מנוע הקול של המכשיר או הדפדפן. במכשירים מסוימים המנוע פועל דרך ספק חיצוני, ואנחנו לא שולטים בכך.</li>
+      <li><b>קישורים:</b> אם תלחצו על קישור לאימייל או לוואטסאפ, תעברו לשירות שלהם, והוא כפוף למדיניות שלו.</li>
+    </ul>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">ילדים</h3>
+    <p>המשחק מיועד לילדים. אנחנו ממליצים להזין שם פרטי או כינוי בלבד, בלי שם משפחה או פרטים מזהים, ושהורה יתלווה לילד בזמן המשחק.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">שינויים בהצהרה</h3>
+    <p>אם נשנה את הצורה שבה המשחק שומר מידע, נעדכן את ההצהרה הזאת.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">יצירת קשר</h3>
+    <p>לשאלות על פרטיות או לבקשות לגבי מידע:</p>
+    <p><a href="mailto:nogabai5@gmail.com">nogabai5@gmail.com</a> · <a href="https://wa.me/972527317927" target="_blank" rel="noopener">וואטסאפ</a><br>נוי גבאי, יוצרת המשחק.</p>
+    <p style="opacity:.7;font-size:14px">עודכן לאחרונה: 8 בדצמבר 2026.</p>`); };
+  $("lnkTerms").onclick=e=>{ e.preventDefault(); sfx("click"); legalBox("📜 תנאי שימוש",`<p>ברוכים הבאים ל"הרפתקאות הקריאה". השימוש במשחק מהווה הסכמה לתנאים האלה.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">שימוש במשחק</h3>
+    <ul>
+      <li>המשחק מיועד לשימוש אישי, לא מסחרי, ללא תשלום.</li>
+      <li>המשחק מיועד לילדים. מומלץ שהורה או מבוגר אחראי יתלווה לילד בזמן המשחק.</li>
+      <li>אין להשתמש במשחק בדרך שפוגעת בו, בפעילותו או בשחקנים אחרים, ואין לנסות לעקוף אותו או לשנות את קוד המשחק.</li>
+    </ul>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">זכויות יוצרים</h3>
+    <p>המשחק, ובכלל זה הקוד, העיצוב, הדמויות, האיורים, הסיפורים והטקסטים, הם יצירה של נוי גבאי, וכל הזכויות בהם שמורות לה. מותר לשתף את קישור המשחק. אין להעתיק, להפיץ מחדש, למכור, לפרסם או לעשות במשחק או בחלקים ממנו שימוש מסחרי, בלי אישור מראש ובכתב.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">התקדמות ונתונים</h3>
+    <p>ההתקדמות, המטבעות והפריטים נשמרים בדפדפן של המכשיר בלבד. ניקוי נתוני הדפדפן, שימוש במצב גלישה פרטית, החלפת מכשיר או לחיצה על "איפוס המשחק" עלולים למחוק אותם, ואין אפשרות לשחזר אותם. המטבעות והפריטים הם חלק מהמשחק בלבד, אין להם ערך כספי ואי אפשר להמיר אותם.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">המשחק ניתן כמו שהוא</h3>
+    <p>אנחנו משתדלים שהמשחק יהיה תקין ובטוח לילדים, אבל הוא ניתן "כמו שהוא" (as is), בלי התחייבות לזמינות רציפה, להיעדר תקלות או להתאמה למכשיר מסוים. ככל שהדין מאפשר, אין אחריות לנזק שנגרם משימוש במשחק או מחוסר היכולת להשתמש בו. הדבר אינו פוגע בזכויות שאי אפשר להתנות עליהן לפי דין.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">תוכן וקישורים חיצוניים</h3>
+    <p>תוכן הסיפורים בדיוני ונועד לבידור וללימוד קריאה. קישורים לשירותים חיצוניים, כמו אימייל או וואטסאפ, מובילים לשירותים שאינם בשליטתנו ובאחריותם בלבד.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">פרטיות ונגישות</h3>
+    <p>המידע על פרטיות ונגישות מופיע בהצהרת הפרטיות ובהצהרת הנגישות.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">שינויים והדין החל</h3>
+    <p>אפשר לעדכן את התנאים מעת לעת, והגרסה העדכנית היא זו שמופיעה במשחק. על התנאים והשימוש במשחק יחול הדין הישראלי.</p>
+    <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">יצירת קשר</h3>
+    <p>נוי גבאי · <a href="mailto:nogabai5@gmail.com">nogabai5@gmail.com</a> · <a href="https://wa.me/972527317927" target="_blank" rel="noopener">וואטסאפ</a></p>
+    <p style="opacity:.7;font-size:14px">עודכן לאחרונה: 8 בדצמבר 2026.</p>`); };
+  setTimeout(streakCheck,400);
   $("resetBtn").onclick = ()=>{ sfx("click");
     let m=document.getElementById("popup"); if(!m){ m=document.createElement("div"); m.id="popup"; document.body.appendChild(m); }
     m.className="popup";
@@ -2060,7 +2219,7 @@ function profileScreen(first){
       if(girl) swap("crown","qcrown"); else swap("qcrown","crown");
       save();
     }
-    try{ document.title = "ההרפתקאות של "+n+" – משחק קריאה"; }catch(e){}
+    try{ document.title = "הרפתקאות הקריאה – משחק קריאה"; }catch(e){}
     sfx("buy"); clearRun();
     if(!store.get("gifthat",false) && !store.get("profile_done_before",false) && eq.hat===null) giftHat(); else menu();
   };
@@ -2264,7 +2423,7 @@ function renderScene(sc, fresh){
   const done = run.lineIdx >= lines.length-1;
   const showSum = done && sc.end && run.endSummary;
   const textHtml = showSum ? endBlock() : `
-    <div class="lines">${lines.slice(0,run.lineIdx+1).map((l,i)=>`<p class="line ${i>run.lineIdx-per?"now"+(done?"":" current"):"old"}">${words(l)}</p>`).join("")}</div>
+    <div class="lines">${lines.slice(0,run.lineIdx+1).map((l,i)=>`<p class="line ${i>run.lineIdx-per?"now"+(done?"":" current"):"old"}">${words(l,LVL[run.story]===3)}</p>`).join("")}</div>
     ${!done ? `<button class="next-line" id="more">${show("הָלְאָה")} ⬇️</button>` : ""}
     ${done && sc.choices ? `<div class="choices">${sc.choices.map((c,i)=>`<button class="choice" style="animation-delay:${i*.08}s" data-to="${c.to}">${show(c.t)}${endBadge(c.to)}</button>`).join("")}</div>` : ""}
     ${done && sc.end ? `<button class="next-line" id="endNext">${show("הָלְאָה")} ➜</button>` : ""}`;
@@ -2503,8 +2662,34 @@ $("a11yBtn").onclick=openA11y;
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const p=document.getElementById("a11yPanel"); if(p) p.remove(); } });
 applyA11y();
 applySound();
-try{ document.title = "ההרפתקאות של "+PLAYER.name.replace(NIKUD_RE,"")+" – משחק קריאה"; }catch(e){}
+try{ document.title = "הרפתקאות הקריאה – משחק קריאה"; }catch(e){}
 if(store.get("profile",false)) menu(); else profileScreen(true);
+
+// טיפוגרפיה: מונע מילה בודדת בשורה האחרונה (מדביק את שתי המילים האחרונות)
+(function(){
+  const SEL="small,h1,h2,h3,p,li,b,.sub,.big-sub,.pop-box button";
+  let busy=false,pending=false;
+  function fix(){
+    busy=true;
+    try{
+      document.querySelectorAll(SEL).forEach(el=>{
+        if(el.children.length) return;
+        const t=el.firstChild; if(!t||t.nodeType!==3||el.childNodes.length!==1) return;
+        const v=t.nodeValue; if(v.length<12) return;
+        const m=v.match(/^([\s\S]*\S) (\S+)(\s*)$/); if(!m) return;
+        if(!m[1].includes(" ")) return;
+        const lw=m[1].split(" ").pop();
+        const L=x=>x.replace(/[\u0591-\u05C7]/g,"").length;
+        if(L(lw)+L(m[2])>13) return; // לא מדביקים מילים ארוכות: ימנע גלישה
+        t.nodeValue=m[1]+"\u00A0"+m[2]+m[3];
+      });
+    }catch(e){}
+    busy=false;
+  }
+  new MutationObserver(()=>{ if(busy||pending) return; pending=true; requestAnimationFrame(()=>{pending=false; fix();}); })
+    .observe(document.body,{childList:true,subtree:true});
+  fix();
+})();
 </script>
 </body>
 </html>
