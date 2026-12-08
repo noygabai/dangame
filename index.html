@@ -452,7 +452,7 @@ treasure:{
       choices:[{t:"אֲנִי מוּכָן! 💪",to:"q3"}]},
     q3:{ quiz:true, type:"text", q:"הַשְּׁאֵלָה שֶׁל הַדּוֹב: מָה הַדּוֹב אוֹהֵב לֶאֱכֹל? ⬇️", answers:["דבש","הדבש","דבש מתוק"], next:"chest"},
     chest:{ lines:(s)=>["הַדּוֹב מֵבִיא תֵּיבָה גְּדוֹלָה.","הַתֵּיבָה נְעוּלָה...",
-      s.key ? "אֲבָל יֵשׁ לְךָ מַפְתֵּחַ מֵהַקּוֹף! 🔑" : "פִּתְאוֹם הַקּוֹף מַגִּיעַ בְּרִיצָה עִם מַפְתֵּחַ! 🐒🔑"],
+      s.key ? "אֲבָל יֵשׁ לְךָ מַפְתֵּחַ מֵהַקּוֹף! 🔑" : "פִּתְאוֹם קוֹף מַגִּיעַ בְּרִיצָה עִם מַפְתֵּחַ! 🐒🔑"],
       choices:[{t:"אֶפְתַּח אֶת הַתֵּיבָה! ✨",to:"end"}]},
     end:{ end:true, lines:["בְּתוֹךְ הַתֵּיבָה יֵשׁ זָהָב וְיַהֲלוֹמִים! 💎","וְגַם כַּדּוּר רֶגֶל שֶׁל זָהָב! ⚽","כָּל הַכָּבוֹד, דָּן! מָצָאתָ אֶת הָאוֹצָר!"]}
   },
@@ -605,41 +605,46 @@ const SHOP = [
     {id:"pz_school",prize:"school",name:"כּוֹבַע שִׁיבּוֹלִים"},{id:"pz_napoleon",prize:"napoleon",name:"כּוֹבַע שֶׁל נַפּוֹלֶיאוֹן"},
     {id:"pz_concert",prize:"concert",name:"אוֹזְנִיּוֹת שֶׁל כּוֹכֶבֶת"},{id:"pz_magic",prize:"magic",name:"כּוֹבַע קוֹסְמִים מְנֻצְנָץ"},{id:"pz_baking",prize:"baking",name:"כּוֹבַע קוֹנְדִּיטוֹר"}]},
   {cat:"hairstyle", title:"תִּסְרוֹקֶת", items:[
-    {id:"short",name:"רָגִיל",price:0,only:"boy"},{id:"spiky",name:"קוֹצִים",price:10,only:"boy"},
-    {id:"curly",name:"שֵׂעָר קָצָר מְתֻלְתָּל",price:12,only:"boy"},{id:"curlyg",name:"שֵׂעָר קָצָר מְתֻלְתָּל",price:12,only:"girl"},{id:"longcurlyg",name:"שֵׂעָר אָרֹךְ מְתֻלְתָּל",price:14,only:"girl"},{id:"mohawk",name:"מוֹהָוק",price:15,only:"boy"},{id:"sidepart",name:"שֵׂעָר סָרוּק לַצַּד",price:8,only:"boy"},{id:"afro",name:"אַפְרוֹ",price:14,only:"boy"},{id:"messy",name:"שֵׂעָר פָּרוּעַ",price:8,only:"boy"},
-    {id:"long",name:"שֵׂעָר אָרֹךְ",price:0,only:"girl"},{id:"ponytail",name:"קוּקוּ",price:0,only:"girl"},{id:"braids",name:"צְמוֹת",price:6,only:"girl"},{id:"bob",name:"שֵׂעָר קָארֶה",price:0,only:"girl"},{id:"buns",name:"שְׁתֵּי קוּקִיּוֹת",price:8,only:"girl"}]},
+    {id:"short",name:"רָגִיל",price:8,only:"boy"},{id:"spiky",name:"קוֹצִים",price:8,only:"boy"},
+    {id:"curly",name:"שֵׂעָר קָצָר מְתֻלְתָּל",price:8,only:"boy"},{id:"curlyg",name:"שֵׂעָר קָצָר מְתֻלְתָּל",price:8,only:"girl"},{id:"longcurlyg",name:"שֵׂעָר אָרֹךְ מְתֻלְתָּל",price:8,only:"girl"},{id:"mohawk",name:"מוֹהָוק",price:8,only:"boy"},{id:"sidepart",name:"שֵׂעָר מְסֻרָּק לַצַּד",price:8,only:"boy"},{id:"afro",name:"אַפְרוֹ",price:8,only:"boy"},{id:"messy",name:"שֵׂעָר פָּרוּעַ",price:8,only:"boy"},
+    {id:"long",name:"שֵׂעָר אָרֹךְ",price:8,only:"girl"},{id:"ponytail",name:"קוּקוּ",price:8,only:"girl"},{id:"braids",name:"צְמוֹת",price:8,only:"girl"},{id:"bob",name:"שֵׂעָר קָארֶה",price:8,only:"girl"},{id:"buns",name:"שְׁתֵּי קוּקִיּוֹת",price:8,only:"girl"}]},
   {cat:"haircolor", title:"צֶבַע שֵׂעָר", items:[
-    {id:"hc_brown",name:"חוּם",color:"#4a2c17",price:0},{id:"hc_black",name:"שָׁחוֹר",color:"#111827",price:5},
+    {id:"hc_brown",name:"חוּם",color:"#4a2c17",price:8},{id:"hc_black",name:"שָׁחוֹר",color:"#111827",price:8},
     {id:"hc_blond",name:"בְּלוֹנְדִינִי",color:"#e6b422",price:8},{id:"hc_red",name:"גִּינְגִּ'י",color:"#c2410c",price:8},
-    {id:"hc_blue",name:"כָּחוֹל",color:"#2563eb",price:12},{id:"hc_pink",name:"וָרוֹד",color:"#ec4899",price:12},{id:"hc_white",name:"לָבָן",color:"#f5efe2",price:10}]},
+    {id:"hc_blue",name:"כָּחוֹל",color:"#2563eb",price:8},{id:"hc_pink",name:"וָרוֹד",color:"#ec4899",price:8},{id:"hc_white",name:"לָבָן",color:"#f5efe2",price:8}]},
   {cat:"shirt", title:"חוּלְצוֹת", items:[
-    {id:"orange",name:"כְּתוּמָה",color:"#f97316",price:0},
+    {id:"orange",name:"כְּתוּמָה",color:"#f97316",price:8},
     {id:"blue",name:"כְּחוּלָּה",color:"#2563eb",price:8},
     {id:"green",name:"יְרוּקָּה",color:"#16a34a",price:8},
     {id:"red",name:"אֲדוּמָּה",color:"#dc2626",price:8},
-    {id:"purple",name:"סְגוּלָּה",color:"#9333ea",price:12},
-    {id:"black",name:"שְׁחוֹרָה",color:"#1f2937",price:12}]},
+    {id:"purple",name:"סְגוּלָּה",color:"#9333ea",price:8},
+    {id:"black",name:"שְׁחוֹרָה",color:"#1f2937",price:8}]},
   {cat:"hoodie", title:"סְווֹטְשֵׁרְט", items:[
     {id:"hd_gray",name:"אָפוֹר",color:"#6b7280",price:15},{id:"hd_navy",name:"כָּחוֹל",color:"#1e3a8a",price:15},
     {id:"hd_red",name:"אָדוֹם",color:"#b91c1c",price:15},{id:"hd_green",name:"יָרוֹק",color:"#15803d",price:15},
-    {id:"hd_yellow",name:"צָהוֹב",color:"#eab308",price:18},{id:"hd_black",name:"שָׁחוֹר",color:"#111827",price:18}]},
+    {id:"hd_yellow",name:"צָהוֹב",color:"#eab308",price:15},{id:"hd_black",name:"שָׁחוֹר",color:"#111827",price:15}]},
   {cat:"num", title:"מִסְפָּר עַל הַחוּלְצָה", items:
     [1,2,3,4,5,6,7,8,9,10].map(n=>({id:"n"+n,name:"",num:n,price:n===10?0:2}))},
   {cat:"pants", title:"מִכְנָסַיִים", items:[
-    {id:"jeans",name:"גִ'ינְס",color:"#1e40af",price:0},{id:"p_black",name:"שְׁחוֹרִים",color:"#1f2937",price:6},
-    {id:"p_gray",name:"אֲפוֹרִים",color:"#6b7280",price:6},{id:"p_khaki",name:"חַאקִי",color:"#a8895a",price:8},
+    {id:"jeans",name:"גִ'ינְס",color:"#1e40af",price:0},{id:"p_black",name:"שְׁחוֹרִים",color:"#1f2937",price:8},
+    {id:"p_gray",name:"אֲפוֹרִים",color:"#6b7280",price:8},{id:"p_khaki",name:"חַאקִי",color:"#a8895a",price:8},
     {id:"p_red",name:"אֲדוּמִּים",color:"#b91c1c",price:8},{id:"p_green",name:"יְרוּקִּים",color:"#15803d",price:8},
-    {id:"p_white",name:"לְבָנִים",color:"#e5e7eb",price:10}]},
+    {id:"p_white",name:"לְבָנִים",color:"#e5e7eb",price:8}]},
   {cat:"glasses", title:"מִשְׁקָפַיִים", items:[
+    {id:"read",name:"מִשְׁקְפֵי קְרִיאָה",icon:"👓",price:8},
     {id:"sun",name:"מִשְׁקְפֵי שֶׁמֶשׁ",icon:"🕶️",price:12}]},
   {cat:"pet", title:"חַיּוֹת שֶׁהוֹלְכוֹת עִם דָּן", items:[
     {id:"dog",name:"כֶּלֶב",icon:"🐶",price:25},
     {id:"cat",name:"חָתוּל",icon:"🐱",price:25},
     {id:"parrot",name:"תּוּכִּי",icon:"🦜",price:25},
     {id:"dragon",name:"דְּרָקוֹן",icon:"🐉",price:40},
-    {id:"unicorn",name:"חַד קֶרֶן",icon:"🦄",price:40}]}
+    {id:"unicorn",name:"חַד קֶרֶן",icon:"🦄",price:40},
+    {id:"golddragon",name:"דְּרָקוֹן הַזָּהָב",icon:"🐉",price:100}]}
 ];
-const itemHas = it => it.prize ? (best[it.prize]!==undefined && best[it.prize]>=totalStars(it.prize)) : (owned.includes(it.id)||it.price===0);
+// בכל קטגוריה: מהזול ליקר
+SHOP.forEach(c=>{ if(!c.items.some(i=>i.prize)) c.items.sort((x,y)=>(x.price||0)-(y.price||0)); });
+const HAIR_IDS = new Set(SHOP.filter(c=>c.cat==="hairstyle"||c.cat==="haircolor"||c.cat==="shirt").flatMap(c=>c.items.map(i=>i.id)));
+const itemHas = it => it.prize ? (best[it.prize]!==undefined && best[it.prize]>=totalStars(it.prize)) : (owned.includes(it.id)||(it.price===0 && !HAIR_IDS.has(it.id)));
 const itemById = id => { for(const c of SHOP) for(const it of c.items) if(it.id===id) return {...it,cat:it.kind||c.cat}; return null; };
 
 // =====================================================================
@@ -653,8 +658,10 @@ let nikud  = store.get("nikud", true);
 const COIN=`<svg class="coinic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#f59e0b"/><circle cx="16" cy="16" r="13" fill="#facc15" stroke="#b45309" stroke-width="1.5"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fde68a" stroke-width="1.4"/><path d="M8 7a10 10 0 0 1 9-3" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/><text x="16" y="21.5" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial,sans-serif" fill="#92400e">₪</text></svg>`;
 let fs     = store.get("fs", 30);
 let wallet = store.get("wallet", 0);
-let owned  = store.get("owned", ["orange"]);
+let owned  = store.get("owned", []);
 let eq     = Object.assign({hat:null, shirt:"orange", glasses:null, pet:null, hairstyle:"short", haircolor:"hc_brown", hoodie:null, pants:"jeans", num:"n10"}, store.get("eq", {}));
+// מי ששיחק לפני כן: הסגנון והצבע שכבר לבשו נשארים שלהם, השאר בחנות
+(function(){ if(!store.get("profile",false)) return; let ch=false; [eq.hairstyle,eq.haircolor,eq.shirt].forEach(id=>{ if(id && HAIR_IDS.has(id) && !owned.includes(id)){ owned.push(id); ch=true; } }); if(ch) try{ store.set("owned",owned); }catch(e){} })();
 let best   = store.get("best", {});
 const save = ()=>{ store.set("wallet",wallet); store.set("owned",owned); store.set("eq",eq); store.set("best",best); };
 
@@ -1101,6 +1108,8 @@ const CLOUD = `<svg viewBox="0 0 120 60" style="width:100%;height:auto;display:b
 // =====================================================================
 //  הדמות של דן – ציור מפורט, כובעים, משקפיים וחיות
 // =====================================================================
+const SHIRTS=SHOP.find(c=>c.cat==="shirt").items;
+const EYES=[["#3b2412","חום"],["#2563eb","כחול"],["#16a34a","ירוק"],["#a16207","דבש"],["#64748b","אפור"],["#111827","שחור"]];
 const SKINS={s1:["#fde0c8","#efb894"],s2:["#f5c9a3","#e8a87c"],s3:["#e0ac7e","#c98a5a"],s4:["#c68642","#a96a2f"],s5:["#8d5524","#6f3f17"],s6:["#5c3a21","#442612"]};
 let SKIN="#f5c9a3", SKIN_D="#e8a87c";
 const applySkin = id => { const k=SKINS[id]||SKINS.s2; SKIN=k[0]; SKIN_D=k[1]; };
@@ -1171,6 +1180,7 @@ Object.assign(HATS, {
   pz_napoleon:`<path d="M4 34 Q18 -6 50 -2 Q82 -6 96 34 Q50 12 4 34Z" fill="#111827" stroke="#facc15" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 10 Q50 -2 66 10" stroke="#facc15" stroke-width="2" fill="none"/><circle cx="50" cy="12" r="6" fill="#dc2626" stroke="#f8fafc" stroke-width="2.5"/><circle cx="50" cy="12" r="2.2" fill="#2563eb"/>`,
 });
 const GLASSES = {
+  read:`<path d="M33 45 L25 42 M67 45 L75 42" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="46.5" r="7.2" fill="#bae6fd" fill-opacity=".25" stroke="#7c2d12" stroke-width="2.4"/><circle cx="60" cy="46.5" r="7.2" fill="#bae6fd" fill-opacity=".25" stroke="#7c2d12" stroke-width="2.4"/><path d="M47.2 45 Q50 42.5 52.8 45" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M35 43 q3 -2 6 -1" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>`,
   sun:`<path d="M30 45 L24 42 M70 45 L76 42" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/><rect x="31" y="40" width="16" height="11" rx="4" fill="#111827"/><rect x="53" y="40" width="16" height="11" rx="4" fill="#111827"/><path d="M47 44 h6" stroke="#111827" stroke-width="2.5"/><path d="M34 43 l5 0 M56 43 l5 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`
 };
 const PETS = {
@@ -1181,6 +1191,7 @@ const PETS = {
   cat:{vb:"0 0 70 62",s:`<path class="wag" d="M14 50 Q0 46 4 30 Q8 22 14 26" stroke="#f97316" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="46" rx="16" ry="13" fill="#fb923c"/><path d="M22 40 q4 -3 8 0 M24 48 q4 -3 8 0" stroke="#ea580c" stroke-width="2" fill="none"/><ellipse cx="22" cy="58" rx="6" ry="3.5" fill="#fb923c"/><ellipse cx="38" cy="58" rx="6" ry="3.5" fill="#fb923c"/><polygon points="36,16 38,2 46,12" fill="#fb923c"/><polygon points="58,12 64,2 64,18" fill="#fb923c"/><polygon points="39,13 40,6 44,11" fill="#fda4af"/><circle cx="50" cy="24" r="15" fill="#fb923c"/><ellipse cx="44" cy="23" rx="2.6" ry="3.4" fill="#14532d"/><ellipse cx="56" cy="23" rx="2.6" ry="3.4" fill="#14532d"/><path d="M48 29 l2 2 l2 -2Z" fill="#f472b6"/><path d="M47 33 q3 2 6 0" stroke="#7c2d12" stroke-width="1.5" fill="none"/><path d="M40 30 h-9 M40 32 l-8 3 M60 30 h9 M60 32 l8 3" stroke="#fff" stroke-width="1.2"/>`},
   parrot:{vb:"0 0 60 70",s:`<path d="M22 50 L14 68 L22 64 L26 68 L28 52Z" fill="#2563eb"/><path d="M26 54 L22 68 L30 64Z" fill="#facc15"/><ellipse cx="30" cy="40" rx="13" ry="17" fill="#ef4444"/><path d="M20 34 Q12 46 22 58 Q28 50 26 36Z" fill="#2563eb"/><path d="M22 40 Q16 48 22 56" stroke="#facc15" stroke-width="3" fill="none"/><circle cx="34" cy="18" r="12" fill="#ef4444"/><circle cx="36" cy="16" r="5.5" fill="#fff"/><circle cx="37" cy="16" r="2.6" fill="#1f2937"/><path d="M44 14 Q54 16 50 28 Q46 24 42 24Z" fill="#fde68a"/><path d="M42 24 Q46 24 48 28 Q44 28 42 26Z" fill="#1f2937"/><path d="M26 58 v6 M34 58 v6" stroke="#78716c" stroke-width="2.5" stroke-linecap="round"/>`},
   dragon:{vb:"0 0 76 66",s:`<path class="flap" d="M30 30 Q18 6 4 10 Q12 16 8 22 Q16 22 14 30 Q22 28 30 36Z" fill="#a78bfa"/><path d="M18 46 Q4 50 2 40 Q8 44 14 40" stroke="#7c3aed" stroke-width="5" fill="none" stroke-linecap="round"/><polygon points="0,38 6,36 3,44" fill="#f472b6"/><ellipse cx="32" cy="44" rx="16" ry="13" fill="#8b5cf6"/><ellipse cx="34" cy="48" rx="9" ry="8" fill="#ddd6fe"/><rect x="22" y="52" width="7" height="11" rx="3" fill="#7c3aed"/><rect x="36" y="52" width="7" height="11" rx="3" fill="#7c3aed"/><path class="flap" d="M36 30 Q46 6 62 8 Q54 14 58 20 Q50 20 52 28 Q44 26 38 36Z" fill="#c4b5fd"/><circle cx="52" cy="28" r="13" fill="#8b5cf6"/><ellipse cx="61" cy="33" rx="9" ry="6" fill="#8b5cf6"/><polygon points="44,18 42,8 50,16" fill="#f472b6"/><polygon points="54,16 56,6 60,16" fill="#f472b6"/><circle cx="54" cy="25" r="3" fill="#fff"/><circle cx="55" cy="25" r="1.7" fill="#1f2937"/><circle cx="66" cy="31" r="1.3" fill="#4c1d95"/><path d="M58 37 q4 2 8 -1" stroke="#4c1d95" stroke-width="1.5" fill="none"/><path class="puff" d="M70 32 q6 -2 6 2 q2 4 -4 4" fill="#fb923c" opacity=".85"/>`},
+  golddragon:{vb:"0 0 76 66",s:`<path class="flap" d="M30 30 Q18 6 4 10 Q12 16 8 22 Q16 22 14 30 Q22 28 30 36Z" fill="#fcd34d"/><path d="M18 46 Q4 50 2 40 Q8 44 14 40" stroke="#d97706" stroke-width="5" fill="none" stroke-linecap="round"/><polygon points="0,38 6,36 3,44" fill="#f59e0b"/><ellipse cx="32" cy="44" rx="16" ry="13" fill="#fbbf24"/><ellipse cx="34" cy="48" rx="9" ry="8" fill="#fef3c7"/><rect x="22" y="52" width="7" height="11" rx="3" fill="#d97706"/><rect x="36" y="52" width="7" height="11" rx="3" fill="#d97706"/><path class="flap" d="M36 30 Q46 6 62 8 Q54 14 58 20 Q50 20 52 28 Q44 26 38 36Z" fill="#fde68a"/><circle cx="52" cy="28" r="13" fill="#fbbf24"/><ellipse cx="61" cy="33" rx="9" ry="6" fill="#fbbf24"/><polygon points="44,18 42,8 50,16" fill="#f59e0b"/><polygon points="54,16 56,6 60,16" fill="#f59e0b"/><circle cx="54" cy="25" r="3" fill="#fff"/><circle cx="55" cy="25" r="1.7" fill="#1f2937"/><circle cx="66" cy="31" r="1.3" fill="#92400e"/><path d="M58 37 q4 2 8 -1" stroke="#92400e" stroke-width="1.5" fill="none"/><path class="puff" d="M70 32 q6 -2 6 2 q2 4 -4 4" fill="#fb923c" opacity=".85"/><path d="M10 10 L12 15 L17 16 L12 18 L10 23 L8 18 L3 16 L8 15Z" fill="#fff" opacity=".9"/><path d="M68 8 L69 11 L72 12 L69 13 L68 16 L67 13 L64 12 L67 11Z" fill="#fff" opacity=".9"/>`},
   unicorn:{vb:"0 0 74 66",s:`<path d="M14 34 Q2 36 4 50 Q8 42 14 44 Q8 50 12 58 Q16 46 20 44Z" fill="#c084fc"/><path d="M12 40 Q8 46 10 52" stroke="#f472b6" stroke-width="3" fill="none"/><ellipse cx="32" cy="40" rx="20" ry="13" fill="#fff" stroke="#e5e7eb" stroke-width="1.5"/><rect x="18" y="48" width="7" height="15" rx="3" fill="#fff" stroke="#e5e7eb"/><rect x="38" y="48" width="7" height="15" rx="3" fill="#fff" stroke="#e5e7eb"/><rect x="18" y="59" width="7" height="4" fill="#a78bfa"/><rect x="38" y="59" width="7" height="4" fill="#a78bfa"/><path d="M44 34 Q46 18 54 12 L66 22 Q62 30 54 38Z" fill="#fff" stroke="#e5e7eb" stroke-width="1.5"/><ellipse cx="62" cy="24" rx="10" ry="8" fill="#fff" stroke="#e5e7eb" stroke-width="1.5"/><polygon points="58,12 64,0 63,15" fill="#facc15" stroke="#eab308"/><path d="M52 12 Q44 18 46 30" stroke="#f472b6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 12 Q48 20 50 32" stroke="#60a5fa" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M48 14 Q40 22 42 32" stroke="#facc15" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="62" cy="21" r="2.4" fill="#1f2937"/><ellipse cx="68" cy="27" rx="3" ry="2" fill="#fbcfe8"/>`}
 };
 const THINK_SVG = `<svg viewBox="0 0 64 58" style="width:100%;height:auto;display:block;overflow:visible"><circle cx="52" cy="54" r="3.5" fill="#fff"/><circle cx="46" cy="45" r="5.5" fill="#fff"/><path d="M10 26 Q4 12 18 8 Q24 0 36 4 Q48 0 54 10 Q64 14 58 26 Q60 38 46 38 Q38 44 28 38 Q12 40 10 26Z" fill="#fff" stroke="#e2e8f0" stroke-width="2"/><text x="33" y="30" font-size="22" font-weight="800" text-anchor="middle" fill="#7c3aed" font-family="sans-serif">?</text></svg>`;
@@ -1225,7 +1236,7 @@ function heroSvg(){
   ${hairSvg}
   <path d="M35 38 Q40 35 45 37 M55 37 Q60 35 65 38" stroke="${HAIR}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
   <g class="eyes"><ellipse cx="40" cy="46" rx="4.6" ry="5.2" fill="#fff"/><ellipse cx="60" cy="46" rx="4.6" ry="5.2" fill="#fff"/>
-    <circle cx="41" cy="47" r="3" fill="#3b2412"/><circle cx="61" cy="47" r="3" fill="#3b2412"/>
+    <circle cx="41" cy="47" r="3" fill="${eq.eyes||"#3b2412"}"/><circle cx="61" cy="47" r="3" fill="${eq.eyes||"#3b2412"}"/>
     <circle cx="42" cy="45.8" r="1.1" fill="#fff"/><circle cx="62" cy="45.8" r="1.1" fill="#fff"/>${PLAYER.girl?`<path d="M35 43 Q33 41 31.5 41.5 M36.5 41.5 Q35.5 39.5 34 39.5 M65 43 Q67 41 68.5 41.5 M63.5 41.5 Q64.5 39.5 66 39.5" stroke="${HAIR}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:""}</g>
   <path d="M50 50 q3 4 -1 6" stroke="#d4956b" stroke-width="2" fill="none" stroke-linecap="round"/>
   <circle cx="33" cy="55" r="4.2" fill="#fb7185" opacity=".35"/><circle cx="67" cy="55" r="4.2" fill="#fb7185" opacity=".35"/>
@@ -2218,6 +2229,12 @@ function profileScreen(first){
     <div id="pavatar" style="text-align:center"></div>
     <p class="sub" style="margin:8px 0 4px">${show("צֶבַע עוֹר:")}</p>
     <div id="pskin" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
+    <p class="sub" style="margin:8px 0 4px">${show("צֶבַע חוּלְצָה:")}</p>
+    <div id="pshirt" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
+    <p class="sub" style="margin:8px 0 4px">${show("מִשְׁקָפַיִים:")}</p>
+    <div id="pglass" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
+    <p class="sub" style="margin:8px 0 4px">${show("צֶבַע עֵינַיִם:")}</p>
+    <div id="peye" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
     <p class="sub" style="margin:8px 0 4px">${show("צֶבַע שֵׂעָר:")}</p>
     <div id="pcol" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
     <p class="sub" style="margin:8px 0 4px">${show("תִּסְרוֹקֶת לְהַתְחָלָה:")}</p>
@@ -2225,18 +2242,24 @@ function profileScreen(first){
     <button class="next-line" id="pgo">${show("יָאלְלָה, מַתְחִילִים!")} ▶</button>`;
   const HAIRS = SHOP.find(c=>c.cat==="hairstyle").items;
   const COLS = SHOP.find(c=>c.cat==="haircolor").items;
-  let ssel = eq.skin && SKINS[eq.skin] ? eq.skin : "s2", hsel = eq.hairstyle, csel = eq.haircolor;
+  let ssel = eq.skin && SKINS[eq.skin] ? eq.skin : "s2", hsel = eq.hairstyle, csel = eq.haircolor, esel = eq.eyes||EYES[0][0], gsel = eq.glasses==="read" ? "read" : "", shsel = eq.shirt && SHIRTS.some(x=>x.id===eq.shirt) ? eq.shirt : "orange";
   const okHair = (id,g)=>{ const it=HAIRS.find(h=>h.id===id); return it && (!it.only || (it.only==="girl")===g); };
   const paint = ()=>{
     $("gBoy").style.outline = girl ? "none" : "5px solid #fde047";
     $("gGirl").style.outline = girl ? "5px solid #fde047" : "none";
     if(!okHair(hsel,girl)) hsel = girl ? "long" : "short";
-    const prev = PLAYER.girl, hs = eq.hairstyle, ps=eq.skin, pc=eq.haircolor; PLAYER.girl = girl; eq.hairstyle = hsel; eq.haircolor = csel; applySkin(ssel);
+    const prev = PLAYER.girl, hs = eq.hairstyle, ps=eq.skin, pc=eq.haircolor, pe=eq.eyes, psh=eq.shirt, phd=eq.hoodie, pg=eq.glasses; if(gsel!==undefined && (gsel==="read" || eq.glasses==="read")) eq.glasses = gsel||null; eq.shirt = shsel; eq.hoodie = null; PLAYER.girl = girl; eq.hairstyle = hsel; eq.haircolor = csel; eq.eyes = esel; applySkin(ssel);
     $("pavatar").innerHTML = `<div class="hero" style="position:relative;left:auto;bottom:auto;display:inline-block;width:92px;height:156px">${heroSvg()}</div>`;
     $("phair").innerHTML = HAIRS.filter(h=>okHair(h.id,girl)).map(h=>`<button class="item ${h.id===hsel?"on":""}" data-h="${h.id}" style="width:84px;padding:6px 4px">${shopPic(h)}<span class="nm" style="font-size:13px">${show(h.name)}</span></button>`).join("");
     $("pskin").innerHTML = Object.entries(SKINS).map(([id,c])=>`<button data-s="${id}" aria-label="צבע עור" style="width:38px;height:38px;border-radius:50%;border:4px solid ${id===ssel?"#16a34a":"#fff"};background:${c[0]};box-shadow:0 2px 6px #0003;cursor:pointer"></button>`).join("");
     $("pcol").innerHTML = COLS.map(c=>`<button data-c="${c.id}" aria-label="${esc(c.name.replace(NIKUD_RE,""))}" style="width:38px;height:38px;border-radius:50%;border:4px solid ${c.id===csel?"#16a34a":"#fff"};background:${c.color};box-shadow:0 2px 6px #0003;cursor:pointer"></button>`).join("");
-    PLAYER.girl = prev; eq.hairstyle = hs; eq.haircolor = pc; applySkin(ps);
+    PLAYER.girl = prev; eq.hairstyle = hs; eq.haircolor = pc; eq.eyes = pe; eq.shirt = psh; eq.hoodie = phd; eq.glasses = pg; applySkin(ps);
+    $("pglass").innerHTML = [["","בלי משקפיים"],["read","משקפי קריאה"]].map(([g,n])=>`<button data-g="${g}" aria-label="${n}" style="min-width:86px;height:46px;border-radius:23px;border:4px solid ${g===gsel?"#16a34a":"#fff"};background:#fff;box-shadow:0 2px 6px #0003;cursor:pointer;font-weight:700;font-size:16px;font-family:inherit">${g?"👓 "+show("קְרִיאָה"):"✕ "+show("בְּלִי")}</button>`).join("");
+    $("pglass").querySelectorAll("button").forEach(b=>b.onclick=()=>{ gsel=b.dataset.g; sfx("click"); paint(); });
+    $("pshirt").innerHTML = SHIRTS.map(x=>`<button data-sh="${x.id}" aria-label="${esc(x.name.replace(NIKUD_RE,""))}" style="width:38px;height:38px;border-radius:50%;border:4px solid ${x.id===shsel?"#16a34a":"#fff"};background:${x.color};box-shadow:0 2px 6px #0003;cursor:pointer"></button>`).join("");
+    $("pshirt").querySelectorAll("button").forEach(b=>b.onclick=()=>{ shsel=b.dataset.sh; sfx("click"); paint(); });
+    $("peye").innerHTML = EYES.map(([c,n])=>`<button data-e="${c}" aria-label="${n}" style="width:38px;height:38px;border-radius:50%;border:4px solid ${c===esel?"#16a34a":"#fff"};background:radial-gradient(circle at 50% 50%,#111 0 22%,${c} 24% 100%);box-shadow:0 2px 6px #0003;cursor:pointer"></button>`).join("");
+    $("peye").querySelectorAll("button").forEach(b=>b.onclick=()=>{ esel=b.dataset.e; sfx("click"); paint(); });
     $("phair").querySelectorAll("button").forEach(b=>b.onclick=()=>{ hsel=b.dataset.h; sfx("click"); paint(); });
     $("pcol").querySelectorAll("button").forEach(b=>b.onclick=()=>{ csel=b.dataset.c; sfx("click"); paint(); });
     $("pskin").querySelectorAll("button").forEach(b=>b.onclick=()=>{ ssel=b.dataset.s; sfx("click"); paint(); });
@@ -2249,12 +2272,13 @@ function profileScreen(first){
     if(!n){ toast(show("אֶפְשָׁר לִכְתֹּב שֵׁם?")); return; }
     const changedGender = girl !== PLAYER.girl;
     PLAYER = { name: n, girl };
-    eq.hairstyle = hsel; eq.haircolor = csel; eq.skin = ssel; applySkin(ssel); { const ci=COLS.find(c=>c.id===csel); if(ci && ci.price>0 && !owned.includes(csel)) owned.push(csel);  const hi=HAIRS.find(h=>h.id===hsel); if(hi && hi.price>0 && !owned.includes(hsel)) owned.push(hsel); save(); }
+    eq.hairstyle = hsel; eq.haircolor = csel; eq.eyes = esel; eq.skin = ssel; eq.shirt = shsel; if(gsel==="read"){ eq.glasses="read"; if(!owned.includes("read")) owned.push("read"); } else if(eq.glasses==="read"){ eq.glasses=null; } if(!owned.includes(shsel)) owned.push(shsel); applySkin(ssel); { const ci=COLS.find(c=>c.id===csel); if(ci && !owned.includes(csel)) owned.push(csel);  const hi=HAIRS.find(h=>h.id===hsel); if(hi && !owned.includes(hsel)) owned.push(hsel); save(); }
     store.set("name",n); store.set("girl",girl); store.set("profile",true); store.set("charv2",true);
     if(changedGender){
       const GH=["long","ponytail","braids","bob","buns","curlyg","longcurlyg"], BH=["spiky","mohawk","sidepart","afro","curly","messy"];
       if(girl && (BH.includes(eq.hairstyle) || eq.hairstyle==="short")) eq.hairstyle="long";
       if(!girl && GH.includes(eq.hairstyle)) eq.hairstyle="short";
+      if(!owned.includes(eq.hairstyle)) owned.push(eq.hairstyle);
       const swap=(a,b)=>{ if(owned.includes(a) && !owned.includes(b)) owned.push(b); if(eq.hat===a) eq.hat=b; };
       if(girl) swap("crown","qcrown"); else swap("qcrown","crown");
       save();
