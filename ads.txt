@@ -1,3 +1,1 @@
-# ads.txt – למלא רק אחרי שגוגל מאשרת את חשבון ה-AdSense.
-# מחליפים את pub-XXXXXXXXXXXXXXXX במספר המפרסם שלך (מופיע ב-AdSense) ומוחקים שורה זו וזו שמעל.
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-3305757661163348, DIRECT, f08c47fec0942fa0
