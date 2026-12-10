@@ -533,7 +533,6 @@ body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;ma
       <h1 class="title">הרפתקאות הקריאה</h1>
       <p class="l-sub">משחק קריאה בעברית לילדים</p>
       <div class="l-heroes" aria-hidden="true"><span data-hero="boy"></span><span data-hero="girl"></span></div>
-      <div class="l-cta"><button class="next-line" id="landGo" style="font-size:26px">יאללה, מתחילים! ▶</button></div>
       <div id="landBack" style="display:none"></div>
     </div>
     <p class="l-lead">סיפורי הרפתקאות אינטראקטיביים בעברית, עם ניקוד, שאלות הבנה ופרסים. הילד קורא, בוחר איך הסיפור ימשיך, ומרוויח כוכבים ומטבעות.</p>
@@ -566,6 +565,8 @@ body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;ma
       <div class="l-card" style="background:linear-gradient(135deg,#f472b6,#f59e0b)"><span class="lart" data-a="cake"></span><b>גמר הקונדיטוריה</b><small>תחרות אפייה מצולמת, מיקסר מקולקל ועוגת קומות</small></div>
       <div class="l-card" style="background:linear-gradient(135deg,#1e3a8a,#b91c1c)"><span class="lart" data-a="train"></span><b>תעלומת היהלום ברכבת</b><small>יהלום כחול נעלם במנהרה, ורק 15 דקות למצוא אותו</small></div>
     </div>
+
+    <div class="l-cta" style="text-align:center;margin:18px 0"><button class="next-line" id="landGo" style="font-size:26px">יאללה, מתחילים! ▶</button></div>
 
     <h2>מה עוזר לילדים לקרוא?</h2>
     <ul>
@@ -2538,7 +2539,7 @@ function landingScreen(fromMenu){
   screen="landing"; run=null; hud(); swapCard();
   card.innerHTML = LANDING_HTML; paintLanding();
   const first = !(store.get("profile",false) && store.get("charv2",false));
-  $("landGo").onclick = ()=>{ sfx("click"); if(first) profileScreen(true); else menu(); };
+  $("landGo").onclick = ()=>{ sfx("click"); if(first) profileScreen(true); else if(window.landNext){ const f=window.landNext; window.landNext=null; f(); } else menu(); };
   $("landFb").onclick = ()=>{ sfx("click"); feedbackScreen(first?"land":"menu"); };
   if(!first){ $("landGo").textContent="חזרה למשחק ▶"; }
 }
@@ -3311,9 +3312,16 @@ applyA11y();
 applySound();
 try{ document.title = "הרפתקאות הקריאה – משחק קריאה"; }catch(e){}
 (function boot(){
-  const pl=Prof.list(); let chosen=false; try{ chosen=sessionStorage.getItem("danG_chosen")==="1"; }catch(e){}
+  const pl=Prof.list(); let chosen=false; try{ chosen=sessionStorage.getItem("danG_chosen")==="1"; sessionStorage.removeItem("danG_chosen"); }catch(e){}   // הבחירה תקפה לטעינה אחת בלבד
   const hasData=store.get("profile",false) && store.get("charv2",false);
   if(pl.length>0 && !pl.some(x=>x.id===PROF_ID) && !hasData && !chosen){ switchProfile(pl[0].id); return; }  // פרופיל חדש שלא הושלם: חוזרים לראשון
+  let landSeen=false; try{ landSeen=localStorage.getItem("danG_landSeen")==="1"; }catch(e){}
+  if(!landSeen && (hasData||pl.length>0) && !chosen){   // שחקנים קיימים רואים פעם אחת את דף הנחיתה
+    try{ localStorage.setItem("danG_landSeen","1"); }catch(e){}
+    window.landNext = pl.length>=2 ? pickerScreen : null;
+    landingScreen(); return;
+  }
+  try{ localStorage.setItem("danG_landSeen","1"); }catch(e){}
   if(pl.length>=2 && !chosen){ pickerScreen(); return; }
   if(hasData){ if(hasData && pl.length===0) Prof.upsert(); menu(); return; }
   if(pl.length===0) landingScreen(); else profileScreen(true);
