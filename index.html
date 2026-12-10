@@ -485,6 +485,18 @@ body.fit #card>.topBack{display:none}
   .tool:hover,.topBack button:hover,.pk-card:hover,.l-card:hover,.choice:hover,.story-card:hover,.stories>*:hover,.shop-item:hover,.item:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 18px rgba(0,0,0,.22)}
   .tool,.topBack button,.pk-card,.l-card,.choice,.stories>*,.shop-item,.item{transition:transform .15s ease,box-shadow .15s ease}
 }
+.prizeWon{flex-wrap:nowrap;gap:16px;max-width:420px;margin:10px auto}
+.prizeWon .ic-svg{width:92px;height:62px;flex:none}
+.prizeWon .pw-txt{text-align:center}
+.prizeWon .next-line{margin:6px 0 0;font-size:19px;padding:6px 22px}
+body.fit .stars-row{font-size:26px;margin:0}
+body.fit .prizeWon{margin:6px auto;padding:6px 12px;gap:12px}
+body.fit .prizeWon .ic-svg{width:64px;height:44px}
+body.fit .prizeWon .pw-txt{font-size:16px;line-height:1.35}
+body.fit .prizeWon .next-line{font-size:16px;padding:3px 18px;margin-top:4px}
+body.fit .endIc{font-size:26px;padding:4px 0}
+body.fit .endIc svg{width:30px;height:30px}
+body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;margin:2px 0}
 .endIc{flex:1 1 0;max-width:110px;margin:0;padding:8px 0;font-size:34px;line-height:1.2}
 .endIc .ic-svg,.endIc svg{width:38px;height:38px;vertical-align:middle}
 .endLink{font:inherit;font-size:17px;font-weight:700;color:#155e75;background:none;border:0;border-bottom:2px solid currentColor;padding:4px 2px;cursor:pointer}
@@ -3042,7 +3054,7 @@ function prizeHtml(){
   const pz = SHOP.flatMap(c=>c.items).find(i=>i.prize===run.story);
   if(pz && run.stars < totalStars(run.story)) return `<div class="prize" style="background:#f1f5f9;border-color:#cbd5e1"><div style="font-size:38px">🔒</div><div><b>${show("הַפְּרִיט הַסּוֹדִי נִשְׁאַר נָעוּל")}</b><br>${show("כְּדֵי לְקַבֵּל אוֹתוֹ צָרִיךְ "+totalStars(run.story)+" כּוֹכָבִים. הִשְׁגַּנוּ "+run.stars+" – אֶפְשָׁר לְנַסּוֹת שׁוּב!")}</div></div>`;
   if(!pz) return "";
-  return `<div class="prize" style="flex-direction:column;gap:6px;padding:14px 16px;margin:14px auto;max-width:360px">${shopPic(pz)}<div><b>🏆 ${show("קִיבַּלְתָּ פְּרָס מְיוּחָד!")}</b><br>${show(pz.name)}</div><button class="next-line" id="wearPrize" style="margin:6px 0 0">${show("אֶלְבַּשׁ!")}</button></div>`;
+  return `<div class="prize prizeWon">${shopPic(pz)}<div class="pw-txt"><b>🏆 ${show("קִיבַּלְתָּ פְּרָס מְיוּחָד!")}</b><br>${show(pz.name)}<br><button class="next-line" id="wearPrize">${show("אֶלְבַּשׁ!")}</button></div></div>`;
 }
 const totalStars = id => Object.values(STORIES[id].scenes).filter(x=>x.quiz).length;
 /* ---- פרסומת עם פרס (הדמיה בלבד – עדיין בלי קוד פרסום אמיתי) ---- */
@@ -3086,15 +3098,15 @@ function endBlock(){
     <div class="stars-row">${full}</div>
     ${endingHtml()}
     ${prizeHtml()}
-    <p class="line" style="text-align:center">${show("דָּן, " + S().win)}</p>
+    <p class="line winLine" style="text-align:center">${show("דָּן, " + S().win)}</p>
     <p class="hint">${show("בַּסִּיפּוּר הַזֶּה הִרְוַוחְתָּ")} ${run.earned} ${COIN} · ${show("בַּאַרְנָק יֵשׁ לְךָ")} ${wallet} ${COIN}</p>
     ${adRewardsHtml()}
-    <div class="row" style="flex-wrap:nowrap;gap:18px;justify-content:center;margin:22px 0 10px">
+    <div class="row" style="flex-wrap:nowrap;gap:18px;justify-content:center;margin:14px 0 6px">
       <button class="next-line endIc" id="other" aria-label="${show("סִיפּוּר אַחֵר")}" title="${show("סִיפּוּר אַחֵר")}">📚</button>
       <button class="next-line endIc" id="again" aria-label="${show("שׁוּב")}" title="${show("שׁוּב")}" style="background:#0e7490;box-shadow:0 4px 0 #164e63">🔁</button>
       <button class="next-line endIc" id="toShop2" aria-label="${show("לַחֲנוּת")}" title="${show("לַחֲנוּת")}" style="background:#db2777;box-shadow:0 4px 0 #9d174d">${SHOP_ICON}</button>
     </div>
-    <div class="row" style="gap:6px 22px;justify-content:center;margin-top:16px">
+    <div class="row" style="gap:6px 22px;justify-content:center;margin-top:8px">
       <button id="endFb" class="endLink">${show("מַה דַּעְתְּכֶם?")}</button>
       ${nikud ? `<button id="hard" class="endLink">${show("בְּלִי נִיקּוּד")}</button>` : ""}
     </div>`;
