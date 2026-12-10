@@ -313,6 +313,7 @@
   .hero svg{width:100%;height:100%;overflow:visible;animation:breathe 3s ease-in-out infinite;transform-origin:50% 100%}
   @keyframes breathe{50%{transform:scaleY(1.02)}}
   .hero .boat,.hero .water,.hero .helmet{display:none}
+  .playerbar .boat,.playerbar .water,.playerbar .helmet{display:none}
   .leg{transform-origin:50px 120px}
   .hero.enter .leg-l{animation:step .3s ease-in-out 3 alternate}
   .hero.enter .leg-r{animation:step .3s ease-in-out 3 alternate-reverse}
@@ -2217,18 +2218,18 @@ STORIES.baking = { title:"גְּמַר הַקּוֹנְדִּיטוֹרְיָה"
     bk_end:END(["הַשּׁוֹפֶטֶת רוֹנִית מַכְרִיזָה: הַמְּנַצְּחִים שֶׁל גְּמָר הַקּוֹנְדִּיטוֹרְיָה הֵם דָּן וְנוֹעָה מֵעֶמְדָּה מִסְפַּר 1!", "קוֹנְפֵטִי נוֹפֵל מִתִּקְרַת הָאֻלְפָּן, וּשְׁנֵיכֶם מְקַבְּלִים אֶת הַגָּבִיעַ בְּגַאֲוָה עֲנָקִית! 🏆", "הַרְפַּתְקָה מְתוּקָה שֶׁהִסְתַּיְּמָה בְּנִצָּחוֹן!"]),
   },
   stages:{ 
-    bk_start:hs("kitchen","wave",[["👩‍🍳",2,8,74,"bob",0],["⏱️",16,40,52,"bob"],["🎂",30,12,56,"bob"]],[["🥄",46,14,44,"bob"]]),
-    bk_mix:hs("kitchen","scared",[["👩‍🍳",2,8,74,"bob",0],["🥣",16,12,60,"bob"]],[["💨",32,50,40,"spark"],["🌀",44,16,48,"spin"]]),
-    bk_hand:hs("kitchen","happy",[["👩‍🍳",2,8,74,"bob",0],["🥣",16,12,62,"bob"]],[["☁️",34,56,44,"float"],["✨",46,44,34,"spark"]]),
-    bk_ganache:hs("kitchen","happy",[["👩‍🍳",2,8,74,"bob",0],["🥣",16,12,62,"bob"]],[["🔌",34,14,50,"bob"],["✨",46,56,34,"spark"]]),
-    bk_q1:hq("kitchen","think",[["👩‍🍳",2,8,74,"bob",0],["⏱️",26,14,64,"bob"]]),
-    bk_oven:hs("kitchen","scared",[["👩‍🍳",2,8,74,"bob",0],["🔥",16,16,60,"bob"]],[["🌡️",34,14,56,"bob"],["🎂",46,12,52,"bob"]]),
-    bk_temp:hs("kitchen","happy",[["👩‍🍳",2,8,74,"bob",0],["🌡️",16,12,62,"bob"]],[["🎂",34,14,56,"bob"],["✨",46,56,34,"spark"]]),
-    bk_rack:hs("kitchen","happy",[["👩‍🍳",2,8,74,"bob",0],["🧤",16,14,58,"bob"]],[["🎂",34,14,56,"bob"],["✨",46,56,34,"spark"]]),
-    bk_q2:hq("kitchen","think",[["👩‍🍳",2,8,74,"bob",0],["🥣",26,12,64,"bob"]]),
-    bk_decor:hs("kitchen","happy",[["👩‍🍳",2,8,74,"bob",0],["🎂",18,12,76,"bob"]],[["🍓",38,60,38,"spark"],["⭐",46,44,34,"spark"],["🔔",30,70,30,"spark"]]),
-    bk_q3:hq("kitchen","think",[["👩‍🍳",2,8,74,"bob",0],["🎂",26,12,70,"bob"]]),
-    bk_end:hs("kitchen","happy",[["👩‍🍳",2,8,74,"bob",0],["🏆",18,14,72,"bob"]],[["🎂",36,12,56,"bob"],["🎉",46,60,36,"spark"],["✨",30,70,30,"spark"]])
+    bk_start:hs("kitchen","wave",[["👩‍🍳",2,8,56,"bob",0],["⏱️",16,40,52,"bob"],["🎂",30,12,56,"bob"]],[["🥄",46,14,44,"bob"]]),
+    bk_mix:hs("kitchen","scared",[["👩‍🍳",2,8,56,"bob",0],["🥣",16,12,60,"bob"]],[["💨",32,50,40,"spark"],["🌀",44,16,48,"spin"]]),
+    bk_hand:hs("kitchen","happy",[["👩‍🍳",2,8,56,"bob",0],["🥣",16,12,62,"bob"]],[["☁️",34,56,44,"float"],["✨",46,44,34,"spark"]]),
+    bk_ganache:hs("kitchen","happy",[["👩‍🍳",2,8,56,"bob",0],["🥣",16,12,62,"bob"]],[["🔌",34,14,50,"bob"],["✨",46,56,34,"spark"]]),
+    bk_q1:hq("kitchen","think",[["👩‍🍳",2,8,56,"bob",0],["⏱️",26,14,64,"bob"]]),
+    bk_oven:hs("kitchen","scared",[["👩‍🍳",2,8,56,"bob",0],["🔥",16,16,60,"bob"]],[["🌡️",34,14,56,"bob"],["🎂",46,12,52,"bob"]]),
+    bk_temp:hs("kitchen","happy",[["👩‍🍳",2,8,56,"bob",0],["🌡️",16,12,62,"bob"]],[["🎂",34,14,56,"bob"],["✨",46,56,34,"spark"]]),
+    bk_rack:hs("kitchen","happy",[["👩‍🍳",2,8,56,"bob",0],["🧤",16,14,58,"bob"]],[["🎂",34,14,56,"bob"],["✨",46,56,34,"spark"]]),
+    bk_q2:hq("kitchen","think",[["👩‍🍳",2,8,56,"bob",0],["🥣",26,12,64,"bob"]]),
+    bk_decor:hs("kitchen","happy",[["👩‍🍳",2,8,56,"bob",0],["🎂",18,12,76,"bob"]],[["🍓",38,60,38,"spark"],["⭐",46,44,34,"spark"],["🔔",30,70,30,"spark"]]),
+    bk_q3:hq("kitchen","think",[["👩‍🍳",2,8,56,"bob",0],["🎂",26,12,70,"bob"]]),
+    bk_end:hs("kitchen","happy",[["👩‍🍳",2,8,56,"bob",0],["🏆",18,14,72,"bob"]],[["🎂",36,12,56,"bob"],["🎉",46,60,36,"spark"],["✨",30,70,30,"spark"]])
    }
 };
 addQuizzes("baking",[{q:"אֵיזוֹ עוּגָה הָיוּ צְרִיכִים לְהָכִין בַּגְּמָר?",options:[["עוּגַת קוֹמוֹת חֲגִיגִית 🎂",1],["פִּיצָה עִם זֵיתִים",0],["סָלָט יְרָקוֹת",0]]},{q:"כַּמָּה קוֹמוֹת הָיוּ לָעוּגָה שֶׁהֵם הֵכִינוּ? ⬇️",answers:["שתיים","שתי קומות","שתי","שניים","2"]}]);
@@ -2395,6 +2396,7 @@ function menu(){
   screen="menu"; run=null; hud(); swapCard();
   try{ speechSynthesis.cancel(); }catch(e){}
   card.innerHTML = `
+    <div class="playerbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:8px 12px;background:#fff;border-radius:14px;border:2px solid #e5d9c3;direction:rtl"><div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:56px;height:56px;border-radius:12px;background:#fce7f3;overflow:hidden;flex:none">${heroSvg().replace(/viewBox="[^"]*"/,'viewBox="6 6 88 88"').replace(/<svg /,'<svg style="width:100%;height:100%;display:block" ')}</div><b style="font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${PLAYER.name}</b></div><button class="tool" id="swBtn" style="font-size:15px;font-weight:800;padding:8px 14px;border-radius:10px;background:#dcfce7;color:#14532d;border:3px solid #86efac;flex:none">👥 החלפת שחקן</button></div>
     ${stageHtml(MENU_STAGE,0,true)}
     <h1 class="title" style="margin-top:14px">${show("הַרְפַּתְקָאוֹת הַקְּרִיאָה")}</h1>
     <div style="text-align:center;margin:8px 0 22px"><span class="tool" id="toProfile" style="font-size:18px;padding:6px 16px;display:inline-block;cursor:default;background:#bae6fd;color:#0c4a6e;border:2px solid #38bdf8;box-shadow:0 3px 0 #0284c7">${PLAYER.girl?"👧":"👦"} ${show("שֶׁל")} ${esc(PLAYER.name.replace(NIKUD_RE,""))}</span>${streakHtml()}</div>
@@ -2403,11 +2405,11 @@ function menu(){
     <div class="stories">${Object.entries(STORIES).map((e,i)=>[e,i]).sort((x,y)=>((LVL[x[0][0]]||1)-(LVL[y[0][0]]||1))||(x[1]-y[1])).map(x=>storyCard(x[0])).join("")}</div>
     <hr style="border:0;border-top:2px dashed #e5d9c3;margin:26px 0 16px">
     ${DONATE_URL?`<div style="text-align:center;margin:0 0 16px"><a href="${DONATE_URL}" target="_blank" rel="noopener" class="tool donate-btn" style="display:inline-block;text-decoration:none;font-size:17px;font-weight:700;padding:9px 20px;background:linear-gradient(135deg,#ff7eb3,#ff9a3c);color:#fff;border:2px solid #fff;box-shadow:0 4px 14px rgba(255,122,60,.55)">💛 אהבתם את המשחק? אפשר לתמוך בנו</a></div>`:""}
-    <div class="row" style="gap:8px;justify-content:center;align-items:stretch;margin:0 0 16px;flex-wrap:nowrap"><button class="tool" id="lnkAbout" style="font-size:15px;font-weight:800;padding:10px 6px;flex:1 1 0;min-width:0;line-height:1.2;background:#e0f2fe;color:#0c4a6e;border:3px solid #38bdf8;box-shadow:0 4px 0 #0ea5e9" aria-label="על המשחק ושאלות נפוצות">על המשחק</button><button class="tool" id="swBtn" style="font-size:15px;font-weight:800;padding:10px 6px;flex:1 1 0;min-width:0;line-height:1.2;background:#dcfce7;color:#14532d;border:3px solid #86efac">👥 החלפת שחקן</button><button class="tool" id="fbBtn" style="font-size:15px;font-weight:800;padding:10px 6px;flex:1 1 0;min-width:0;line-height:1.2;background:#ede9fe;color:#4c1d95;border:3px solid #c4b5fd" aria-label="ספרו לנו מה דעתכם">✉️ מה דעתכם?</button></div>
+    <div class="row" style="gap:8px;justify-content:center;align-items:stretch;margin:0 0 16px;flex-wrap:nowrap"><button class="tool" id="lnkAbout" style="font-size:15px;font-weight:800;padding:10px 6px;flex:1 1 0;min-width:0;line-height:1.2;background:#e0f2fe;color:#0c4a6e;border:3px solid #38bdf8;box-shadow:0 4px 0 #0ea5e9" aria-label="על המשחק ושאלות נפוצות">על המשחק</button><button class="tool" id="fbBtn" style="font-size:15px;font-weight:800;padding:10px 6px;flex:1 1 0;min-width:0;line-height:1.2;background:#ede9fe;color:#4c1d95;border:3px solid #c4b5fd" aria-label="ספרו לנו מה דעתכם">✉️ מה דעתכם?</button></div>
     <div style="text-align:center;margin:0 0 6px;font-size:13px;opacity:.7;direction:rtl">© נוי גבאי · כל הזכויות שמורות<br><a href="#" id="lnkA11y" style="color:inherit">הצהרת נגישות</a> · <a href="privacy.html" id="lnkPriv" style="color:inherit">הצהרת פרטיות</a> · <a href="#" id="lnkTerms" style="color:inherit">תנאי שימוש</a></div>
     <div style="text-align:center;margin:10px 0 4px"><button class="tool" id="resetBtn" style="font-size:13px;padding:4px 12px;background:transparent;color:#b91c1c;border:1px solid #fca5a5;opacity:.85">🔄 ${show("אִפּוּס הַמִּשְׂחָק")}</button></div>
-    <button class="mbtn" id="toHelp" style="right:30px"><span class="mi">❓</span><b>${show("אֵיךְ מְשַׂחֲקִים?")}</b></button>
-    <button class="mbtn" id="toShop" style="left:30px"><span class="mi">${SHOP_ICON}</span><b>${show("חֲנוּת")}</b></button>`;
+    <button class="mbtn" id="toHelp" style="right:30px;top:117px"><span class="mi">❓</span><b>${show("אֵיךְ מְשַׂחֲקִים?")}</b></button>
+    <button class="mbtn" id="toShop" style="left:30px;top:117px"><span class="mi">${SHOP_ICON}</span><b>${show("חֲנוּת")}</b></button>`;
   card.querySelectorAll(".story-card").forEach(b=> b.onclick=()=>{ sfx("whoosh"); clearRun(); startStory(b.dataset.id); });
   if($("resume")) $("resume").onclick = resumeRun;
   $("toShop").onclick = ()=>{ sfx("click"); shop(); };
@@ -2956,9 +2958,8 @@ function goTo(id, opts={}){
 
 function goBack(){
   if(screen!=="story"){ menu(); return; }
-  // מדלגים על שאלות שכבר נענו
-  let prev = run.hist.pop();
-  while(prev && S().scenes[prev].quiz && run.answered.has(prev)) prev = run.hist.pop();
+  // חוזרים תמיד לשלב הקודם (גם לשאלה שכבר נענתה)
+  const prev = run.hist.pop();
   if(!prev){ menu(); return; }
   goTo(prev, {back:true});
 }
