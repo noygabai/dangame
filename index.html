@@ -92,6 +92,58 @@
   .feedback{text-align:center;font-size:24px;font-weight:800;min-height:36px;margin-top:12px}
   .feedback.ok{color:var(--ok)} .feedback.bad{color:var(--bad)}
   .hint{text-align:center;color:#64748b;font-size:16px;margin-top:10px;line-height:1.7}
+  .landing{text-align:right;font-size:19px;line-height:1.75;color:#134e4a}
+  .landing h2{font-family:"Fredoka","Noto Sans Hebrew",sans-serif;font-size:28px;color:var(--sea2);margin:26px 0 8px}
+  .landing .l-lead{font-size:21px;text-align:center;margin:6px 0 10px}
+  .landing ul,.landing ol{padding-inline-start:26px;margin:6px 0}
+  .landing li{margin:4px 0}
+  .landing .l-stories li{margin:3px 0}
+  .landing details{background:#ecfeff;border:2px solid #a5f3fc;border-radius:14px;padding:8px 14px;margin:8px 0}
+  .landing summary{cursor:pointer;font-weight:700;font-size:20px}
+  .landing details p{margin:6px 0 2px}
+  .landing a{color:#0369a1}
+  .landing{max-width:720px;margin-inline:auto;text-wrap:wrap}
+  .landing *{text-wrap:wrap}
+  .landing h1.title,.landing .sub,.landing .l-lead{text-wrap:balance}
+  .landing p,.landing li,.landing summary,.landing details p,.landing h2{text-align:right!important}
+  .landing .l-card b,.landing .l-card small,.landing .l-sub,.landing .l-steps li,.landing .l-steps b,.landing .l-steps small{text-align:center!important}
+  .landing .l-lead,.landing .l-foot,.landing .sub,.landing h1.title{text-align:center!important}
+  .landing .next-line{display:inline-block!important;margin:0!important}
+  .landing .l-stories,.landing .l-steps,.landing ul{list-style-position:outside}
+  .l-hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#38bdf8 0%,#818cf8 55%,#e879f9 100%);border-radius:26px;padding:20px 10px 18px;text-align:center;color:#fff;box-shadow:0 8px 22px #6366f155}
+  .landing .l-hero h1.title{color:#fff;text-shadow:0 3px 0 #4338ca88;margin:0 0 2px;position:relative}
+  .l-sub{font-size:22px;margin:0 0 6px;position:relative;text-align:center!important;font-weight:700}
+  .l-heroes{display:flex;justify-content:center;align-items:flex-end;gap:10px;position:relative;margin:6px 0}
+  .l-heroes .hero,.l-steps .hero{position:relative!important;left:auto!important;bottom:auto!important;display:inline-block}
+  .l-heroes .hero{width:104px;height:176px}
+  .l-cta{position:relative;margin-top:4px}
+  .lfloat{position:absolute;width:46px;opacity:.95;animation:lfloat 4.5s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0003)}
+  .lfloat svg{width:100%!important}
+  .lfloat.f1{top:12px;right:8px}.lfloat.f2{top:16px;left:8px;animation-delay:.6s}.lfloat.f3{top:150px;right:10px;animation-delay:1.1s;width:36px}.lfloat.f4{top:140px;left:6px;animation-delay:1.7s;width:52px}.lfloat.f5{bottom:70px;right:10px;animation-delay:2.2s;width:34px}.lfloat.f6{bottom:64px;left:8px;animation-delay:.3s;width:50px}
+  @keyframes lfloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+  @media (prefers-reduced-motion:reduce){.lfloat{animation:none}}
+  @media (max-width:699px){.lfloat.f1,.lfloat.f2{display:none}}
+  .landing .l-lead{margin-top:16px}
+  .l-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+  .l-badges span{background:#e0f2fe;color:#075985;border:2px solid #7dd3fc;border-radius:999px;padding:5px 14px;font-weight:700;font-size:16px}
+  .landing ol.l-steps{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .l-steps li{position:relative;background:#f0f9ff;border:2px solid #bae6fd;border-radius:20px;padding:12px 10px 12px;text-align:center!important;margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .l-steps .lart{height:76px;display:flex;align-items:flex-end;justify-content:center}
+  .l-steps .lart svg{width:62px!important}
+  .l-steps .lart .hero{width:44px;height:74px}
+  .l-steps .n{position:absolute;top:8px;right:8px;background:#0e7490;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+  .l-steps b{font-size:19px}
+  .l-steps small{font-size:15px;line-height:1.4;opacity:.85;text-align:center!important}
+  .l-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0}
+  .l-card{border-radius:20px;padding:12px 10px 14px;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 #0003}
+  .l-card .lart{height:72px;display:flex;align-items:flex-end;justify-content:center}
+  .l-card .lart svg{width:70px!important;max-height:72px;filter:drop-shadow(0 3px 3px #0004)}
+  .l-card b{font-size:18px;line-height:1.25;text-align:center}
+  .l-card small{font-size:14px;line-height:1.35;opacity:.92;text-align:center}
+  @media (min-width:700px){.l-grid{grid-template-columns:repeat(3,1fr)}.l-heroes .hero{width:120px;height:204px}.lfloat{width:64px}.lfloat.f3{width:50px;top:130px}.lfloat.f4{top:210px}.lfloat.f4{width:70px}.lfloat.f5{width:46px}.lfloat.f6{width:68px}.landing ol.l-steps{grid-template-columns:repeat(4,1fr)}}
+  .fb-in{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:12px 14px;margin:10px 0;border:3px solid #c9c0ec;border-radius:16px;background:#fff;color:#134e4a}
+  .landing .l-hero .next-line{margin:0}
+  .landing .l-foot{text-align:center;font-size:14px;opacity:.75;margin-top:18px}
   h1.title{font-family:"Fredoka","Noto Sans Hebrew",sans-serif;text-align:center;font-size:46px;color:var(--sea2);margin:0 0 4px}
   .sub{text-align:center;font-size:24px;margin:0 0 16px}
   .big-sub{font-size:36px;font-weight:800;color:var(--sea2);margin:18px 0 14px}
@@ -416,7 +468,79 @@
   <div class="progress" id="progress"><div id="bar" style="width:0%"></div></div>
   <div class="cardwrap">
     <div class="sbtns r" id="sbR"></div><div class="sbtns l" id="sbL"></div>
-    <div class="card" id="card"></div>
+    <div class="card" id="card"><div class="landing" dir="rtl">
+    <div class="l-hero">
+      <span class="lfloat f1" data-a="chest"></span><span class="lfloat f2" data-a="rocket"></span><span class="lfloat f3" data-a="bigstar"></span><span class="lfloat f4" data-a="trex"></span><span class="lfloat f5" data-a="coin"></span><span class="lfloat f6" data-a="dragonbig"></span>
+      <h1 class="title">הרפתקאות הקריאה</h1>
+      <p class="l-sub">משחק קריאה בעברית לילדים</p>
+      <div class="l-heroes" aria-hidden="true"><span data-hero="boy"></span><span data-hero="girl"></span></div>
+      <div class="l-cta"><button class="next-line" id="landGo" style="font-size:26px">יאללה, מתחילים! ▶</button></div>
+      <div id="landBack" style="display:none"></div>
+    </div>
+    <p class="l-lead">סיפורי הרפתקאות אינטראקטיביים בעברית, עם ניקוד, שאלות הבנה ופרסים. הילד קורא, בוחר איך הסיפור ימשיך, ומרוויח כוכבים ומטבעות.</p>
+    <div class="l-badges"><span>14 הרפתקאות</span><span>שני סופים בכל סיפור</span><span>חינם</span><span>בלי הרשמה</span></div>
+
+    <h2>איך משחקים?</h2>
+    <ol class="l-steps">
+      <li><span class="lart" data-hero="boy" data-small="1"></span><span class="n">1</span><b>בוחרים שם ודמות</b><small>צבעי עור, שיער ובגדים</small></li>
+      <li><span class="lart" data-a="books"></span><span class="n">2</span><b>קוראים סיפור</b><small>כמה שורות בכל פעם, ובוחרים מה הגיבור יעשה</small></li>
+      <li><span class="lart" data-a="bigstar"></span><span class="n">3</span><b>עונים על שאלות</b><small>ומרוויחים עד חמישה כוכבים</small></li>
+      <li><span class="lart" data-a="bags"></span><span class="n">4</span><b>קונים בחנות</b><small>בגדים, כובעים וחיות מחמד לדמות</small></li>
+    </ol>
+
+    <h2>הסיפורים במשחק</h2>
+    <p>14 הרפתקאות, מסיפורים קלים להתחלה ועד סיפורים מאתגרים יותר:</p>
+    <div class="l-grid">
+      <div class="l-card" style="background:linear-gradient(135deg,#0ea5e9,#0e7490)"><span class="lart" data-a="island"></span><b>האי של האוצר</b><small>מפה, דולפין ואוצר של זהב</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#6366f1,#1e1b4b)"><span class="lart" data-a="rocket"></span><b>מסע לחלל</b><small>חייזר ירוק, ירח ורובוט שומר</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#22c55e,#166534)"><span class="lart" data-a="trex"></span><b>ארץ הדינוזאורים</b><small>ביצה מסתורית, דינוזאור קטן והר של אש</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#22c55e,#1d4ed8)"><span class="lart" data-a="ball"></span><b>הגמר הגדול</b><small>שוער במשחק הכי חשוב</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#a855f7,#6d28d9)"><span class="lart" data-a="dragonbig"></span><b>מערת הדרקון</b><small>מבצר עתיק, אבן-קרח קסומה ודרקון על ההר</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#06b6d4,#0c4a6e)"><span class="lart" data-a="octopus"></span><b>מתחת לים</b><small>צב זקן, תמנון תקוע ופנינה</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#f97316,#be123c)"><span class="lart" data-a="skate"></span><b>הסקייטבורד</b><small>טריק אחד, הרבה נפילות ותחרות</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#6b7280,#111827)"><span class="lart" data-a="nowifi"></span><b>אין קליטה</b><small>הדינוזאור מהמחשב מושך פנימה</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#0ea5e9,#16a34a)"><span class="lart" data-a="globe"></span><b>מסע סביב העולם</b><small>גלובוס קסום וטיסה בין יבשות</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#22c55e,#0369a1)"><span class="lart" data-a="hamster"></span><b>סוד בשיבולים</b><small>האוגר של הכיתה נעלם</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#1e3a8a,#b91c1c)"><span class="lart" data-a="bicorne"></span><b>נפוליאון והכובע</b><small>מסע בזמן אל הקיסר של צרפת</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#ec4899,#4c1d95)"><span class="lart" data-a="mic"></span><b>מאחורי הקלעים של ההופעה הגדולה</b><small>כרטיסי VIP, מיקרופון שנעלם וספירה לאחור</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#8b5cf6,#1e3a8a)"><span class="lart" data-a="wand"></span><b>סוד האקדמיה לכשוף</b><small>דלת נסתרת בספרייה, שיקויים וגוזל עוף חול</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#f472b6,#f59e0b)"><span class="lart" data-a="cake"></span><b>גמר הקונדיטוריה</b><small>תחרות אפייה מצולמת, מיקסר מקולקל ועוגת קומות</small></div>
+    </div>
+
+    <h2>מה עוזר לילדים לקרוא?</h2>
+    <ul>
+      <li>ניקוד מלא שאפשר להפעיל ולכבות בלחיצה.</li>
+      <li>אותיות גדולות וברורות, ותפריט נגישות להתאמה אישית.</li>
+      <li>שתי עזרות חינם בכל סיפור, שלא פוגעות בכוכבים.</li>
+      <li>שאלות הבנה קצרות עם מילים פשוטות.</li>
+    </ul>
+
+    <h2>שאלות נפוצות</h2>
+    <details><summary>לאיזה גיל המשחק מתאים?</summary><p>הוא מיועד לילדים שלומדים לקרוא ולקוראים מתחילים, בערך בגילאי 6 עד 12. יש סיפורים קלים וסיפורים מאתגרים, והילד בוחר לבד.</p></details>
+    <details><summary>כמה זה עולה?</summary><p>המשחק חינמי.</p></details>
+    <details><summary>צריך להירשם?</summary><p>לא. אין הרשמה, סיסמה או חשבון. מספיק לכתוב שם ולבחור דמות.</p></details>
+    <details><summary>על אילו מכשירים אפשר לשחק?</summary><p>בטלפון, בטאבלט ובמחשב, ישר בדפדפן. אין צורך להתקין כלום.</p></details>
+    <details><summary>איפה נשמרת ההתקדמות?</summary><p>בדפדפן של המכשיר, ולא נשלחת אלינו. אם מנקים את נתוני הדפדפן או עוברים למכשיר אחר, ההתקדמות לא תעבור איתם.</p></details>
+    <details><summary>האם המשחק בטוח לילדים?</summary><p>אין במשחק צ'אט, הרשמה או איסוף פרטים אישיים. הפרטים המלאים בהצהרת הפרטיות.</p></details>
+    <details><summary>האם יש פרסומות?</summary><p>כרגע אין. ייתכן שנוסיף בעתיד מודעות המסומנות בבירור כפרסומת, ורק אם הילד בוחר לצפות בהן כדי לקבל עזרה.</p></details>
+    <details><summary>איך מכבים את הניקוד?</summary><p>בכפתור "ניקוד" בראש המסך. אפשר להפעיל ולכבות בכל רגע.</p></details>
+    <details><summary>מצאתם טעות או יש לכם רעיון לסיפור?</summary><p>נשמח לשמוע. אפשר לכתוב לנו במייל או בוואטסאפ (הפרטים בסוף העמוד).</p></details>
+
+    <h2>למה הוקם המשחק?</h2>
+    <p>אני נוי, ובניתי את המשחק בשביל אחי הקטן דן. רציתי שקריאה תהיה הרפתקה ולא מטלה: סיפור שרוצים לדעת איך הוא ממשיך. עכשיו המשחק פתוח לכל ילד שרוצה להתאמן בקריאה בעברית וליהנות בדרך.</p>
+
+    <h2>רוצים לתמוך?</h2>
+    <p>המשחק חינמי ונבנה בשעות הפנאי. אם אהבתם, אפשר לתמוך בהמשך הפיתוח ובהוספת סיפורים חדשים.</p>
+    <div style="text-align:center;margin:10px 0 6px"><a href="https://www.bitpay.co.il/app/me/D5C854D1-695B-CEB4-7DAA-520052807CD4751C" target="_blank" rel="noopener" class="tool donate-btn" style="display:inline-block;text-decoration:none;font-size:18px;font-weight:700;padding:10px 22px;background:linear-gradient(135deg,#ff7eb3,#ff9a3c);color:#fff;border:2px solid #fff;box-shadow:0 4px 14px rgba(255,122,60,.55)">💛 תמיכה במשחק (ביט)</a></div>
+
+    <h2>ספרו לנו מה דעתכם</h2>
+    <p>כל הערה עוזרת לנו לשפר את המשחק.</p>
+    <div style="text-align:center;margin:8px 0"><button class="next-line" id="landFb" style="margin:0;font-size:20px;background:#8b7fd4;box-shadow:0 4px 0 #5f55a8">✉️ שליחת משוב</button></div>
+
+    <h2>יצירת קשר</h2>
+    <p>נוי גבאי · <a href="mailto:nogabai5@gmail.com">nogabai5@gmail.com</a> · <a href="https://wa.me/972527317927" target="_blank" rel="noopener">וואטסאפ</a></p>
+    <p class="l-foot">© 2026 נוי גבאי · <a href="privacy.html">הצהרת פרטיות</a></p>
+  </div></div>
   </div>
 </main>
 <div class="confetti" id="confetti"></div>
@@ -643,7 +767,8 @@ const SHOP = [
     {id:"p_red",name:"אֲדוּמִּים",color:"#b91c1c",price:8},{id:"p_green",name:"יְרוּקִּים",color:"#15803d",price:8},
     {id:"p_white",name:"לְבָנִים",color:"#e5e7eb",price:8}]},
   {cat:"glasses", title:"מִשְׁקָפַיִים", items:[
-    {id:"read",name:"מִשְׁקְפֵי קְרִיאָה",icon:"👓",price:8},
+    {id:"read",name:"מִשְׁקְפֵי קְרִיאָה כֵּהִים",icon:"👓",price:8},
+    {id:"read2",name:"מִשְׁקְפֵי קְרִיאָה בְּהִירִים",icon:"👓",price:8},
     {id:"sun",name:"מִשְׁקְפֵי שֶׁמֶשׁ",icon:"🕶️",price:12}]},
   {cat:"pet", title:"חַיּוֹת שֶׁהוֹלְכוֹת עִם דָּן", items:[
     {id:"dog",name:"כֶּלֶב",icon:"🐶",price:25},
@@ -735,6 +860,7 @@ function hud(){
   $("restartBtn").hidden = !inStory;
   $("backBtn").hidden = screen==="menu";
   $("homeBtn").hidden = screen==="menu";
+  { const off = screen==="landing"||screen==="feedback"; $("homeBtn").style.display = off?"none":""; $("backBtn").style.display = off?"none":""; }
   $("progress").style.visibility = inStory ? "visible" : "hidden";
   if(run){ $("stars").textContent = run.stars; $("helps").textContent = run.helps; }
   if(inStory){
@@ -1124,6 +1250,7 @@ const CLOUD = `<svg viewBox="0 0 120 60" style="width:100%;height:auto;display:b
 //  הדמות של דן – ציור מפורט, כובעים, משקפיים וחיות
 // =====================================================================
 const SHIRTS=SHOP.find(c=>c.cat==="shirt").items;
+const PANTS=SHOP.find(c=>c.cat==="pants").items;
 const EYES=[["#3b2412","חום"],["#2563eb","כחול"],["#16a34a","ירוק"],["#a16207","דבש"],["#64748b","אפור"],["#111827","שחור"]];
 const SKINS={s1:["#fde0c8","#efb894"],s2:["#f5c9a3","#e8a87c"],s3:["#e0ac7e","#c98a5a"],s4:["#c68642","#a96a2f"],s5:["#8d5524","#6f3f17"],s6:["#5c3a21","#442612"]};
 let SKIN="#f5c9a3", SKIN_D="#e8a87c";
@@ -1195,7 +1322,8 @@ Object.assign(HATS, {
   pz_napoleon:`<path d="M4 34 Q18 -6 50 -2 Q82 -6 96 34 Q50 12 4 34Z" fill="#111827" stroke="#facc15" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 10 Q50 -2 66 10" stroke="#facc15" stroke-width="2" fill="none"/><circle cx="50" cy="12" r="6" fill="#dc2626" stroke="#f8fafc" stroke-width="2.5"/><circle cx="50" cy="12" r="2.2" fill="#2563eb"/>`,
 });
 const GLASSES = {
-  read:`<path d="M33 45 L25 42 M67 45 L75 42" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="46.5" r="7.2" fill="#bae6fd" fill-opacity=".25" stroke="#7c2d12" stroke-width="2.4"/><circle cx="60" cy="46.5" r="7.2" fill="#bae6fd" fill-opacity=".25" stroke="#7c2d12" stroke-width="2.4"/><path d="M47.2 45 Q50 42.5 52.8 45" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M35 43 q3 -2 6 -1" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>`,
+  read:`<path d="M33 45 L25 42 M67 45 L75 42" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="46.5" r="7.2" fill="#bae6fd" fill-opacity=".25" stroke="#1f2937" stroke-width="2.4"/><circle cx="60" cy="46.5" r="7.2" fill="#bae6fd" fill-opacity=".25" stroke="#1f2937" stroke-width="2.4"/><path d="M47.2 45 Q50 42.5 52.8 45" stroke="#1f2937" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M35 43 q3 -2 6 -1" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>`,
+  read2:`<path d="M33 45 L25 42 M67 45 L75 42" stroke="#d6dde8" stroke-width="2.2" stroke-linecap="round"/><circle cx="40" cy="46.5" r="7.2" fill="#bae6fd" fill-opacity=".25" stroke="#d6dde8" stroke-width="2.4"/><circle cx="60" cy="46.5" r="7.2" fill="#bae6fd" fill-opacity=".25" stroke="#d6dde8" stroke-width="2.4"/><path d="M47.2 45 Q50 42.5 52.8 45" stroke="#d6dde8" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M35 43 q3 -2 6 -1" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".8"/>`,
   sun:`<path d="M30 45 L24 42 M70 45 L76 42" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/><rect x="31" y="40" width="16" height="11" rx="4" fill="#111827"/><rect x="53" y="40" width="16" height="11" rx="4" fill="#111827"/><path d="M47 44 h6" stroke="#111827" stroke-width="2.5"/><path d="M34 43 l5 0 M56 43 l5 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`
 };
 const PETS = {
@@ -2122,13 +2250,16 @@ function menu(){
     <div class="stories">${Object.entries(STORIES).map((e,i)=>[e,i]).sort((x,y)=>((LVL[x[0][0]]||1)-(LVL[y[0][0]]||1))||(x[1]-y[1])).map(x=>storyCard(x[0])).join("")}</div>
     <div style="text-align:center;margin:18px 0 4px"><button class="tool" id="resetBtn" style="font-size:15px;padding:6px 14px;background:#dc2626;color:#fff;border-color:#b91c1c">🔄 ${show("אִפּוּס הַמִּשְׂחָק")}</button></div>
     ${DONATE_URL?`<div style="text-align:center;margin:10px 0 2px"><a href="${DONATE_URL}" target="_blank" rel="noopener" class="tool donate-btn" style="display:inline-block;text-decoration:none;font-size:17px;font-weight:700;padding:9px 20px;background:linear-gradient(135deg,#ff7eb3,#ff9a3c);color:#fff;border:2px solid #fff;box-shadow:0 4px 14px rgba(255,122,60,.55)">💛 אהבתם את המשחק? אפשר לתמוך בנו</a></div>`:""}
-    <div style="text-align:center;margin:10px 0 6px;font-size:13px;opacity:.7;direction:rtl">© נוי גבאי · כל הזכויות שמורות<br><a href="#" id="lnkA11y" style="color:inherit">הצהרת נגישות</a> · <a href="privacy.html" id="lnkPriv" style="color:inherit">הצהרת פרטיות</a> · <a href="#" id="lnkTerms" style="color:inherit">תנאי שימוש</a></div>
+    <div style="text-align:center;margin:8px 0 2px"><button class="tool" id="fbBtn" style="font-size:16px;padding:7px 16px;background:#ede9fe;color:#4c1d95;border:2px solid #c4b5fd">✉️ ספרו לנו מה דעתכם</button></div>
+    <div style="text-align:center;margin:10px 0 6px;font-size:13px;opacity:.7;direction:rtl">© נוי גבאי · כל הזכויות שמורות<br><a href="#" id="lnkAbout" style="color:inherit">על המשחק ושאלות נפוצות</a> · <a href="#" id="lnkA11y" style="color:inherit">הצהרת נגישות</a> · <a href="privacy.html" id="lnkPriv" style="color:inherit">הצהרת פרטיות</a> · <a href="#" id="lnkTerms" style="color:inherit">תנאי שימוש</a></div>
     <button class="mbtn" id="toHelp" style="right:30px"><span class="mi">❓</span><b>${show("אֵיךְ מְשַׂחֲקִים?")}</b></button>
     <button class="mbtn" id="toShop" style="left:30px"><span class="mi">${SHOP_ICON}</span><b>${show("חֲנוּת")}</b></button>`;
   card.querySelectorAll(".story-card").forEach(b=> b.onclick=()=>{ sfx("whoosh"); clearRun(); startStory(b.dataset.id); });
   if($("resume")) $("resume").onclick = resumeRun;
   $("toShop").onclick = ()=>{ sfx("click"); shop(); };
   const legalBox=(t,body)=>popup(`<h1 class="title" style="font-size:28px">${t}</h1><div style="text-align:right;direction:rtl;font-size:17px;line-height:1.75">${body}</div>`);
+  $("fbBtn").onclick=()=>{ sfx("click"); feedbackScreen("menu"); };
+  $("lnkAbout").onclick=e=>{ e.preventDefault(); sfx("click"); landingScreen(); };
   $("lnkA11y").onclick=e=>{ e.preventDefault(); sfx("click"); legalBox("♿ הצהרת נגישות",`<p>"הרפתקאות הקריאה" הוא משחק קריאה בעברית לילדים. אנחנו רוצים שכמה שיותר ילדים יוכלו לשחק בו בנוחות ובעצמאות, וממשיכים לשפר אותו.</p>
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">כלי נגישות במשחק</h3>
     <p>בלחיצה על כפתור ♿ נגישות (בראש המסך) נפתח תפריט עם האפשרויות האלה:</p>
@@ -2171,7 +2302,8 @@ function menu(){
     <ul>
       <li>אין הרשמה, סיסמה או חשבון משתמש.</li>
       <li>אנחנו לא מבקשים ולא אוספים אימייל, טלפון, כתובת, תמונה או מיקום.</li>
-      <li>אין במשחק פרסומות, מעקב אחר שחקנים, או קובצי עוגיות.</li>
+      <li>אין הרשמה למשחק ואין מעקב אחר שחקנים. כרגע לא מוצגות מודעות. האתר טוען את קוד הפרסום של Google (AdSense) לקראת הצגת מודעות בעתיד. אם יוצגו מודעות, הן יסומנו בבירור כפרסומת, ויוגדרו לאתר ילדים (ללא התאמה אישית). Google עשויה להשתמש בקובצי עוגיות לצורך הצגת מודעות, בהתאם למדיניות שלה.</li>
+      <li>משוב (דירוג, הודעה, שם ואימייל) נשלח אלינו רק אם בחרתם לשלוח אותו, דרך שירות הטפסים Formspree, ולא נשמר במשחק. שם ואימייל הם לא חובה.</li>
       <li>המשחק לא שולח אלינו את השם, ההתקדמות או כל נתון אישי אחר.</li>
     </ul>
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">ספירת ביקורים</h3>
@@ -2237,6 +2369,76 @@ function menu(){
   if(!store.get("seenHelp",false)){ store.set("seenHelp",true); setTimeout(helpPopup,350); }
 }
 
+const LANDING_HTML = card.innerHTML;
+function landHero(girl){
+  const keep=Object.assign({},eq), g=PLAYER.girl, sk=eq.skin;
+  const cols=SHOP.find(c=>c.cat==="haircolor").items;
+  eq.hat=null; eq.pet=null; eq.hoodie=null; eq.glasses=null; eq.pants="jeans";
+  eq.hairstyle=girl?"long":"short"; eq.haircolor=girl?(cols[2]||cols[0]).id:"hc_brown";
+  const sh=SHIRTS.find(x=>/^#(9333ea|ec4899|db2777)/i.test(x.color)); eq.shirt=girl?(sh?sh.id:"orange"):"orange";
+  PLAYER.girl=girl; applySkin(girl?"s3":"s2");
+  let svg=""; try{ svg=heroSvg(); }catch(e){}
+  Object.keys(eq).forEach(k=>{ if(!(k in keep)) delete eq[k]; }); Object.assign(eq,keep);
+  PLAYER.girl=g; applySkin(sk);
+  return svg;
+}
+function paintLanding(){
+  document.querySelectorAll(".landing [data-a]").forEach(el=>{ const a=ART[el.dataset.a]; if(a) el.innerHTML=`<svg viewBox="${a.vb}" style="height:auto;display:block;overflow:visible" aria-hidden="true">${a.s}</svg>`; });
+  document.querySelectorAll(".landing [data-hero]").forEach(el=>{
+    const svg=landHero(el.dataset.hero==="girl");
+    el.innerHTML=`<div class="hero" style="position:relative;left:auto;bottom:auto;display:inline-block">${svg}</div>`;
+  });
+}
+function landingScreen(fromMenu){
+  screen="landing"; run=null; hud(); swapCard();
+  card.innerHTML = LANDING_HTML; paintLanding();
+  const first = !(store.get("profile",false) && store.get("charv2",false));
+  $("landGo").onclick = ()=>{ sfx("click"); if(first) profileScreen(true); else menu(); };
+  $("landFb").onclick = ()=>{ sfx("click"); feedbackScreen(first?"land":"menu"); };
+  if(!first){ $("landGo").textContent="חזרה למשחק ▶"; }
+}
+const FEEDBACK_ENDPOINT = "https://formspree.io/f/mdezayrj";   // כתובת Formspree וכד' (אם ריק, המשוב נשלח דרך תוכנת המייל של המשתמש)
+const FEEDBACK_EMAIL = "nogabai5@gmail.com";
+function feedbackScreen(from){
+  screen="feedback"; run=null; hud(); swapCard();
+  let rating=0;
+  card.innerHTML = `<div class="landing fb" dir="rtl">
+    <h1 class="title" style="font-size:34px">ספרו לנו מה דעתכם</h1>
+    <p class="sub" style="font-size:20px;margin-bottom:6px">כל הערה עוזרת לנו לשפר את המשחק</p>
+    <p class="sub" style="font-size:22px;font-weight:700;margin:6px 0">כמה נהניתם?</p>
+    <div id="fbStars" style="text-align:center;direction:ltr" role="radiogroup" aria-label="דירוג"></div>
+    <p class="sub" style="font-size:20px;margin:10px 0 4px"><label for="fbWho">מי ממלא/ת?</label>
+      <select id="fbWho" style="font:inherit;font-size:18px;padding:6px 10px;border:2px solid #c9c0ec;border-radius:12px"><option value="">בחרו...</option><option>ילד/ה</option><option>הורה</option><option>מורה או מטפל/ת</option><option>אחר</option></select></p>
+    <input id="fbName" maxlength="40" placeholder="שם (לא חובה)" aria-label="שם" class="fb-in">
+    <input id="fbMail" maxlength="80" type="email" placeholder="אימייל, אם תרצו שנחזור אליכם (לא חובה)" aria-label="אימייל" class="fb-in" dir="rtl">
+    <textarea id="fbText" maxlength="1200" rows="5" placeholder="מה אהבתם? מה היה קשה או לא עבד? רעיונות לשלבים חדשים?" aria-label="הודעה" class="fb-in"></textarea>
+    <p id="fbMsg" class="sub" style="font-size:18px;min-height:24px;margin:4px 0" role="status"></p>
+    <div class="row" style="gap:14px;justify-content:center;margin:6px 0">
+      <button class="next-line" id="fbSend" style="margin:0;background:#f0925a;box-shadow:0 4px 0 #d96f35">✉️ שליחה</button>
+      <button class="next-line" id="fbBack" style="margin:0;background:#8b7fd4;box-shadow:0 4px 0 #5f55a8">▶ חזרה למשחק</button>
+    </div></div>`;
+  const box=$("fbStars");
+  const draw=()=>{ box.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="fb-star" data-n="${n}" role="radio" aria-checked="${rating===n}" aria-label="${n} כוכבים" style="font-size:46px;line-height:1;background:none;border:0;cursor:pointer;color:#c9a227;padding:0 4px">${n<=rating?"★":"☆"}</button>`).join(""); box.querySelectorAll(".fb-star").forEach(b=>b.onclick=()=>{ rating=+b.dataset.n; sfx("click"); draw(); }); };
+  draw();
+  $("fbBack").onclick=()=>{ sfx("click"); if(from==="menu"||from==="end") menu(); else landingScreen(); };
+  $("fbSend").onclick=async()=>{
+    const msg=$("fbText").value.trim(), who=$("fbWho").value, name=$("fbName").value.trim(), mail=$("fbMail").value.trim();
+    const out=$("fbMsg");
+    if(!rating && !msg){ out.textContent="אפשר לבחור כוכבים או לכתוב כמה מילים 🙂"; return; }
+    const data={_subject:"משוב על הרפתקאות הקריאה",rating,who,name,email:mail,message:msg,page:location.href};
+    sfx("click");
+    if(FEEDBACK_ENDPOINT){
+      try{
+        const r=await fetch(FEEDBACK_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+        if(!r.ok) throw 0;
+        out.textContent="תודה רבה! קיבלנו את המשוב 💛"; $("fbSend").disabled=true; return;
+      }catch(e){ out.textContent="לא הצלחנו לשלוח. אפשר לנסות שוב מאוחר יותר, או לכתוב לנו במייל."; return; }
+    }
+    const body=`דירוג: ${rating||"-"} מתוך 5\nממלא/ת: ${who||"-"}\nשם: ${name||"-"}\nאימייל: ${mail||"-"}\n\n${msg}`;
+    location.href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("משוב על הרפתקאות הקריאה")}&body=${encodeURIComponent(body)}`;
+    out.textContent="נפתחה הודעת מייל. לחצו שם על שליחה, תודה! 💛";
+  };
+}
 function profileScreen(first){
   screen="profile"; run=null; hud(); swapCard();
   let girl = PLAYER.girl;
@@ -2249,43 +2451,64 @@ function profileScreen(first){
       <button class="next-line" id="gGirl" style="margin:0;background:#ec4899;box-shadow:0 4px 0 #9d174d">👧 ${show("אֲנִי בַּת")}</button>
     </div>
     <div id="pavatar" style="text-align:center"></div>
+    <div id="ptabs" class="row" role="tablist" style="gap:8px;justify-content:center;margin:10px 0 6px">
+      <button class="tool ptab" role="tab" data-t="face" style="font-size:19px;padding:8px 18px">${show("פָּנִים")}</button>
+      <button class="tool ptab" role="tab" data-t="hair" style="font-size:19px;padding:8px 18px">${show("שֵׂעָר")}</button>
+      <button class="tool ptab" role="tab" data-t="clothes" style="font-size:19px;padding:8px 18px">${show("בְּגָדִים")}</button>
+    </div>
+    <div class="ppanel" data-p="face">
     <p class="sub" style="margin:8px 0 4px">${show("צֶבַע עוֹר:")}</p>
     <div id="pskin" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
-    <p class="sub" style="margin:8px 0 4px">${show("צֶבַע חוּלְצָה:")}</p>
-    <div id="pshirt" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
-    <p class="sub" style="margin:8px 0 4px">${show("מִשְׁקָפַיִים:")}</p>
-    <div id="pglass" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
     <p class="sub" style="margin:8px 0 4px">${show("צֶבַע עֵינַיִם:")}</p>
     <div id="peye" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
+    <p class="sub" style="margin:8px 0 4px">${show("מִשְׁקָפַיִים:")}</p>
+    <div id="pglass" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
+    </div>
+    <div class="ppanel" data-p="hair" hidden>
     <p class="sub" style="margin:8px 0 4px">${show("צֶבַע שֵׂעָר:")}</p>
     <div id="pcol" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
     <p class="sub" style="margin:8px 0 4px">${show("תִּסְרוֹקֶת לְהַתְחָלָה:")}</p>
     <div id="phair" class="row" style="gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px"></div>
+    </div>
+    <div class="ppanel" data-p="clothes" hidden>
+    <p class="sub" style="margin:8px 0 4px">${show("צֶבַע חוּלְצָה:")}</p>
+    <div id="pshirt" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
+    <p class="sub" style="margin:8px 0 4px">${show("צֶבַע מִכְנָסַיִים:")}</p>
+    <div id="ppants" class="row" style="gap:10px;justify-content:center;margin:0 0 8px"></div>
+    </div>
     <button class="next-line" id="pgo">${show("יָאלְלָה, מַתְחִילִים!")} ▶</button>`;
   const HAIRS = SHOP.find(c=>c.cat==="hairstyle").items;
   const COLS = SHOP.find(c=>c.cat==="haircolor").items;
-  let ssel = eq.skin && SKINS[eq.skin] ? eq.skin : "s2", hsel = eq.hairstyle, csel = eq.haircolor, esel = eq.eyes||EYES[0][0], gsel = eq.glasses==="read" ? "read" : "", shsel = eq.shirt && SHIRTS.some(x=>x.id===eq.shirt) ? eq.shirt : "orange";
+  let ssel = eq.skin && SKINS[eq.skin] ? eq.skin : "s2", hsel = eq.hairstyle, csel = eq.haircolor, esel = eq.eyes||EYES[0][0], gsel = (eq.glasses==="read"||eq.glasses==="read2") ? eq.glasses : "", shsel = eq.shirt && SHIRTS.some(x=>x.id===eq.shirt) ? eq.shirt : "orange", pnsel = PANTS.some(x=>x.id===eq.pants) ? eq.pants : "jeans";
   const okHair = (id,g)=>{ const it=HAIRS.find(h=>h.id===id); return it && (!it.only || (it.only==="girl")===g); };
   const paint = ()=>{
     $("gBoy").style.outline = girl ? "none" : "5px solid #fde047";
     $("gGirl").style.outline = girl ? "5px solid #fde047" : "none";
     if(!okHair(hsel,girl)) hsel = girl ? "long" : "short";
-    const prev = PLAYER.girl, hs = eq.hairstyle, ps=eq.skin, pc=eq.haircolor, pe=eq.eyes, psh=eq.shirt, phd=eq.hoodie, pg=eq.glasses; if(gsel!==undefined && (gsel==="read" || eq.glasses==="read")) eq.glasses = gsel||null; eq.shirt = shsel; eq.hoodie = null; PLAYER.girl = girl; eq.hairstyle = hsel; eq.haircolor = csel; eq.eyes = esel; applySkin(ssel);
+    const prev = PLAYER.girl, hs = eq.hairstyle, ps=eq.skin, pc=eq.haircolor, pe=eq.eyes, psh=eq.shirt, phd=eq.hoodie, pg=eq.glasses, ppn=eq.pants; eq.pants = pnsel; if(gsel!==undefined && (gsel==="read" || gsel==="read2" || eq.glasses==="read" || eq.glasses==="read2")) eq.glasses = gsel||null; eq.shirt = shsel; eq.hoodie = null; PLAYER.girl = girl; eq.hairstyle = hsel; eq.haircolor = csel; eq.eyes = esel; applySkin(ssel);
     $("pavatar").innerHTML = `<div class="hero" style="position:relative;left:auto;bottom:auto;display:inline-block;width:92px;height:156px">${heroSvg()}</div>`;
     $("phair").innerHTML = HAIRS.filter(h=>okHair(h.id,girl)).map(h=>`<button class="item ${h.id===hsel?"on":""}" data-h="${h.id}" style="width:84px;padding:6px 4px">${shopPic(h)}<span class="nm" style="font-size:13px">${show(h.name)}</span></button>`).join("");
     $("pskin").innerHTML = Object.entries(SKINS).map(([id,c])=>`<button data-s="${id}" aria-label="צבע עור" style="width:38px;height:38px;border-radius:50%;border:4px solid ${id===ssel?"#16a34a":"#fff"};background:${c[0]};box-shadow:0 2px 6px #0003;cursor:pointer"></button>`).join("");
     $("pcol").innerHTML = COLS.map(c=>`<button data-c="${c.id}" aria-label="${esc(c.name.replace(NIKUD_RE,""))}" style="width:38px;height:38px;border-radius:50%;border:4px solid ${c.id===csel?"#16a34a":"#fff"};background:${c.color};box-shadow:0 2px 6px #0003;cursor:pointer"></button>`).join("");
-    PLAYER.girl = prev; eq.hairstyle = hs; eq.haircolor = pc; eq.eyes = pe; eq.shirt = psh; eq.hoodie = phd; eq.glasses = pg; applySkin(ps);
-    $("pglass").innerHTML = [["","בלי משקפיים"],["read","משקפי קריאה"]].map(([g,n])=>`<button data-g="${g}" aria-label="${n}" style="min-width:86px;height:46px;border-radius:23px;border:4px solid ${g===gsel?"#16a34a":"#fff"};background:#fff;box-shadow:0 2px 6px #0003;cursor:pointer;font-weight:700;font-size:16px;font-family:inherit">${g?"👓 "+show("קְרִיאָה"):"✕ "+show("בְּלִי")}</button>`).join("");
+    PLAYER.girl = prev; eq.hairstyle = hs; eq.haircolor = pc; eq.eyes = pe; eq.shirt = psh; eq.hoodie = phd; eq.glasses = pg; eq.pants = ppn; applySkin(ps);
+    $("pglass").innerHTML = [["","בלי משקפיים"],["read","משקפי קריאה כהים"],["read2","משקפי קריאה בהירים"]].map(([g,n])=>`<button data-g="${g}" aria-label="${n}" style="min-width:86px;height:46px;border-radius:23px;border:4px solid ${g===gsel?"#16a34a":"#fff"};background:#fff;box-shadow:0 2px 6px #0003;cursor:pointer;font-weight:700;font-size:16px;font-family:inherit">${g==="read"?"👓 "+show("כֵּהִים"):g==="read2"?"👓 "+show("בְּהִירִים"):"✕ "+show("בְּלִי")}</button>`).join("");
     $("pglass").querySelectorAll("button").forEach(b=>b.onclick=()=>{ gsel=b.dataset.g; sfx("click"); paint(); });
     $("pshirt").innerHTML = SHIRTS.map(x=>`<button data-sh="${x.id}" aria-label="${esc(x.name.replace(NIKUD_RE,""))}" style="width:38px;height:38px;border-radius:50%;border:4px solid ${x.id===shsel?"#16a34a":"#fff"};background:${x.color};box-shadow:0 2px 6px #0003;cursor:pointer"></button>`).join("");
     $("pshirt").querySelectorAll("button").forEach(b=>b.onclick=()=>{ shsel=b.dataset.sh; sfx("click"); paint(); });
+    $("ppants").innerHTML = PANTS.map(x=>`<button data-pn="${x.id}" aria-label="${esc(x.name.replace(NIKUD_RE,""))}" style="width:38px;height:38px;border-radius:50%;border:4px solid ${x.id===pnsel?"#16a34a":"#fff"};background:${x.color};box-shadow:0 2px 6px #0003;cursor:pointer;padding:0"></button>`).join("");
+    $("ppants").querySelectorAll("button").forEach(b=>b.onclick=()=>{ pnsel=b.dataset.pn; sfx("click"); paint(); });
     $("peye").innerHTML = EYES.map(([c,n])=>`<button data-e="${c}" aria-label="${n}" style="width:38px;height:38px;border-radius:50%;border:4px solid ${c===esel?"#16a34a":"#fff"};background:radial-gradient(circle at 50% 50%,#111 0 22%,${c} 24% 100%);box-shadow:0 2px 6px #0003;cursor:pointer"></button>`).join("");
     $("peye").querySelectorAll("button").forEach(b=>b.onclick=()=>{ esel=b.dataset.e; sfx("click"); paint(); });
     $("phair").querySelectorAll("button").forEach(b=>b.onclick=()=>{ hsel=b.dataset.h; sfx("click"); paint(); });
     $("pcol").querySelectorAll("button").forEach(b=>b.onclick=()=>{ csel=b.dataset.c; sfx("click"); paint(); });
     $("pskin").querySelectorAll("button").forEach(b=>b.onclick=()=>{ ssel=b.dataset.s; sfx("click"); paint(); });
   };
+  const showTab=t=>{
+    document.querySelectorAll(".ppanel").forEach(x=>x.hidden = x.dataset.p!==t);
+    document.querySelectorAll(".ptab").forEach(x=>{ const on=x.dataset.t===t; x.setAttribute("aria-selected",on); x.style.background = on?"#0e7490":"#ffffffcc"; x.style.color = on?"#fff":"#134e4a"; x.style.boxShadow = on?"0 3px 0 #164e63":"0 2px 0 #0001"; });
+  };
+  document.querySelectorAll(".ptab").forEach(x=>x.onclick=()=>{ sfx("click"); showTab(x.dataset.t); });
+  showTab("face");
   paint();
   $("gBoy").onclick = ()=>{ girl=false; sfx("click"); paint(); };
   $("gGirl").onclick = ()=>{ girl=true; sfx("click"); paint(); };
@@ -2294,7 +2517,7 @@ function profileScreen(first){
     if(!n){ toast(show("אֶפְשָׁר לִכְתֹּב שֵׁם?")); return; }
     const changedGender = girl !== PLAYER.girl;
     PLAYER = { name: n, girl };
-    eq.hairstyle = hsel; eq.haircolor = csel; eq.eyes = esel; eq.skin = ssel; eq.shirt = shsel; if(gsel==="read"){ eq.glasses="read"; if(!owned.includes("read")) owned.push("read"); } else if(eq.glasses==="read"){ eq.glasses=null; } if(!owned.includes(shsel)) owned.push(shsel); applySkin(ssel); { const ci=COLS.find(c=>c.id===csel); if(ci && !owned.includes(csel)) owned.push(csel);  const hi=HAIRS.find(h=>h.id===hsel); if(hi && !owned.includes(hsel)) owned.push(hsel); save(); }
+    eq.hairstyle = hsel; eq.haircolor = csel; eq.eyes = esel; eq.skin = ssel; eq.shirt = shsel; eq.pants = pnsel; if(!owned.includes(pnsel)) owned.push(pnsel); if(gsel==="read"||gsel==="read2"){ eq.glasses=gsel; if(!owned.includes(gsel)) owned.push(gsel); } else if(eq.glasses==="read"||eq.glasses==="read2"){ eq.glasses=null; } if(!owned.includes(shsel)) owned.push(shsel); applySkin(ssel); { const ci=COLS.find(c=>c.id===csel); if(ci && !owned.includes(csel)) owned.push(csel);  const hi=HAIRS.find(h=>h.id===hsel); if(hi && !owned.includes(hsel)) owned.push(hsel); save(); }
     store.set("name",n); store.set("girl",girl); store.set("profile",true); store.set("charv2",true);
     if(changedGender){
       const GH=["long","ponytail","braids","bob","buns","curlyg","longcurlyg"], BH=["spiky","mohawk","sidepart","afro","curly","messy"];
@@ -2618,6 +2841,7 @@ function endBlock(){
       <button class="next-line" id="toShop2" style="background:#db2777;box-shadow:0 4px 0 #9d174d">${SHOP_ICON} ${show("לַחֲנוּת")}</button>
       <button class="next-line" id="other">📚 ${show("סִיפּוּר אַחֵר")}</button>
       <button class="next-line" id="again" style="background:#0e7490;box-shadow:0 4px 0 #164e63">🔁 ${show("שׁוּב")}</button>
+      <button class="next-line" id="endFb" style="background:#8b7fd4;box-shadow:0 4px 0 #5f55a8">✉️ ${show("מַה דַּעְתְּכֶם?")}</button>
       ${nikud ? `<button class="next-line" id="hard" style="background:#7c3aed;box-shadow:0 4px 0 #5b21b6">💪 ${show("בְּלִי נִיקּוּד")}</button>` : ""}
     </div>`;
 }
@@ -2628,6 +2852,7 @@ function bindEnd(){
   bindAdRewards();
   if($("wearPrize")) $("wearPrize").onclick = ()=>{ const pz=SHOP.flatMap(c=>c.items).find(i=>i.prize===run.story); {const k=pz.kind||"hat"; eq[k]=pz.id; if(k==="shirt") eq.hoodie=null;} save(); sfx("buy"); toast(show("דָּן לוֹבֵשׁ")+" "+show(pz.name)+"! 🎉"); $("wearPrize").remove(); };
   $("other").onclick = menu;
+  $("endFb").onclick = ()=>feedbackScreen("end");
   $("again").onclick = restartStory;
   if($("hard")) $("hard").onclick = ()=>{ nikud=false; store.set("nikud",false); applyPrefs(); restartStory(); };
   confetti(); setTimeout(()=>sfx("fanfare"), 300);
@@ -2818,7 +3043,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const p=document.
 applyA11y();
 applySound();
 try{ document.title = "הרפתקאות הקריאה – משחק קריאה"; }catch(e){}
-if(store.get("profile",false) && store.get("charv2",false)) menu(); else profileScreen(!store.get("profile",false));
+if(store.get("profile",false) && store.get("charv2",false)) menu(); else landingScreen();
 
 // ספירת ביקורים אנונימית (Vercel Analytics, בלי עוגיות). לא פועל בפתיחה מהמחשב
 (function(){ if(!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
