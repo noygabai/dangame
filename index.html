@@ -58,7 +58,14 @@
   body.plainfont,body.plainfont *{font-family:Arial,"Noto Sans Hebrew",sans-serif!important}
   body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
   body.bigfocus *:focus-visible{outline:5px solid #f97316!important;outline-offset:3px}
-  body.bigbtn button{min-height:52px;font-size:1.15em}
+  body.bigbtn button:not(.tool):not(.a11y-panel button):not(.fb-star){min-height:64px;min-width:64px;padding:14px 24px!important;font-size:1.3em!important;border-radius:22px}
+  body.bigbtn .tool{min-height:48px;padding:10px 16px!important;font-size:17px!important}
+  body.bigbtn .sbtns .tool{min-height:48px;min-width:48px;padding:8px 10px!important;font-size:15px!important}
+  body.bigbtn #pskin button,body.bigbtn #pshirt button,body.bigbtn #ppants button,body.bigbtn #pcol button,body.bigbtn #peye button{width:58px!important;height:58px!important;min-width:0;padding:0!important}
+  body.bigbtn .row{gap:16px!important}
+  body.bigbtn .a11y-panel button{min-height:44px}
+  body.bigfocus :focus,body.bigfocus :focus-visible{outline:6px solid #f97316!important;outline-offset:4px!important;box-shadow:0 0 0 4px #fff!important;border-radius:14px}
+  body.bigfocus button:hover,body.bigfocus a:hover,body.bigfocus input:hover,body.bigfocus textarea:hover,body.bigfocus select:hover{outline:4px solid #fb923c;outline-offset:3px}
   .nav,.hud{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   body:not(.fit) .card{zoom:var(--z,1)}
   .coinic{width:1.15em;height:1.15em;vertical-align:-.2em}
@@ -2405,11 +2412,11 @@ function feedbackScreen(from){
   card.innerHTML = `<div class="landing fb" dir="rtl">
     <h1 class="title" style="font-size:34px">ספרו לנו מה דעתכם</h1>
     <p class="sub" style="font-size:20px;margin-bottom:6px">כל הערה עוזרת לנו לשפר את המשחק</p>
-    <p class="sub" style="font-size:22px;font-weight:700;margin:6px 0">כמה נהניתם?</p>
+    <p class="sub" style="font-size:22px;font-weight:700;margin:6px 0">כמה נהניתם? (חובה)</p>
     <div id="fbStars" style="text-align:center;direction:ltr" role="radiogroup" aria-label="דירוג"></div>
-    <p class="sub" style="font-size:20px;margin:10px 0 4px"><label for="fbWho">מי ממלא/ת?</label>
-      <select id="fbWho" style="font:inherit;font-size:18px;padding:6px 10px;border:2px solid #c9c0ec;border-radius:12px"><option value="">בחרו...</option><option>ילד/ה</option><option>הורה</option><option>מורה או מטפל/ת</option><option>אחר</option></select></p>
-    <input id="fbName" maxlength="40" placeholder="שם (לא חובה)" aria-label="שם" class="fb-in">
+    <p class="sub" style="font-size:20px;margin:10px 0 4px"><label for="fbWho">מי ממלא/ת? (חובה)</label>
+      <select id="fbWho" style="font:inherit;font-size:18px;padding:6px 10px;border:2px solid #c9c0ec;border-radius:12px"><option value="">בחרו...</option><option>ילד</option><option>ילדה</option><option>הורה</option><option>אחר</option></select></p>
+    <input id="fbName" maxlength="40" placeholder="שם (חובה)" aria-label="שם" class="fb-in">
     <input id="fbMail" maxlength="80" type="email" placeholder="אימייל, אם תרצו שנחזור אליכם (לא חובה)" aria-label="אימייל" class="fb-in" dir="rtl">
     <textarea id="fbText" maxlength="1200" rows="5" placeholder="מה אהבתם? מה היה קשה או לא עבד? רעיונות לשלבים חדשים?" aria-label="הודעה" class="fb-in"></textarea>
     <p id="fbMsg" class="sub" style="font-size:18px;min-height:24px;margin:4px 0" role="status"></p>
@@ -2424,15 +2431,20 @@ function feedbackScreen(from){
   $("fbSend").onclick=async()=>{
     const msg=$("fbText").value.trim(), who=$("fbWho").value, name=$("fbName").value.trim(), mail=$("fbMail").value.trim();
     const out=$("fbMsg");
-    if(!rating && !msg){ out.textContent="אפשר לבחור כוכבים או לכתוב כמה מילים 🙂"; return; }
+    const miss=[]; if(!rating) miss.push("כוכבים"); if(!who) miss.push("ילד/ילדה/הורה"); if(!name) miss.push("שם");
+    if(miss.length){ out.style.color="#b91c1c"; out.textContent="חסר: "+miss.join(", "); return; }
+    out.style.color=""; $("fbSend").disabled=true;
     const data={_subject:"משוב על הרפתקאות הקריאה",rating,who,name,email:mail,message:msg,page:location.href};
     sfx("click");
     if(FEEDBACK_ENDPOINT){
       try{
         const r=await fetch(FEEDBACK_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
         if(!r.ok) throw 0;
-        out.textContent="תודה רבה! קיבלנו את המשוב 💛"; $("fbSend").disabled=true; return;
-      }catch(e){ out.textContent="לא הצלחנו לשלוח. אפשר לנסות שוב מאוחר יותר, או לכתוב לנו במייל."; return; }
+        popup(`<h1 class="title" style="font-size:34px">✅ תודה רבה!</h1><p class="sub" style="font-size:22px">המשוב נשלח אלינו בהצלחה 💛</p>`);
+        const done=()=>{ closePopup(); if(from==="menu"||from==="end") menu(); else landingScreen(); };
+        const m=$("popup"); m.onclick=e=>{ if(e.target===m) done(); }; $("popOk").onclick=done;
+        return;
+      }catch(e){ $("fbSend").disabled=false; out.style.color="#b91c1c"; out.textContent="לא הצלחנו לשלוח. אפשר לנסות שוב מאוחר יותר, או לכתוב לנו במייל."; return; }
     }
     const body=`דירוג: ${rating||"-"} מתוך 5\nממלא/ת: ${who||"-"}\nשם: ${name||"-"}\nאימייל: ${mail||"-"}\n\n${msg}`;
     location.href=`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent("משוב על הרפתקאות הקריאה")}&body=${encodeURIComponent(body)}`;
