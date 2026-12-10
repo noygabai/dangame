@@ -485,6 +485,10 @@ body.fit #card>.topBack{display:none}
   .tool:hover,.topBack button:hover,.pk-card:hover,.l-card:hover,.choice:hover,.story-card:hover,.stories>*:hover,.shop-item:hover,.item:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 18px rgba(0,0,0,.22)}
   .tool,.topBack button,.pk-card,.l-card,.choice,.stories>*,.shop-item,.item{transition:transform .15s ease,box-shadow .15s ease}
 }
+.endIc{flex:1 1 0;max-width:110px;margin:0;padding:8px 0;font-size:34px;line-height:1.2}
+.endIc .ic-svg,.endIc svg{width:38px;height:38px;vertical-align:middle}
+.endLink{font:inherit;font-size:17px;font-weight:700;color:#155e75;background:none;border:0;border-bottom:2px solid currentColor;padding:4px 2px;cursor:pointer}
+.endLink:hover,.endLink:focus-visible{color:#0e7490;background:#e0f2fe}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3305757661163348" crossorigin="anonymous"></script>
 </head>
@@ -901,7 +905,7 @@ function applyPrefs(){
 const TOPBACK_HTML = `<div class="topBack"><button type="button" aria-label="חזור" title="חזור"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
 function ensureTopBack(){
   const c=document.getElementById("card"); if(!c) return;
-  const off = screen==="menu"||screen==="landing"||screen==="picker"||screen==="story";
+  const off = screen==="menu"||screen==="landing"||screen==="picker"||screen==="story"||(screen==="profile"&&window.profFirst);
   const ex=c.querySelector(":scope > .topBack");
   if(off){ if(ex) ex.remove(); return; }
   if(ex) return;
@@ -1111,7 +1115,7 @@ function bindWords(){
     const w = el.dataset.t.replace(/[^\u05d0-\u05ea\u0591-\u05c7'"׳]/g,"");
     const parts = w.match(/[\u05d0-\u05ea][\u0591-\u05c7]*/g) || [w];
     sfx("pop"); el.classList.add("said"); statWord(w);
-    const dm=dictLookup(w);
+    const dm=null; // הסבר מילים קשות בוטל
     popup(`<div class="pop-word">${w}</div><div class="pop-letters">${parts.map(x=>`<span>${x}</span>`).join("")}</div>${dm?`<div class="pop-mean"><span class="pm-e">${dm[0]}</span> ${dm[1]}</div>`:""}`);
     if(heVoice) speak(el.dataset.t);
   });
@@ -2429,10 +2433,10 @@ function menu(){
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">מידע שאנחנו לא אוספים</h3>
     <ul>
       <li>אין הרשמה, סיסמה או חשבון משתמש.</li>
-      <li>אנחנו לא מבקשים ולא אוספים אימייל, טלפון, כתובת, תמונה או מיקום.</li>
+      <li>במשחק עצמו אנחנו לא מבקשים ולא אוספים אימייל, טלפון, כתובת, תמונה או מיקום. הפרטים היחידים שנשלחים אלינו הם אלה שתבחרו למלא בטופס המשוב (ראו להלן).</li>
       <li>אין הרשמה למשחק ואין מעקב אחר שחקנים. כרגע לא מוצגות מודעות. האתר טוען את קוד הפרסום של Google (AdSense) לקראת הצגת מודעות בעתיד. אם יוצגו מודעות, הן יסומנו בבירור כפרסומת, ויוגדרו לאתר ילדים (ללא התאמה אישית). Google עשויה להשתמש בקובצי עוגיות לצורך הצגת מודעות, בהתאם למדיניות שלה.</li>
-      <li>משוב (דירוג, הודעה, שם ואימייל) נשלח אלינו רק אם בחרתם לשלוח אותו, דרך שירות הטפסים Formspree, ולא נשמר במשחק. שם ואימייל הם לא חובה.</li>
-      <li>המשחק לא שולח אלינו את השם, ההתקדמות או כל נתון אישי אחר.</li>
+      <li>משוב נשלח אלינו רק אם בחרתם לשלוח אותו, דרך שירות הטפסים Formspree, ולא נשמר במשחק. בטופס יש חובה למלא דירוג, מי ממלא (ילד, ילדה, הורה או אחר) ושם או כינוי. ההודעה והאימייל אינם חובה. מומלץ לכתוב שם פרטי או כינוי בלבד.</li>
+      <li>מלבד הטופס, המשחק לא שולח אלינו את השם, ההתקדמות או כל נתון אישי אחר.</li>
     </ul>
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">ספירת ביקורים</h3>
     <p>כדי לדעת כמה אנשים משתמשים במשחק, אנחנו משתמשים בשירות ספירה אנונימי ללא עוגיות. הוא סופר כניסות בלבד (למשל כמה ביקורים היו ביום, ומאיזו מדינה), ואינו מזהה שחקנים ואינו מקבל שם או כל פרט אישי.</p>
@@ -2452,7 +2456,8 @@ function menu(){
     <ul>
       <li><b>Google Fonts:</b> גופני המשחק נטענים משרתי Google. בעת הטעינה Google עשויה לקבל כתובת IP ופרטי דפדפן, לפי מדיניות הפרטיות שלה.</li>
       <li><b>הקראת מילים:</b> ההקראה מתבצעת על ידי מנוע הקול של המכשיר או הדפדפן. במכשירים מסוימים המנוע פועל דרך ספק חיצוני, ואנחנו לא שולטים בכך.</li>
-      <li><b>קישורים:</b> אם תלחצו על קישור לאימייל או לוואטסאפ, תעברו לשירות שלהם, והוא כפוף למדיניות שלו.</li>
+      <li><b>אחסון האתר:</b> האתר מאוחסן בשירות Vercel, וקבצי האתר נשמרים ב-GitHub. כמו בכל אתר, שירותי האחסון עשויים לתעד נתונים טכניים של הביקור, כמו כתובת IP וסוג דפדפן, לפי מדיניות הפרטיות שלהם. אנחנו לא מקבלים מהם פרטים אישיים על השחקנים.</li>
+      <li><b>קישורים ושיתוף:</b> אם תלחצו על קישור לאימייל, או על כפתור שיתוף בוואטסאפ בסוף סיפור, תעברו לשירות שלהם, והוא כפוף למדיניות שלו. כפתור השיתוף רק פותח הודעה מוכנה, ושום מידע לא נשלח עד שתבחרו לשלוח אותה בעצמכם.</li>
     </ul>
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">ילדים</h3>
     <p>המשחק מיועד לילדים. אנחנו ממליצים להזין שם פרטי או כינוי בלבד, בלי שם משפחה או פרטים מזהים, ושהורה יתלווה לילד בזמן המשחק.</p>
@@ -2461,7 +2466,7 @@ function menu(){
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">יצירת קשר</h3>
     <p>לשאלות על פרטיות או לבקשות לגבי מידע:</p>
     <p><a href="mailto:nogabai5@gmail.com">nogabai5@gmail.com</a> · <a href="https://wa.me/972527317927" target="_blank" rel="noopener">וואטסאפ</a><br>נוי גבאי, יוצרת המשחק.</p>
-    <p style="opacity:.7;font-size:14px">עודכן לאחרונה: 8 בדצמבר 2026.</p>`); };
+    <p style="opacity:.7;font-size:14px">עודכן לאחרונה: 10 בדצמבר 2026.</p>`); };
   $("lnkTerms").onclick=e=>{ e.preventDefault(); sfx("click"); legalBox("📜 תנאי שימוש",`<p>ברוכים הבאים ל"הרפתקאות הקריאה". השימוש במשחק מהווה הסכמה לתנאים האלה.</p>
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">שימוש במשחק</h3>
     <ul>
@@ -2685,7 +2690,7 @@ function parentScreen(){
 }
 
 function profileScreen(first){
-  screen="profile"; run=null; hud(); swapCard();
+  window.profFirst=!!first; screen="profile"; run=null; hud(); swapCard();
   let girl = PLAYER.girl;
   card.innerHTML = `
     <h1 class="title">${show("שָׁלוֹם! מִי מְשַׂחֵק?")}</h1>
@@ -3037,7 +3042,7 @@ function prizeHtml(){
   const pz = SHOP.flatMap(c=>c.items).find(i=>i.prize===run.story);
   if(pz && run.stars < totalStars(run.story)) return `<div class="prize" style="background:#f1f5f9;border-color:#cbd5e1"><div style="font-size:38px">🔒</div><div><b>${show("הַפְּרִיט הַסּוֹדִי נִשְׁאַר נָעוּל")}</b><br>${show("כְּדֵי לְקַבֵּל אוֹתוֹ צָרִיךְ "+totalStars(run.story)+" כּוֹכָבִים. הִשְׁגַּנוּ "+run.stars+" – אֶפְשָׁר לְנַסּוֹת שׁוּב!")}</div></div>`;
   if(!pz) return "";
-  return `<div class="prize">${shopPic(pz)}<div><b>🏆 ${show("קִיבַּלְתָּ פְּרָס מְיוּחָד!")}</b><br>${show(pz.name)}</div><button class="next-line" id="wearPrize" style="margin:0">${show("אֶלְבַּשׁ!")}</button></div>`;
+  return `<div class="prize" style="flex-direction:column;gap:6px;padding:14px 16px;margin:14px auto;max-width:360px">${shopPic(pz)}<div><b>🏆 ${show("קִיבַּלְתָּ פְּרָס מְיוּחָד!")}</b><br>${show(pz.name)}</div><button class="next-line" id="wearPrize" style="margin:6px 0 0">${show("אֶלְבַּשׁ!")}</button></div>`;
 }
 const totalStars = id => Object.values(STORIES[id].scenes).filter(x=>x.quiz).length;
 /* ---- פרסומת עם פרס (הדמיה בלבד – עדיין בלי קוד פרסום אמיתי) ---- */
@@ -3084,18 +3089,21 @@ function endBlock(){
     <p class="line" style="text-align:center">${show("דָּן, " + S().win)}</p>
     <p class="hint">${show("בַּסִּיפּוּר הַזֶּה הִרְוַוחְתָּ")} ${run.earned} ${COIN} · ${show("בַּאַרְנָק יֵשׁ לְךָ")} ${wallet} ${COIN}</p>
     ${adRewardsHtml()}
-    <div class="row">
-      <button class="next-line" id="toShop2" style="background:#db2777;box-shadow:0 4px 0 #9d174d">${SHOP_ICON} ${show("לַחֲנוּת")}</button>
-      <button class="next-line" id="other">📚 ${show("סִיפּוּר אַחֵר")}</button>
-      <button class="next-line" id="again" style="background:#0e7490;box-shadow:0 4px 0 #164e63">🔁 ${show("שׁוּב")}</button>
-      <button class="next-line" id="endFb" style="background:#8b7fd4;box-shadow:0 4px 0 #5f55a8">✉️ ${show("מַה דַּעְתְּכֶם?")}</button>
-      ${nikud ? `<button class="next-line" id="hard" style="background:#7c3aed;box-shadow:0 4px 0 #5b21b6">💪 ${show("בְּלִי נִיקּוּד")}</button>` : ""}
+    <div class="row" style="flex-wrap:nowrap;gap:18px;justify-content:center;margin:22px 0 10px">
+      <button class="next-line endIc" id="other" aria-label="${show("סִיפּוּר אַחֵר")}" title="${show("סִיפּוּר אַחֵר")}">📚</button>
+      <button class="next-line endIc" id="again" aria-label="${show("שׁוּב")}" title="${show("שׁוּב")}" style="background:#0e7490;box-shadow:0 4px 0 #164e63">🔁</button>
+      <button class="next-line endIc" id="toShop2" aria-label="${show("לַחֲנוּת")}" title="${show("לַחֲנוּת")}" style="background:#db2777;box-shadow:0 4px 0 #9d174d">${SHOP_ICON}</button>
+    </div>
+    <div class="row" style="gap:6px 22px;justify-content:center;margin-top:16px">
+      <button id="endFb" class="endLink">${show("מַה דַּעְתְּכֶם?")}</button>
+      ${nikud ? `<button id="hard" class="endLink">${show("בְּלִי נִיקּוּד")}</button>` : ""}
     </div>`;
 }
 function bindEnd(){
   clearRun();
   if(best[run.story]===undefined || run.stars>best[run.story]){ best[run.story]=run.stars; save(); }
   $("toShop2").onclick = shop;
+  $("homeBtn").style.display="none";
   bindAdRewards();
   if($("wearPrize")) $("wearPrize").onclick = ()=>{ const pz=SHOP.flatMap(c=>c.items).find(i=>i.prize===run.story); {const k=pz.kind||"hat"; eq[k]=pz.id; if(k==="shirt") eq.hoodie=null;} save(); sfx("buy"); toast(show("דָּן לוֹבֵשׁ")+" "+show(pz.name)+"! 🎉"); $("wearPrize").remove(); };
   $("other").onclick = menu;
