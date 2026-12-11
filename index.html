@@ -560,6 +560,7 @@ body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;ma
       <div class="l-card" style="background:linear-gradient(135deg,#a855f7,#6d28d9)"><span class="lart" data-a="dragonbig"></span><b>מערת הדרקון</b><small>מבצר עתיק, אבן-קרח קסומה ודרקון על ההר</small></div>
       <div class="l-card" style="background:linear-gradient(135deg,#06b6d4,#0c4a6e)"><span class="lart" data-a="octopus"></span><b>מתחת לים</b><small>צב זקן, תמנון תקוע ופנינה</small></div>
       <div class="l-card" style="background:linear-gradient(135deg,#f97316,#be123c)"><span class="lart" data-a="skate"></span><b>הסקייטבורד</b><small>טריק אחד, הרבה נפילות ותחרות</small></div>
+      <div class="l-card" style="background:linear-gradient(135deg,#0ea5e9,#f472b6)"><span class="lart" data-a="car"></span><b>דן בתוך המשחק</b><small>תקלה משוגעת בעיר של משחק מחשב וכפתור תיקון סודי</small></div>
       <div class="l-card" style="background:linear-gradient(135deg,#6b7280,#111827)"><span class="lart" data-a="nowifi"></span><b>אין קליטה</b><small>הדינוזאור מהמחשב מושך פנימה</small></div>
       <div class="l-card" style="background:linear-gradient(135deg,#0ea5e9,#16a34a)"><span class="lart" data-a="globe"></span><b>מסע סביב העולם</b><small>גלובוס קסום וטיסה בין יבשות</small></div>
       <div class="l-card" style="background:linear-gradient(135deg,#22c55e,#0369a1)"><span class="lart" data-a="hamster"></span><b>סוד בשיבולים</b><small>האוגר של הכיתה נעלם</small></div>
@@ -604,6 +605,7 @@ body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;ma
 
     <h2>יצירת קשר</h2>
     <p>נוי גבאי · <a href="mailto:nogabai5@gmail.com">nogabai5@gmail.com</a> · <a href="https://wa.me/972527317927" target="_blank" rel="noopener">וואטסאפ</a></p>
+    <div class="l-cta" style="text-align:center;margin:22px 0 8px"><button class="next-line" id="landGo2" style="font-size:26px">יאללה, מתחילים! ▶</button></div>
     <p class="l-foot">© 2026 נוי גבאי · <a href="privacy.html">הצהרת פרטיות</a></p>
   </div></div>
   </div>
@@ -2594,9 +2596,10 @@ function landingScreen(fromMenu){
   screen="landing"; run=null; hud(); swapCard();
   card.innerHTML = LANDING_HTML; paintLanding();
   const first = !(store.get("profile",false) && store.get("charv2",false));
-  $("landGo").onclick = ()=>{ sfx("click"); if(first) profileScreen(true); else if(window.landNext){ const f=window.landNext; window.landNext=null; f(); } else menu(); };
+  const goFn = ()=>{ sfx("click"); if(first) profileScreen(true); else if(window.landNext){ const f=window.landNext; window.landNext=null; f(); } else menu(); };
+  $("landGo").onclick = goFn; $("landGo2").onclick = goFn;
   $("landFb").onclick = ()=>{ sfx("click"); feedbackScreen(first?"land":"menu"); };
-  if(!first){ $("landGo").textContent="חזרה למשחק ▶"; }
+  if(!first){ $("landGo").textContent="חזרה למשחק ▶"; $("landGo2").textContent="חזרה למשחק ▶"; }
 }
 const FEEDBACK_ENDPOINT = "https://formspree.io/f/mdezayrj";   // כתובת Formspree וכד' (אם ריק, המשוב נשלח דרך תוכנת המייל של המשתמש)
 const FEEDBACK_EMAIL = "nogabai5@gmail.com";
