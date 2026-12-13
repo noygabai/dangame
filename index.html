@@ -1067,6 +1067,7 @@ function hud(){
       document.getElementById("card").after(pb); }
     pb.style.display = (inStory && run && run.hist && run.hist.length) ? "block" : "none"; }
   $("parBtn").style.display = screen==="menu" ? "" : "none";
+  { const r=$("a2hsRow"); if(r) r.style.display = screen==="menu" ? "" : "none"; }
   $("progress").style.visibility = inStory ? "visible" : "hidden";
   if(run){ $("stars").textContent = run.stars; $("helps").textContent = run.helps; }
   if(inStory){
@@ -1234,7 +1235,51 @@ function popup(html){
   m.onclick = e=>{ if(e.target===m) closePopup(); };
   $("popOk").onclick = closePopup; $("popBack").onclick = closePopup;
 }
-function closePopup(){ const m=$("popup"); if(m) m.remove(); }
+
+function maybeA2hs(){
+  if(store.get("seenA2hs",false)||screen!=="menu"||$("popup")) return;
+  const std=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+  const mob=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(std||!mob) return;
+  store.set("seenA2hs",true); setTimeout(a2hsPopup,250);
+}
+function a2hsPopup(){
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const ICON={
+    share:'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H18"/></svg>',
+    plus:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M12 8v8M8 12h8"/></svg>',
+    dots:'<svg viewBox="0 0 24 24" width="30" height="30" fill="#374151"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg>',
+    inst:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7M9 12l3 3 3-3"/></svg>'
+  };
+  const step=(n,txt,mock)=>`<div class="a2-step"><span class="a2-n">${n}</span><div class="a2-t">${txt}</div><div class="a2-m">${mock}</div></div>`;
+  const iosHtml=
+    step(1,"לוחצים על כפתור השיתוף בתחתית Safari",`<div class="a2-bar">${ICON.share}</div>`)+
+    step(2,"גוללים ובוחרים ״הוסף למסך הבית״",`<div class="a2-row"><span>הוסף למסך הבית</span>${ICON.plus}</div>`)+
+    step(3,"לוחצים ״הוסף״ למעלה",`<div class="a2-btn">הוסף</div>`);
+  const andHtml=
+    step(1,"לוחצים על שלוש הנקודות בפינה העליונה של Chrome",`<div class="a2-bar">${ICON.dots}</div>`)+
+    step(2,"בוחרים ״הוספה למסך הבית״ או ״התקנת אפליקציה״",`<div class="a2-row"><span>התקנת אפליקציה</span>${ICON.inst}</div>`)+
+    step(3,"לוחצים ״התקנה״ או ״הוספה״",`<div class="a2-btn" style="background:#1a73e8">התקנה</div>`);
+  popup(`<style>
+    .a2-tabs{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
+    .a2-tab{font-size:17px;font-weight:800;padding:8px 18px;border-radius:999px;border:3px solid #bae6fd;background:#fff;color:#0c4a6e;cursor:pointer}
+    .a2-tab.on{background:#0ea5e9;border-color:#0369a1;color:#fff}
+    .a2-step{display:grid;grid-template-columns:34px 1fr 112px;gap:10px;align-items:center;text-align:right;background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:10px 12px;margin:8px 0}
+    .a2-n{width:30px;height:30px;border-radius:50%;background:#0ea5e9;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
+    .a2-t{font-size:17px;line-height:1.35;font-weight:700;color:#0c4a6e}
+    .a2-m{display:flex;align-items:center;justify-content:center}
+    .a2-bar{background:#fff;border:2px solid #d1d5db;border-radius:14px;padding:8px 18px;box-shadow:0 2px 0 #d1d5db}
+    .a2-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:2px solid #d1d5db;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;color:#111827;white-space:nowrap}
+    .a2-btn{background:#0a84ff;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:6px 18px}
+    @media (max-width:430px){.a2-step{grid-template-columns:30px 1fr;}.a2-m{grid-column:1 / -1}}
+  </style>
+  <h1 class="title" style="font-size:28px">הוספה למסך הבית</h1>
+  <p class="sub" style="font-size:17px;margin:0 0 6px">כך המשחק נפתח כמו אפליקציה, עם אייקון משלו</p>
+  <div class="a2-tabs"><button class="a2-tab ${ios?"on":""}" data-t="ios">אייפון</button><button class="a2-tab ${ios?"":"on"}" data-t="and">אנדרואיד</button></div>
+  <div id="a2ios" ${ios?"":"hidden"}>${iosHtml}</div><div id="a2and" ${ios?"hidden":""}>${andHtml}</div>`);
+  document.querySelectorAll(".a2-tab").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".a2-tab").forEach(x=>x.classList.toggle("on",x===b)); $("a2ios").hidden=b.dataset.t!=="ios"; $("a2and").hidden=b.dataset.t!=="and"; });
+}
+function closePopup(){ const m=$("popup"); if(m) m.remove(); const f=window._afterPop; window._afterPop=null; if(f) setTimeout(f,300); }
 const DICT={"אנטרקטיקה": ["🧊", "יבשת קרה מאוד בקצה העולם, מכוסה בקרח"], "אוקינוסים": ["🌊", "ימים ענקיים וגדולים מאוד"], "גאוגרפיה": ["🗺️", "לימוד על מדינות, הרים, נהרות וימים"], "גלובוס": ["🌍", "כדור שמראה את כל כדור הארץ"], "יבשת": ["🌍", "חלק גדול מאוד של אדמה, כמו אפריקה"], "בדולח": ["💎", "אבן יקרה, צלולה וזוהרת"], "זכוכית": ["🪟", "חומר שקוף וקשה שאפשר לראות דרכו"], "זרקורים": ["🔦", "פנסים חזקים שמאירים את הבמה"], "מיקרופון": ["🎤", "מכשיר שמגביר את הקול"], "סאונד": ["🔊", "הקולות והצלילים"], "מיקסר": ["🥣", "מכשיר במטבח שמערבב מהר"], "קקטוס": ["🌵", "צמח עם קוצים שגדל במדבר"], "קקטוסים": ["🌵", "צמחים עם קוצים שגדלים במדבר"], "מדבר": ["🏜️", "מקום יבש וחם עם הרבה חול"], "פירמידות": ["🔺", "בניינים ענקיים ועתיקים במצרים"], "הנילוס": ["🌊", "הנהר הארוך של מצרים"], "נילוס": ["🌊", "הנהר הארוך של מצרים"], "פינגוינים": ["🐧", "ציפורים שלא עפות וגרות בקור"], "תמנון": ["🐙", "חיה בים עם שמונה זרועות"], "דולפין": ["🐬", "חיה חכמה וידידותית שחיה בים"], "סנפירים": ["🐟", "חלקים שעוזרים לדג לשחות"], "אלמוגים": ["🪸", "חיות קטנות בים שבונות שוניות צבעוניות"], "דינוזאור": ["🦖", "חיה ענקית שחיה לפני מיליוני שנים"], "אוגר": ["🐹", "חיה קטנה ופרוותית שאוהבת לרוץ בגלגל"], "דרקון": ["🐉", "חיה דמיונית ענקית שנושפת אש"], "נפוליאון": ["👑", "קיסר מפורסם של צרפת"], "קיסר": ["👑", "שליט של ארץ גדולה"], "ממלכה": ["🏰", "ארץ שמלך או מלכה שולטים בה"], "מבצר": ["🏰", "בניין חזק שמגן מפני אויבים"], "מגדל": ["🗼", "בניין גבוה וצר"], "שרביט": ["🪄", "מקל של קסם"], "כשוף": ["✨", "קסם"], "אקדמיה": ["🏫", "בית ספר מיוחד ללימודים"], "אלפן": ["🏫", "בית ספר ללימוד שפה"], "ספרנית": ["📚", "אישה שעובדת בספרייה ומסדרת ספרים"], "ספריה": ["📚", "מקום עם הרבה ספרים להשאלה"], "מוזיאון": ["🖼️", "מקום שמציגים בו דברים חשובים ויפים"], "מדריך": ["🧭", "מי שמסביר ומוביל אחרים"], "שופט": ["🧑‍⚖️", "מי שמחליט מי ניצח או מה נכון"], "שופטים": ["🧑‍⚖️", "אנשים שמחליטים מי ניצח"], "שופטת": ["🧑‍⚖️", "אישה שמחליטה מי ניצח"], "שוער": ["🧤", "שחקן שמגן על השער בכדורגל"], "מאמן": ["📣", "מי שמלמד ומכין שחקנים"], "תחרות": ["🏆", "משחק שכמה אנשים מנסים לנצח בו"], "רמפה": ["🛹", "משטח משופע שמחליקים עליו"], "סקייטבורד": ["🛹", "קרש עם גלגלים שמחליקים עליו"], "גיימר": ["🎮", "מי שאוהב לשחק משחקי מחשב"], "טריילר": ["🎬", "קטע קצר שמציג סרט או משחק חדש"], "פורטל": ["🌀", "דלת קסומה למקום אחר"], "פיקסלים": ["🟦", "נקודות קטנות שמרכיבות תמונה במסך"], "אינטרנט": ["🌐", "רשת שמחברת מחשבים בכל העולם"], "קליטה": ["📶", "היכולת של הטלפון להתחבר לרשת"], "סיסמה": ["🔑", "מילה סודית שפותחת מקום"], "מקלדת": ["⌨️", "לוח כפתורים שמקלידים בו"], "טכנאי": ["🔧", "מי שמתקן מכשירים"], "טורבו": ["🚀", "מהירות גבוהה במיוחד"], "קטיפתי": ["🧸", "רך וחלק כמו קטיפה"], "זהובה": ["🥇", "בצבע זהב"], "כבידה": ["🌍", "הכוח שמושך אותנו אל האדמה"], "חללית": ["🚀", "כלי שטס בחלל"], "מהירות": ["💨", "כמה מהר משהו זז"], "סקרנות": ["🤔", "רצון לדעת ולגלות דברים"], "בהתלהבות": ["🤩", "בשמחה גדולה"], "בזריזות": ["⚡", "במהירות"], "ביאוש": ["😞", "בהרגשה שאין תקווה"], "בגאוה": ["😌", "בהרגשה של גאווה"], "חגיגית": ["🎉", "בצורה שמחה ומיוחדת"], "מסחרר": ["😵‍💫", "משהו שגורם לראש להסתובב"], "מתכרבל": ["🧸", "מתקפל ונצמד כדי להרגיש חם"], "מצטופפים": ["🫂", "מתקרבים מאוד אחד לשני"], "מתעטף": ["🧣", "מכסה את עצמו"], "מתפלאים": ["😮", "מרגישים הפתעה גדולה"], "יתחרט": ["😔", "יצטער על משהו שעשה"], "מזנקים": ["🏃", "קופצים ורצים במהירות קדימה"], "עלולה": ["⚠️", "אולי תקרה, והיא לא טובה"], "עשרות": ["🔟", "הרבה, עשר ועוד עשר ועוד עשר"], "דיוקן": ["🖼️", "ציור או תמונה של פנים של אדם"], "זוהרת": ["✨", "מאירה ונוצצת"], "זוהרות": ["✨", "מאירות ונוצצות"], "פיצוץ": ["💥", "קול חזק ופתאומי"], "מדורה": ["🔥", "אש גדולה שמדליקים בחוץ"], "קפואים": ["🥶", "קרים כמו קרח"], "ירושלים": ["🇮🇱", "בירת ישראל"], "ישראל": ["🇮🇱", "המדינה שלנו"], "צרפת": ["🇫🇷", "מדינה באירופה שהבירה שלה פריז"], "פריז": ["🗼", "העיר הגדולה של צרפת"], "איטליה": ["🇮🇹", "מדינה באירופה בצורת מגף"], "אפריקה": ["🌍", "יבשת גדולה עם אריות ופילים"], "אנגליה": ["🇬🇧", "מדינה באירופה"], "קורסיקה": ["🏝️", "אי יפה בים התיכון"], "בבטחה": ["🛡️", "בלי סכנה"]};
 function dictLookup(w){
   const base=w.replace(/[\u0591-\u05C7]/g,"").replace(/[^א-ת]/g,"");
@@ -2549,9 +2594,11 @@ function menu(){
   screen="menu"; run=null; hud(); swapCard();
   try{ speechSynthesis.cancel(); }catch(e){}
   card.innerHTML = `
+    
     <div class="playerbar" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:8px 12px;background:#fff;border-radius:14px;border:2px solid #e5d9c3;direction:rtl"><div style="display:flex;align-items:center;gap:10px;min-width:0"><div style="width:56px;height:56px;border-radius:12px;background:#fce7f3;overflow:hidden;flex:none">${heroSvg().replace(/viewBox="[^"]*"/,'viewBox="6 6 88 88"').replace(/<svg /,'<svg style="width:100%;height:100%;display:block" ')}</div><b style="font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${PLAYER.name}</b></div><button class="tool" id="swBtn" style="font-size:15px;font-weight:800;padding:8px 14px;border-radius:10px;background:#dcfce7;color:#14532d;border:3px solid #86efac;flex:none">👥 החלפת שחקן</button></div>
     ${stageHtml(MENU_STAGE,0,true)}
     <h1 class="title" style="margin-top:14px">${show("הַרְפַּתְקָאוֹת הַקְּרִיאָה")}</h1>
+    
     <div style="text-align:center;margin:8px 0 22px"><span class="tool" id="toProfile" style="font-size:18px;padding:6px 16px;display:inline-block;cursor:default;background:#bae6fd;color:#0c4a6e;border:2px solid #38bdf8;box-shadow:0 3px 0 #0284c7">${PLAYER.girl?"👧":"👦"} ${show("שֶׁל")} ${esc(PLAYER.name.replace(NIKUD_RE,""))}</span>${streakHtml()}</div>
     ${resumeHtml()}
     <p class="sub big-sub" style="margin-top:6px;margin-bottom:14px"><svg viewBox="0 0 24 24" width="1.05em" height="1.05em" style="vertical-align:-.15em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg> ${show("בְּחַר סִיפּוּר:")}</p>
@@ -2572,6 +2619,10 @@ function menu(){
   $("fbBtn").onclick=()=>{ sfx("click"); feedbackScreen("menu"); };
   $("swBtn").onclick=()=>{ sfx("click"); pickerScreen(); };
   $("lnkAbout").onclick=e=>{ e.preventDefault(); sfx("click"); landingScreen(); };
+  { let r=$("a2hsRow"); if(r) r.remove();
+    const std=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
+    if(!std){ r=document.createElement("div"); r.id="a2hsRow"; r.style.cssText="max-width:var(--cardw,880px);margin:0 auto 8px;padding:0 8px"; r.innerHTML=`<button class="tool" id="a2hsBtn" style="width:100%;font-size:15px;font-weight:800;padding:8px 12px;line-height:1.2;background:#dcfce7;color:#14532d;border:2px solid #4ade80;box-shadow:0 3px 0 #22c55e;display:flex;align-items:center;justify-content:center;gap:8px" aria-label="איך מוסיפים את המשחק למסך הבית"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg>הוסיפו את המשחק למסך הבית</button>`; card.parentNode.insertBefore(r,card); $("a2hsBtn").onclick=()=>{ sfx("click"); a2hsPopup(); }; } }
+
   $("lnkA11y").onclick=e=>{ e.preventDefault(); sfx("click"); legalBox("♿ הצהרת נגישות",`<p>"הרפתקאות הקריאה" הוא משחק קריאה בעברית לילדים. אנחנו רוצים שכמה שיותר ילדים יוכלו לשחק בו בנוחות ובעצמאות, וממשיכים לשפר אותו.</p>
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">כלי נגישות במשחק</h3>
     <p>בלחיצה על כפתור ♿ נגישות (בראש המסך) נפתח תפריט עם האפשרויות האלה:</p>
@@ -2679,7 +2730,8 @@ function menu(){
     $("rsYes").onclick=()=>{ try{ deleteProfileData(PROF_ID); }catch(e){} location.reload(); };
   };
   $("toHelp").onclick = ()=>{ sfx("click"); helpPopup(); };
-  if(!store.get("seenHelp",false)){ store.set("seenHelp",true); setTimeout(helpPopup,350); }
+  if(!store.get("seenHelp",false)){ store.set("seenHelp",true); setTimeout(helpPopup,350); window._afterPop=maybeA2hs; }
+  else setTimeout(maybeA2hs,900);
 }
 
 const LANDING_HTML = card.innerHTML;
