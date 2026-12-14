@@ -1063,7 +1063,7 @@ const SHOP = [
     short:"c",spiky:"c",curly:"c",curlyg:"c",long:"c",ponytail:"c",messy:"c",sidepart:"r",afro:"r",mohawk:"r",wavyg:"r",longcurlyg:"r",braids:"r",bob:"r",buns:"r",
     hc_blue:"r",hc_pink:"r",hc_white:"r",hd_gray:"r",hd_navy:"r",hd_red:"r",hd_green:"r",hd_yellow:"r",hd_black:"r",
     read:"c",read2:"c",sun:"r",dog:"c",cat:"c",parrot:"c",dragon:"r",unicorn:"r",golddragon:"l"};
-  const FREE=["hc_brown","hc_lbrown","hc_black","hc_blond","hc_red","hc_white","afro","longcurlyg","wavyg","braids","bob","buns","sidepart","orange","blue","green","red","purple","black","jeans","p_black","p_gray","p_khaki","p_red","p_green","p_white"];
+  const FREE=["orange","blue","green","red","purple","black","jeans","p_black","p_gray","p_khaki","p_red","p_green","p_white"];
   const find=id=>{ for(const c of SHOP){ const it=c.items.find(i=>i.id===id); if(it) return it; } };
   { const CV={pz_soccer:["r",50],pz_ocean:["r",45],pz_skate:["r",55],pz_school:["c",30],pz_baking:["c",35],pz_concert:["r",60],pz_geo:["r",50],pz_train:["c",40]};
     SHOP.forEach(c=>c.items.forEach(it=>{ const v=CV[it.id]; if(!v) return; it.legacy=it.prize; delete it.prize; it.rar=v[0]; it.price=v[1]; if(it.kind!=="pet"&&it.kind!=="shirt") it.svg=1; })); }
@@ -3345,7 +3345,7 @@ function profileScreen(first){
     </div>
     <button class="next-line" id="pgo">${show("יָאלְלָה, מַתְחִילִים!")} ▶</button>`;
   const HAIRS = SHOP.find(c=>c.cat==="hairstyle").items.filter(h=>(h.rar||"c")==="c"||owned.includes(h.id));
-  const COLS = SHOP.find(c=>c.cat==="haircolor").items.filter(c=>c.free||owned.includes(c.id));
+  const COLS = SHOP.find(c=>c.cat==="haircolor").items.filter(c=>["hc_brown","hc_lbrown","hc_black","hc_blond","hc_red","hc_white"].includes(c.id)||owned.includes(c.id));
   let ssel = eq.skin && SKINS[eq.skin] ? eq.skin : "s2", hsel = eq.hairstyle, csel = eq.haircolor, esel = eq.eyes||EYES[0][0], gsel = (eq.glasses==="read"||eq.glasses==="read2") ? eq.glasses : "", shsel = eq.shirt && SHIRTS.some(x=>x.id===eq.shirt) ? eq.shirt : "orange", pnsel = PANTS.some(x=>x.id===eq.pants) ? eq.pants : "jeans";
   const okHair = (id,g)=>{ const it=HAIRS.find(h=>h.id===id); return it && (!it.only || (it.only==="girl")===g); };
   const paint = ()=>{
@@ -3384,7 +3384,7 @@ function profileScreen(first){
     if(!n){ toast(show("אֶפְשָׁר לִכְתֹּב שֵׁם?")); return; }
     const changedGender = girl !== PLAYER.girl;
     PLAYER = { name: n, girl };
-    eq.hairstyle = hsel; eq.haircolor = csel; eq.eyes = esel; eq.skin = ssel; eq.shirt = shsel; eq.pants = pnsel; if(!owned.includes(pnsel)) owned.push(pnsel); if(gsel==="read"||gsel==="read2"){ eq.glasses=gsel; if(!owned.includes(gsel)) owned.push(gsel); } else if(eq.glasses==="read"||eq.glasses==="read2"){ eq.glasses=null; } if(!owned.includes(shsel)) owned.push(shsel); applySkin(ssel); { const ci=COLS.find(c=>c.id===csel); if(ci && !owned.includes(csel)) owned.push(csel);  const hi=HAIRS.find(h=>h.id===hsel); if(hi && !owned.includes(hsel)) owned.push(hsel); save(); }
+    eq.hairstyle = hsel; if(hsel && !owned.includes(hsel)) owned.push(hsel); eq.haircolor = csel; eq.eyes = esel; eq.skin = ssel; eq.shirt = shsel; eq.pants = pnsel; if(!owned.includes(pnsel)) owned.push(pnsel); if(gsel==="read"||gsel==="read2"){ eq.glasses=gsel; if(!owned.includes(gsel)) owned.push(gsel); } else if(eq.glasses==="read"||eq.glasses==="read2"){ eq.glasses=null; } if(!owned.includes(shsel)) owned.push(shsel); applySkin(ssel); { const ci=COLS.find(c=>c.id===csel); if(ci && !owned.includes(csel)) owned.push(csel);  const hi=HAIRS.find(h=>h.id===hsel); if(hi && !owned.includes(hsel)) owned.push(hsel); save(); }
     store.set("name",n); store.set("girl",girl); store.set("profile",true); store.set("charv2",true); Prof.upsert();
     if(changedGender){
       const GH=["long","ponytail","braids","bob","buns","curlyg","longcurlyg","wavyg","flameg"], BH=["spiky","mohawk","sidepart","afro","curly","messy","flame"];
