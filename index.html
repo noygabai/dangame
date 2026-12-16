@@ -3110,6 +3110,7 @@ const Cloud={
       const [a,au,fs]=await Promise.all([import(FB_BASE+"firebase-app.js"),import(FB_BASE+"firebase-auth.js"),import(FB_BASE+"firebase-firestore.js")]);
       const app=a.initializeApp(FB_CFG);
       this.au=au; this.fs=fs; this.auth=au.getAuth(app); this.db=fs.getFirestore(app);
+      try{ const rr=await au.getRedirectResult(this.auth); if(rr&&rr.user){ try{ localStorage.setItem("danG_cloud","1"); }catch(e){} this._redir=true; } }catch(e){ this._redirErr=e; }
       await new Promise(res=>{ let first=true; au.onAuthStateChanged(this.auth,u=>{ this.user=u; if(first){ first=false; res(); } else if(typeof renderSync==="function") renderSync(); }); });
       this.ready=true; return true;
     })().catch(e=>{ this.loading=null; throw e; });
@@ -3155,7 +3156,7 @@ const Cloud={
     this.synced=true; return "ok";
   },
   async afterLogin(){ try{ localStorage.setItem("danG_cloud","1"); }catch(e){} this.synced=false; return this.sync(); },
-  async google(){ await this.load(); await this.au.signInWithPopup(this.auth,new this.au.GoogleAuthProvider()); this.user=this.auth.currentUser; return this.afterLogin(); },
+  async google(){ await this.load(); const pr=new this.au.GoogleAuthProvider(); const std=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone; if(std){ try{ localStorage.setItem("danG_cloud","1"); }catch(e){} await this.au.signInWithRedirect(this.auth,pr); return "redirect"; } await this.au.signInWithPopup(this.auth,pr); this.user=this.auth.currentUser; return this.afterLogin(); },
   async emailIn(e,p){ await this.load(); await this.au.signInWithEmailAndPassword(this.auth,e,p); this.user=this.auth.currentUser; return this.afterLogin(); },
   async emailUp(e,p){ await this.load(); await this.au.createUserWithEmailAndPassword(this.auth,e,p); this.user=this.auth.currentUser; return this.afterLogin(); },
   async reset(e){ await this.load(); await this.au.sendPasswordResetEmail(this.auth,e); },
