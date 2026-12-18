@@ -3931,11 +3931,22 @@ addEventListener("keydown", e=>{
   if((e.key===" "||e.key==="Enter") && $("more") && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){ e.preventDefault(); $("more").click(); }
 });
 
+function liveSum(){ return starsSum()+Math.max(0,(run?run.stars:0)-((run&&best[run.story])||0)); }
+function prizeWornList(){ const w=store.get("prizeWorn",[]); return Array.isArray(w)?w:[]; }
+function wearPrizeItem(pz){ const k=pz.kind||"hat"; eq[k]=pz.id; if(k==="shirt") eq.hoodie=null; const w=prizeWornList(); if(!w.includes(pz.id)){ w.push(pz.id); store.set("prizeWorn",w); } save(); sfx("buy"); toast(show("דָּן לוֹבֵשׁ")+" "+show(pz.name)+"! 🎉"); }
+function prizePopup(pz){
+  popup(`<h1 class="title" style="font-size:26px">🏆 ${show("פָּתַחְתָּ פְּרָס בְּמַסְלוּל הַהַרְפַּתְקָן!")}</h1><div class="prize prizeWon">${shopPic(pz)}<div class="pw-txt">${show(pz.name)}<br><button class="next-line" id="wearPrizePop">${show("אֶלְבַּשׁ!")}</button></div></div>`);
+  try{ sfx("star"); }catch(e){}
+  $("wearPrizePop").onclick=()=>{ wearPrizeItem(pz); closePopup(); };
+}
 function prizeHtml(){
   const steps=trackSteps(), S=starsSum(), S0=(run&&run.sum0!==undefined)?run.sum0:S;
   const won=steps.find(x=>S0<x.need && S>=x.need);
   if(won){ const pz=won.it;
     return `<div class="prize prizeWon">${shopPic(pz)}<div class="pw-txt"><b>🏆 ${show("פָּתַחְתָּ פְּרָס בְּמַסְלוּל הַהַרְפַּתְקָן!")}</b><br>${show(pz.name)}<br><button class="next-line" id="wearPrize" data-id="${pz.id}">${show("אֶלְבַּשׁ!")}</button></div></div>`; }
+  const wl=prizeWornList(), old=steps.slice().reverse().find(x=>S>=x.need && !wl.includes(x.it.id) && eq[x.it.kind||"hat"]!==x.it.id);
+  if(old){ const pz=old.it;
+    return `<div class="prize prizeWon">${shopPic(pz)}<div class="pw-txt"><b>🏆 ${show("יֵשׁ לְךָ פְּרָס מֵהַמַּסְלוּל!")}</b><br>${show(pz.name)}<br><button class="next-line" id="wearPrize" data-id="${pz.id}">${show("אֶלְבַּשׁ!")}</button></div></div>`; }
   const nx=steps.find(x=>S<x.need);
   if(!nx) return "";
   return `<div class="prize" style="background:#f0f9ff;border-color:#bae6fd"><div style="width:84px">${shopPic(nx.it)}</div><div><b>${show("הַפְּרָס הַבָּא בַּמַּסְלוּל")}</b><br>${show(`עוֹד ${nx.need-S} כּוֹכָבִים`)}</div></div>`;
@@ -4118,7 +4129,7 @@ function bindEnd(){
   if($("endStkNext")) $("endStkNext").onclick = ()=>{ sfx("click"); $("endP1").style.display="none"; $("endP2").style.display=""; const c=$("endP2").closest(".card,#card")||card; c.scrollTop=0; window.scrollTo(0,0); };
   $("homeBtn").style.display="none";
   bindAdRewards();
-  if($("wearPrize")) $("wearPrize").onclick = ()=>{ const pz=itemById($("wearPrize").dataset.id); {const k=pz.kind||"hat"; eq[k]=pz.id; if(k==="shirt") eq.hoodie=null;} save(); sfx("buy"); toast(show("דָּן לוֹבֵשׁ")+" "+show(pz.name)+"! 🎉"); $("wearPrize").remove(); };
+  if($("wearPrize")) $("wearPrize").onclick = ()=>{ wearPrizeItem(itemById($("wearPrize").dataset.id)); $("wearPrize").remove(); };
   $("other").onclick = menu;
   $("endFb").onclick = ()=>feedbackScreen("end");
   $("again").onclick = restartStory;
@@ -4165,7 +4176,7 @@ function setFb(t, ok){ const fb=$("fb"); fb.textContent=t; fb.className="feedbac
 function correct(sc, earnsStar){
   const first = !run.answered.has(run.scene);
   run.answered.add(run.scene);
-  if(earnsStar && first){ sfx("star"); run.stars++; addCoins(3); setFb(show("נָכוֹן! קִיבַּלְתָּ כּוֹכָב וְ־3 מַטְבְּעוֹת!")+" ⭐", true); miniBurst(); }
+  if(earnsStar && first){ sfx("star"); const _s0=liveSum(); run.stars++; { const _w=trackSteps().find(x=>_s0<x.need && liveSum()>=x.need); if(_w) setTimeout(()=>prizePopup(_w.it),1100); } addCoins(3); setFb(show("נָכוֹן! קִיבַּלְתָּ כּוֹכָב וְ־3 מַטְבְּעוֹת!")+" ⭐", true); miniBurst(); }
   else { sfx("correct"); setFb(show("נָכוֹן! כָּל הַכָּבוֹד!")+" 👏", true); }
   hud();
   setTimeout(()=>goTo(sc.next), 1700);
