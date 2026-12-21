@@ -1047,6 +1047,34 @@ body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;ma
   .popup{z-index:200!important}
   .hp-box{max-height:92dvh!important;overflow:auto}
   @media (max-height:720px){.hp-h{font-size:24px!important;margin-top:10px!important}.hp-p{font-size:16px!important;min-height:0!important}.hp-btn{font-size:20px!important;padding:6px 0!important}}
+  body[data-scr=picker] .pk-card{background:#fff!important;border:0!important;border-radius:26px!important;box-shadow:0 2px 10px rgba(24,32,54,.14)!important;padding:16px 8px!important;color:#182036!important}
+  body[data-scr=picker] .pk-card b{font-weight:900;font-size:22px}
+  body[data-scr=picker] .pk-hero{background:none!important;box-shadow:none!important;border:0!important}
+  body[data-scr=picker] .pk-card:hover{transform:none;box-shadow:0 4px 14px rgba(24,32,54,.2)!important}
+  body[data-scr=picker] .pk-new{background:transparent!important;border:3px dashed #182036!important;box-shadow:none!important}
+  body[data-scr=picker] .pk-plus{color:#182036!important;background:#FACC15;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:42px}
+  body[data-scr=picker] .pk-login{background:#fff!important;border:0!important;box-shadow:0 2px 10px rgba(24,32,54,.12);border-radius:24px!important}
+  body[data-scr=picker] .pk-login p{color:#334155!important}
+  body[data-scr=picker] .pk-login .tool,body[data-scr=picker] #pkBack{background:#FACC15!important;color:#182036!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important;border-radius:30px!important;font-weight:900!important}
+  body[data-scr=picker] .pk-grid{gap:14px}
+  body[data-scr=parent] .sync,body[data-scr=parent] .l-box,body[data-scr=parent] .par-p{background:#fff!important;border:0!important;border-radius:26px!important;box-shadow:0 2px 10px rgba(24,32,54,.12)!important}
+  body[data-scr=parent] .card h2,body[data-scr=parent] .card h3,body[data-scr=parent] .sync h2,body[data-scr=parent] .l-box h2{color:#182036!important;font-weight:900!important}
+  body[data-scr=parent] .card p,body[data-scr=parent] .card .sub{color:#334155!important}
+  body[data-scr=parent] .sbtn{background:#FACC15!important;color:#182036!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important;border-radius:30px!important;font-weight:900!important}
+  body[data-scr=parent] .sync button:not(.sbtn),body[data-scr=parent] .row2 button{background:#FACC15!important;color:#182036!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important;border-radius:30px!important;font-weight:900!important}
+  body[data-scr=parent] .row2 button:first-child{background:#fff!important}
+  body[data-scr=parent] .l-plinks a,body[data-scr=parent] .l-plinks button{background:#eef6ff!important;color:#182036!important;border:0!important;border-radius:24px!important;font-weight:800!important}
+  body[data-scr=parent] .par-stats>*{background:#eef6ff!important;border-radius:20px!important}
+  body[data-scr=parent] .par-stats b{color:#182036!important}
+  body[data-scr=parent] .par-p h2,body[data-scr=parent] .par-p h3{color:#182036!important}
+  body[data-scr=parent] .or{color:#64748b}
+  body[data-scr=help] .help-list li{background:#fff!important;border:0!important;border-radius:22px!important;box-shadow:0 2px 8px rgba(24,32,54,.1)!important}
+  body[data-scr=help] .help-list li span:last-child{color:#182036!important}
+  body[data-scr=help] #ok,body[data-scr=gift] #noHat{background:#FACC15!important;color:#182036!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important;border-radius:30px!important;font-weight:900!important}
+  body[data-scr=gift] .big-sub,body[data-scr=gift] .sub{color:#182036!important;font-weight:800}
+  body[data-scr=gift] .item{background:#fff!important;border:0!important;border-radius:24px!important;box-shadow:0 2px 10px rgba(24,32,54,.14)!important;color:#182036!important}
+  body[data-scr=gift] .item:hover{transform:none}
+  body[data-scr=feedback] .card .sub,body[data-scr=profile] .card .sub{color:#182036!important;font-weight:800}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3305757661163348" crossorigin="anonymous"></script>
 <style>
@@ -3946,7 +3974,7 @@ function giftHat(){
   const pick = ["explorer","cap"].concat(PLAYER.girl ? ["bow","flowers"] : ["beanie","cowboy"]).map(id=>hats.find(h=>h.id===id)).filter(Boolean);
   const nm = it => PLAYER.girl && it.nameF ? it.nameF : it.name;
   card.innerHTML = `
-    <h1 class="title">🎁 ${show("מַתָּנָה בִּשְׁבִילְךָ!")}</h1>
+    <h1 class="title">${show("מַתָּנָה בִּשְׁבִילְךָ")}</h1>
     <p class="sub big-sub">${show("בְּחַר כּוֹבַע אֶחָד, הוּא שֶׁלְּךָ בְּחִינָּם:")}</p>
     <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px">${pick.map(h=>`<button class="item" data-h="${h.id}" style="width:130px;padding:8px 6px">${shopPic(h).split("filter:grayscale(1) brightness(.7)").join("")}<span class="nm" style="font-size:15px">${show(nm(h))}</span></button>`).join("")}</div>
     <div class="row"><button class="tool" id="noHat">${show("בְּלִי כּוֹבַע")}</button></div>`;
@@ -4112,6 +4140,7 @@ function HELP_ITEMS(){ return [
     ["💪","רוֹצֶה אֶתְגָּר? כַּבֵּה אֶת הַנִּיקּוּד לְמַעְלָה!"]
   ]; }
 function help(){
+  menu(); helpPopup(); return;
   screen="help"; hud(); swapCard();
   const items = [
     ["📖","קוֹרְאִים אֶת הַסִּיפּוּר וּבוֹחֲרִים מָה לַעֲשׂוֹת. כָּל בְּחִירָה מוֹבִילָה לְמָקוֹם אַחֵר!"],
@@ -4127,9 +4156,9 @@ function help(){
     ["💪","רוֹצֶה אֶתְגָּר? כַּבֵּה אֶת הַנִּיקּוּד לְמַעְלָה!"]
   ];
   card.innerHTML = `
-    <h1 class="title">❓ ${show("אֵיךְ מְשַׂחֲקִים?")}</h1>
+    <h1 class="title">${show("אֵיךְ מְשַׂחֲקִים?")}</h1>
     <ul class="help-list">${items.map(([ic,t])=>`<li><span class="ic">${ic}</span><span>${show(t)}</span></li>`).join("")}</ul>
-    <div class="row"><button class="next-line" id="ok">${show("הֵבַנְתִּי, בּוֹא נְשַׂחֵק!")} 🚀</button></div>`;
+    <div class="row"><button class="next-line" id="ok">${show("הֵבַנְתִּי, בּוֹא נְשַׂחֵק")}</button></div>`;
   $("ok").onclick = menu;
 }
 
