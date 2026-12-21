@@ -1037,6 +1037,16 @@ body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;ma
   body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card input,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card select,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card textarea{border:2px solid #cbd5e1!important;box-shadow:none!important}
   body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .ptab,body[data-scr=profile] .item{border:0!important;box-shadow:none!important;background:#eef6ff!important}
   body[data-scr=profile] .ptab.on,body[data-scr=profile] .item.on{background:#FACC15!important}
+  .bk-endbig{width:112px;height:112px;margin:6px auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+  .bk-slot.isnew{border-style:solid!important;border-color:#FACC15!important;box-shadow:0 0 0 4px rgba(250,204,21,.5)!important;animation:bkpop .6s}
+  .bk-slot.isnew::after{content:"חדש";position:absolute;bottom:-8px;inset-inline-end:6px;background:#ef4444;color:#fff;font-weight:900;font-size:12px;padding:1px 10px;border-radius:20px}
+  header .tool.ic{width:40px;height:40px;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center;justify-content:center;flex:none}
+  header .tool.ic[hidden],header .tool.ic[style*="display: none"]{display:none!important}
+  header .tool.ic svg{display:block}
+  header .tool.ic[aria-pressed=false]{opacity:.6}
+  .popup{z-index:200!important}
+  .hp-box{max-height:92dvh!important;overflow:auto}
+  @media (max-height:720px){.hp-h{font-size:24px!important;margin-top:10px!important}.hp-p{font-size:16px!important;min-height:0!important}.hp-btn{font-size:20px!important;padding:6px 0!important}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3305757661163348" crossorigin="anonymous"></script>
 <style>
@@ -1068,18 +1078,18 @@ body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;ma
 </defs></svg>
 <header>
   <div class="nav">
-    <button class="tool" id="a11yBtn" aria-label="תפריט נגישות" aria-haspopup="dialog" title="נגישות">♿ נגישות</button>
+    <button class="tool ic" id="a11yBtn" aria-label="תפריט נגישות" aria-haspopup="dialog" title="נגישות"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5.5M9 21l3-5.5 3 5.5"/></svg></button>
     <button class="tool" id="parBtn" style="display:none;background:#fef3c7;color:#78350f;border:2px solid #fcd34d;user-select:none;touch-action:manipulation" aria-label="להורים, לחיצה ארוכה לכניסה">👨‍👩‍👧 להורים <small style="font-size:11px;font-weight:400">(לחיצה ארוכה)</small></button>
-    <button class="tool" id="homeBtn" title="תפריט">🏠</button>
-    <button class="tool" id="backBtn" title="חזור לעמוד הקודם" aria-label="חזור"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="tool" id="restartBtn" title="להתחיל את הסיפור מההתחלה">🔄 מההתחלה</button>
+    <button class="tool ic" id="homeBtn" title="תפריט" aria-label="תפריט"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
+    <button class="tool ic" id="backBtn" title="חזור לעמוד הקודם" aria-label="חזור"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="tool ic" id="restartBtn" title="להתחיל את הסיפור מההתחלה" aria-label="להתחיל את הסיפור מההתחלה"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg></button>
   </div>
   <div class="hud">
     <span class="pill" id="starPill" title="כוכבים בסיפור">⭐ <span id="stars">0</span></span>
     <span class="pill" id="coinPill" title="מטבעות – אפשר לקנות בחנות"><svg class="coinic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#f59e0b"/><circle cx="16" cy="16" r="13" fill="#facc15" stroke="#b45309" stroke-width="1.5"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fde68a" stroke-width="1.4"/><path d="M8 7a10 10 0 0 1 9-3" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/><text x="16" y="21.5" text-anchor="middle" font-size="15" font-weight="900" font-family="Arial,sans-serif" fill="#92400e">₪</text></svg> <span id="coins">0</span></span>
     <span class="pill" id="helpPill" title="עזרי הקראה" style="display:none">🔊 <span id="helps">5</span></span>
-    <button class="tool" id="soundBtn" aria-pressed="true">🎵 צלילים</button>
-    <button class="tool" id="nikudBtn" aria-pressed="true">נִיקּוּד: פועל</button>
+    <button class="tool ic" id="soundBtn" aria-pressed="true" aria-label="צלילים" title="צלילים"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button>
+    <button class="tool ic" id="nikudBtn" aria-pressed="true" aria-label="ניקוד" title="ניקוד"><b style="font-size:21px;line-height:1">אָ</b></button>
     <button class="tool" id="smaller" hidden style="display:none" aria-label="אותיות קטנות יותר">א−</button>
     <button class="tool" id="bigger" hidden style="display:none" aria-label="אותיות גדולות יותר">א+</button>
   </div>
@@ -1481,7 +1491,7 @@ function applyPrefs(){
   document.documentElement.style.setProperty("--fs", fs+"px");
   document.documentElement.style.setProperty("--z", (fs/30).toFixed(3));
   $("nikudBtn").setAttribute("aria-pressed", nikud);
-  $("nikudBtn").textContent = nikud ? "נִיקּוּד: פועל" : "ניקוד: כבוי";
+  $("nikudBtn").innerHTML = nikud ? '<b style="font-size:21px;line-height:1">אָ</b>' : '<b style="font-size:21px;line-height:1;opacity:.55">א</b>'; $("nikudBtn").setAttribute("aria-label", nikud?"ניקוד: פועל":"ניקוד: כבוי"); $("nikudBtn").title=nikud?"ניקוד: פועל":"ניקוד: כבוי";
 }
 const TOPBACK_HTML = `<div class="topBack"><button type="button" aria-label="חזור" title="חזור"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
 function ensureTopBack(){
@@ -1513,7 +1523,7 @@ new MutationObserver(()=>ensureTopBack()).observe(document.getElementById("card"
   document.body.appendChild(n);
   n.querySelector('[data-tab=stories]').onclick=()=>{ sfx("click"); menu(); };
   n.querySelector('[data-tab=shop]').onclick=()=>{ sfx("click"); shop(); };
-  n.querySelector('[data-tab=book]').onclick=()=>{ sfx("click"); bookPage=0; stickerBook(); };
+  n.querySelector('[data-tab=book]').onclick=()=>{ sfx("click"); window._newStk=null; bookPage=0; stickerBook(); };
   const pb=n.querySelector('[data-tab=parents]'); let t=null;
   const start=e=>{ e.preventDefault(); pb.classList.add("holding"); t=setTimeout(()=>{ t=null; pb.classList.remove("holding"); sfx("click"); parentScreen(); },1200); };
   const stop=()=>{ pb.classList.remove("holding"); if(t){ clearTimeout(t); t=null; toast("לחיצה ארוכה כדי להיכנס"); } };
@@ -1674,7 +1684,7 @@ function stageSounds(fresh, flash, line){
 }
 function applySound(){
   $("soundBtn").setAttribute("aria-pressed", soundOn);
-  $("soundBtn").textContent = soundOn ? "🎵 צלילים" : "🔇 שקט";
+  $("soundBtn").innerHTML = soundOn ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M17 9.500l5 5M22 9.500l-5 5"/></svg>'; $("soundBtn").setAttribute("aria-label", soundOn?"צלילים: פועל":"צלילים: כבוי"); $("soundBtn").title=soundOn?"צלילים":"שקט";
 }
 
 // =====================================================================
@@ -1720,46 +1730,52 @@ function maybeA2hs(){
   store.set("seenA2hs",true); setTimeout(a2hsPopup,250);
 }
 function a2hsPopup(){
-  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  const ICON={
-    share:'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5.5A1.5 1.5 0 0 0 4 12.5v7A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H18"/></svg>',
-    plus:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M12 8v8M8 12h8"/></svg>',
-    dots:'<svg viewBox="0 0 24 24" width="30" height="30" fill="#374151"><circle cx="12" cy="5" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="19" r="2.1"/></svg>',
-    inst:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7M9 12l3 3 3-3"/></svg>'
+  hpCss();
+  let ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const SH='<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5.500A1.500 1.500 0 0 0 4 12.500v7A1.500 1.500 0 0 0 5.500 21h13a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500H18"/></svg>';
+  const PL='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#182036" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="3.500"/><path d="M12 8v8M8 12h8"/></svg>';
+  const DT='<svg viewBox="0 0 24 24" width="36" height="36" fill="#374151"><circle cx="12" cy="5" r="2.100"/><circle cx="12" cy="12" r="2.100"/><circle cx="12" cy="19" r="2.100"/></svg>';
+  const IN='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#182036" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M12 7.500v7M9 12l3 3 3-3"/></svg>';
+  const wrap=h=>`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">${h}</div>`;
+  const bar=i=>`<div style="background:#fff;border-radius:22px;padding:14px 30px;box-shadow:0 3px 0 rgba(24,32,54,.15)">${i}</div>`;
+  const row=(t,i)=>`<div style="background:#fff;border-radius:18px;padding:12px 18px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:19px;box-shadow:0 3px 0 rgba(24,32,54,.15)"><span>${t}</span>${i}</div>`;
+  const btn=(t,c)=>`<div style="background:${c};color:#fff;font-weight:900;font-size:22px;border-radius:30px;padding:10px 34px;box-shadow:0 3px 0 rgba(24,32,54,.25)">${t}</div>`;
+  const intro={st:wrap(`<div style="width:104px;height:170px;border-radius:24px;background:#182036;padding:8px;box-sizing:border-box"><div style="height:100%;border-radius:17px;background:#e0f2fe;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 6px;align-content:start"><i style="aspect-ratio:1;border-radius:9px;background:#cbd5e1"></i><i style="aspect-ratio:1;border-radius:9px;background:#cbd5e1"></i><i style="aspect-ratio:1;border-radius:9px;background:#cbd5e1"></i><i style="aspect-ratio:1;border-radius:9px;background:#FACC15;border:2px solid #182036;display:grid;place-items:center;font-weight:900;font-size:13px;color:#182036;box-shadow:0 0 0 4px rgba(250,204,21,.5)">א</i></div></div>`),h:"הַמִּשְׂחָק כְּמוֹ אַפְּלִיקַצְיָה",p:"אֲנַחְנוּ מוֹסִיפִים לוֹ אִיקוֹן עַל הַמָּסָךְ. נִפְתָּח בְּלַחִיצָה אַחַת, בְּלִי לְחַפֵּשׂ בַּדַּפְדְּפָן"};
+  const plat={
+    ios:[{st:wrap(bar(SH)+'<div style="font-weight:700;font-size:15px;color:#334155">כפתור השיתוף, בתחתית Safari</div>'),h:"לוֹחֲצִים עַל שִׁיתּוּף",p:"הַכַּפְתּוֹר עִם הַחֵץ, בְּתַחְתִּית הַמָּסָךְ"},
+      {st:wrap(row("הוסף למסך הבית",PL)),h:"בּוֹחֲרִים הוֹסֵף לְמָסָךְ הַבַּיִת",p:"צָרִיךְ לִגְלֹל קְצָת בַּתַּפְרִיט"},
+      {st:wrap(btn("הוסף","#0a84ff")),h:"לוֹחֲצִים הוֹסֵף",p:"וְזֶהוּ, הָאִיקוֹן יוֹפִיעַ בַּמָּסָךְ"}],
+    and:[{st:wrap(bar(DT)+'<div style="font-weight:700;font-size:15px;color:#334155">שלוש נקודות, למעלה ב-Chrome</div>'),h:"לוֹחֲצִים עַל שָׁלוֹשׁ נְקֻדּוֹת",p:"בַּפִּנָּה הָעֶלְיוֹנָה שֶׁל Chrome"},
+      {st:wrap(row("התקנת אפליקציה",IN)),h:"בּוֹחֲרִים הַתְקָנַת אַפְּלִיקַצְיָה",p:"אוֹ הוֹסָפָה לְמָסָךְ הַבַּיִת"},
+      {st:wrap(btn("התקנה","#1a73e8")),h:"לוֹחֲצִים הַתְקָנָה",p:"וְזֶהוּ, הָאִיקוֹן יוֹפִיעַ בַּמָּסָךְ"}]};
+  const last={st:wrap('<div style="background:#fff;border-radius:22px;padding:14px 18px;text-align:center;font-weight:700;font-size:16px;line-height:1.5;box-shadow:0 3px 0 rgba(24,32,54,.15)">נפתח מתוך פייסבוק או אינסטגרם?<br>צריך לפתוח את הקישור ב-<b id="a2br"></b></div><button class="hp-more" id="a2copy" style="font-size:18px;font-weight:800;color:#182036;text-decoration:none;background:#fff;border:3px solid #182036;border-radius:30px;padding:8px 22px;margin:0">העתקת קישור למשחק</button><a id="a2int" href="intent://kriadventure.com/#Intent;scheme=https;package=com.android.chrome;end" style="font-weight:800;color:#0369a1;font-size:16px">פתיחה ב-Chrome</a>'),h:"לֹא עוֹבֵד?",p:"מַעֲתִיקִים אֶת הַקִּישּׁוּר וְנִכְנָסִים מֵהַדַּפְדְּפָן"};
+  popup("");
+  const box=document.querySelector("#popup .pop-box"); box.classList.add("hp-box");
+  let i=0, chosen=false;
+  const pick=()=>{
+    box.innerHTML=`<div class="hp-top"><span></span><button class="hp-skip" id="hpSkip">${show("דַּלְּגוּ")}</button></div>
+      <div class="hp-stage">${wrap(intro.st.replace(/position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px/,""))}</div>
+      <h2 class="hp-h">${show("הַמִּשְׂחָק כְּמוֹ אַפְּלִיקַצְיָה")}</h2><p class="hp-p">${show("אֵיזֶה טֵלֵפוֹן יֵשׁ לָכֶם?")}</p>
+      <button class="hp-btn" id="pkIos">אייפון</button><button class="hp-btn" id="pkAnd" style="background:#7dd3fc">אנדרואיד</button>`;
+    $("hpSkip").onclick=()=>{ sfx("click"); closePopup(); };
+    $("pkIos").onclick=()=>{ sfx("click"); ios=true; chosen=true; i=0; draw(); };
+    $("pkAnd").onclick=()=>{ sfx("click"); ios=false; chosen=true; i=0; draw(); };
   };
-  const step=(n,txt,mock)=>`<div class="a2-step"><span class="a2-n">${n}</span><div class="a2-t">${txt}</div><div class="a2-m">${mock}</div></div>`;
-  const iosHtml=
-    step(1,"לוחצים על כפתור השיתוף בתחתית Safari",`<div class="a2-bar">${ICON.share}</div>`)+
-    step(2,"גוללים ובוחרים ״הוסף למסך הבית״",`<div class="a2-row"><span>הוסף למסך הבית</span>${ICON.plus}</div>`)+
-    step(3,"לוחצים ״הוסף״ למעלה",`<div class="a2-btn">הוסף</div>`);
-  const andHtml=
-    step(1,"לוחצים על שלוש הנקודות בפינה העליונה של Chrome",`<div class="a2-bar">${ICON.dots}</div>`)+
-    step(2,"בוחרים ״הוספה למסך הבית״ או ״התקנת אפליקציה״",`<div class="a2-row"><span>התקנת אפליקציה</span>${ICON.inst}</div>`)+
-    step(3,"לוחצים ״התקנה״ או ״הוספה״",`<div class="a2-btn" style="background:#1a73e8">התקנה</div>`);
-  popup(`<style>
-    .a2-tabs{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
-    .a2-tab{font-size:17px;font-weight:800;padding:8px 18px;border-radius:999px;border:3px solid #bae6fd;background:#fff;color:#0c4a6e;cursor:pointer}
-    .a2-tab.on{background:#0ea5e9;border-color:#0369a1;color:#fff}
-    .a2-step{display:grid;grid-template-columns:34px minmax(0,1fr) 112px;box-sizing:border-box;overflow:hidden;gap:10px;align-items:center;text-align:right;background:#f0f9ff;border:2px solid #bae6fd;border-radius:16px;padding:10px 12px;margin:8px 0}
-    .a2-n{width:30px;height:30px;border-radius:50%;background:#0ea5e9;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
-    .a2-t{font-size:17px;line-height:1.35;font-weight:700;color:#0c4a6e}
-    .a2-m{display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%}
-    .a2-bar{background:#fff;border:2px solid #d1d5db;border-radius:14px;padding:8px 18px;box-shadow:0 2px 0 #d1d5db}
-    .a2-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:2px solid #d1d5db;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;color:#111827;max-width:100%;box-sizing:border-box}
-    .a2-btn{background:#0a84ff;color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:6px 18px}
-    @media (max-width:430px){.a2-step{grid-template-columns:30px minmax(0,1fr);}.a2-m{grid-column:1 / -1}}
-  </style>
-  <h1 class="title" style="font-size:28px">הוספה למסך הבית</h1>
-  <p class="sub" style="font-size:17px;margin:0 0 6px">כך המשחק נפתח כמו אפליקציה, עם אייקון משלו</p>
-  <div class="a2-tabs"><button class="a2-tab ${ios?"on":""}" data-t="ios">אייפון</button><button class="a2-tab ${ios?"":"on"}" data-t="and">אנדרואיד</button></div>
-  <div id="a2ios" ${ios?"":"hidden"}>${iosHtml}</div><div id="a2and" ${ios?"hidden":""}>${andHtml}</div>
-  <div style="margin:12px 0 4px;text-align:center">
-    <p style="font-size:15px;line-height:1.4;margin:0 0 8px;color:#475569">נפתח מתוך פייסבוק או אינסטגרם? מעתיקים את הקישור ופותחים אותו ב-<b id="a2br">${ios?"Safari":"Chrome"}</b></p>
-    <button class="tool" id="a2copy" style="font-size:17px;font-weight:800;padding:10px 18px;background:#e0f2fe;color:#0c4a6e;border:2px solid #7dd3fc">העתקת קישור למשחק</button>
-    <div id="a2int" style="margin-top:8px" ${ios?"hidden":""}><a href="intent://kriadventure.com/#Intent;scheme=https;package=com.android.chrome;end" style="font-size:16px;font-weight:800;color:#0369a1">פתיחה ב-Chrome</a></div>
-  </div>`);
-  $("a2copy").onclick=async()=>{ const u="https://kriadventure.com"; let ok=false; try{ await navigator.clipboard.writeText(u); ok=true; }catch(e){ try{ const t=document.createElement("textarea"); t.value=u; t.style.cssText="position:fixed;opacity:0"; document.body.appendChild(t); t.select(); ok=document.execCommand("copy"); t.remove(); }catch(_){} } sfx("click"); toast(ok?"הקישור הועתק":"kriadventure.com"); };
-  document.querySelectorAll(".a2-tab").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".a2-tab").forEach(x=>x.classList.toggle("on",x===b)); $("a2ios").hidden=b.dataset.t!=="ios"; $("a2and").hidden=b.dataset.t!=="and"; $("a2br").textContent=b.dataset.t==="ios"?"Safari":"Chrome"; $("a2int").hidden=b.dataset.t==="ios"; });
+  const draw=()=>{
+    if(!chosen){ pick(); return; }
+    const steps=[intro,...plat[ios?"ios":"and"],last], lastI=i===steps.length-1, s=steps[i];
+    box.innerHTML=`<div class="hp-top"><span class="hp-chip">${i+1} / ${steps.length}</span>${lastI?"<span></span>":`<button class="hp-skip" id="hpSkip">${show("דַּלְּגוּ")}</button>`}</div>
+      <div class="hp-stage">${s.st}</div><h2 class="hp-h">${show(s.h)}</h2><p class="hp-p">${show(s.p)}</p>
+      <div class="hp-dots">${steps.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
+      <button class="hp-btn" id="hpNext">${show(lastI?"הֵבַנְתִּי":"הַבָּא")}</button>
+      <button class="hp-more" id="a2sw">${ios?"יש לי אנדרואיד":"יש לי אייפון"}</button>`;
+    if(lastI){ $("a2br").textContent=ios?"Safari":"Chrome"; $("a2int").style.display=ios?"none":""; }
+    $("hpNext").onclick=()=>{ sfx("click"); if(lastI) closePopup(); else { i++; draw(); } };
+    if($("hpSkip")) $("hpSkip").onclick=()=>{ sfx("click"); closePopup(); };
+    $("a2sw").onclick=()=>{ ios=!ios; if(i>0&&i<steps.length-1) i=1; draw(); };
+    if($("a2copy")) $("a2copy").onclick=async()=>{ const u="https://kriadventure.com"; let ok=false; try{ await navigator.clipboard.writeText(u); ok=true; }catch(e){ try{ const t=document.createElement("textarea"); t.value=u; t.style.cssText="position:fixed;opacity:0"; document.body.appendChild(t); t.select(); ok=document.execCommand("copy"); t.remove(); }catch(_){} } sfx("click"); toast(ok?"הקישור הועתק":"kriadventure.com"); };
+  };
+  draw();
 }
 function closePopup(){ const m=$("popup"); if(m) m.remove(); const f=window._afterPop; window._afterPop=null; if(f) setTimeout(f,300); }
 const DICT={"אנטרקטיקה": ["🧊", "יבשת קרה מאוד בקצה העולם, מכוסה בקרח"], "אוקינוסים": ["🌊", "ימים ענקיים וגדולים מאוד"], "גאוגרפיה": ["🗺️", "לימוד על מדינות, הרים, נהרות וימים"], "גלובוס": ["🌍", "כדור שמראה את כל כדור הארץ"], "יבשת": ["🌍", "חלק גדול מאוד של אדמה, כמו אפריקה"], "בדולח": ["💎", "אבן יקרה, צלולה וזוהרת"], "זכוכית": ["🪟", "חומר שקוף וקשה שאפשר לראות דרכו"], "זרקורים": ["🔦", "פנסים חזקים שמאירים את הבמה"], "מיקרופון": ["🎤", "מכשיר שמגביר את הקול"], "סאונד": ["🔊", "הקולות והצלילים"], "מיקסר": ["🥣", "מכשיר במטבח שמערבב מהר"], "קקטוס": ["🌵", "צמח עם קוצים שגדל במדבר"], "קקטוסים": ["🌵", "צמחים עם קוצים שגדלים במדבר"], "מדבר": ["🏜️", "מקום יבש וחם עם הרבה חול"], "פירמידות": ["🔺", "בניינים ענקיים ועתיקים במצרים"], "הנילוס": ["🌊", "הנהר הארוך של מצרים"], "נילוס": ["🌊", "הנהר הארוך של מצרים"], "פינגוינים": ["🐧", "ציפורים שלא עפות וגרות בקור"], "תמנון": ["🐙", "חיה בים עם שמונה זרועות"], "דולפין": ["🐬", "חיה חכמה וידידותית שחיה בים"], "סנפירים": ["🐟", "חלקים שעוזרים לדג לשחות"], "אלמוגים": ["🪸", "חיות קטנות בים שבונות שוניות צבעוניות"], "דינוזאור": ["🦖", "חיה ענקית שחיה לפני מיליוני שנים"], "אוגר": ["🐹", "חיה קטנה ופרוותית שאוהבת לרוץ בגלגל"], "דרקון": ["🐉", "חיה דמיונית ענקית שנושפת אש"], "נפוליאון": ["👑", "קיסר מפורסם של צרפת"], "קיסר": ["👑", "שליט של ארץ גדולה"], "ממלכה": ["🏰", "ארץ שמלך או מלכה שולטים בה"], "מבצר": ["🏰", "בניין חזק שמגן מפני אויבים"], "מגדל": ["🗼", "בניין גבוה וצר"], "שרביט": ["🪄", "מקל של קסם"], "כשוף": ["✨", "קסם"], "אקדמיה": ["🏫", "בית ספר מיוחד ללימודים"], "אלפן": ["🏫", "בית ספר ללימוד שפה"], "ספרנית": ["📚", "אישה שעובדת בספרייה ומסדרת ספרים"], "ספריה": ["📚", "מקום עם הרבה ספרים להשאלה"], "מוזיאון": ["🖼️", "מקום שמציגים בו דברים חשובים ויפים"], "מדריך": ["🧭", "מי שמסביר ומוביל אחרים"], "שופט": ["🧑‍⚖️", "מי שמחליט מי ניצח או מה נכון"], "שופטים": ["🧑‍⚖️", "אנשים שמחליטים מי ניצח"], "שופטת": ["🧑‍⚖️", "אישה שמחליטה מי ניצח"], "שוער": ["🧤", "שחקן שמגן על השער בכדורגל"], "מאמן": ["📣", "מי שמלמד ומכין שחקנים"], "תחרות": ["🏆", "משחק שכמה אנשים מנסים לנצח בו"], "רמפה": ["🛹", "משטח משופע שמחליקים עליו"], "סקייטבורד": ["🛹", "קרש עם גלגלים שמחליקים עליו"], "גיימר": ["🎮", "מי שאוהב לשחק משחקי מחשב"], "טריילר": ["🎬", "קטע קצר שמציג סרט או משחק חדש"], "פורטל": ["🌀", "דלת קסומה למקום אחר"], "פיקסלים": ["🟦", "נקודות קטנות שמרכיבות תמונה במסך"], "אינטרנט": ["🌐", "רשת שמחברת מחשבים בכל העולם"], "קליטה": ["📶", "היכולת של הטלפון להתחבר לרשת"], "סיסמה": ["🔑", "מילה סודית שפותחת מקום"], "מקלדת": ["⌨️", "לוח כפתורים שמקלידים בו"], "טכנאי": ["🔧", "מי שמתקן מכשירים"], "טורבו": ["🚀", "מהירות גבוהה במיוחד"], "קטיפתי": ["🧸", "רך וחלק כמו קטיפה"], "זהובה": ["🥇", "בצבע זהב"], "כבידה": ["🌍", "הכוח שמושך אותנו אל האדמה"], "חללית": ["🚀", "כלי שטס בחלל"], "מהירות": ["💨", "כמה מהר משהו זז"], "סקרנות": ["🤔", "רצון לדעת ולגלות דברים"], "בהתלהבות": ["🤩", "בשמחה גדולה"], "בזריזות": ["⚡", "במהירות"], "ביאוש": ["😞", "בהרגשה שאין תקווה"], "בגאוה": ["😌", "בהרגשה של גאווה"], "חגיגית": ["🎉", "בצורה שמחה ומיוחדת"], "מסחרר": ["😵‍💫", "משהו שגורם לראש להסתובב"], "מתכרבל": ["🧸", "מתקפל ונצמד כדי להרגיש חם"], "מצטופפים": ["🫂", "מתקרבים מאוד אחד לשני"], "מתעטף": ["🧣", "מכסה את עצמו"], "מתפלאים": ["😮", "מרגישים הפתעה גדולה"], "יתחרט": ["😔", "יצטער על משהו שעשה"], "מזנקים": ["🏃", "קופצים ורצים במהירות קדימה"], "עלולה": ["⚠️", "אולי תקרה, והיא לא טובה"], "עשרות": ["🔟", "הרבה, עשר ועוד עשר ועוד עשר"], "דיוקן": ["🖼️", "ציור או תמונה של פנים של אדם"], "זוהרת": ["✨", "מאירה ונוצצת"], "זוהרות": ["✨", "מאירות ונוצצות"], "פיצוץ": ["💥", "קול חזק ופתאומי"], "מדורה": ["🔥", "אש גדולה שמדליקים בחוץ"], "קפואים": ["🥶", "קרים כמו קרח"], "ירושלים": ["🇮🇱", "בירת ישראל"], "ישראל": ["🇮🇱", "המדינה שלנו"], "צרפת": ["🇫🇷", "מדינה באירופה שהבירה שלה פריז"], "פריז": ["🗼", "העיר הגדולה של צרפת"], "איטליה": ["🇮🇹", "מדינה באירופה בצורת מגף"], "אפריקה": ["🌍", "יבשת גדולה עם אריות ופילים"], "אנגליה": ["🇬🇧", "מדינה באירופה"], "קורסיקה": ["🏝️", "אי יפה בים התיכון"], "בבטחה": ["🛡️", "בלי סכנה"]};
@@ -3336,7 +3352,7 @@ function menu(){
   $("lnkAbout").onclick=e=>{ e.preventDefault(); sfx("click"); landingScreen(); };
   { let r=$("a2hsRow"); if(r) r.remove();
     const std=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
-    if(!std){ r=document.createElement("span"); r.id="a2hsRow"; r.style.display="contents"; r.innerHTML=`<button class="tool" id="a2hsBtn" style="background:#dcfce7;color:#14532d;border:2px solid #4ade80;font-weight:800;display:inline-flex;align-items:center;gap:6px" aria-label="איך מוסיפים את המשחק למסך הבית"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg>הוסיפו למסך הבית</button>`; $("parBtn").parentNode.insertBefore(r,$("parBtn")); $("a2hsBtn").onclick=()=>{ sfx("click"); a2hsPopup(); }; } }
+    if(!std){ r=document.createElement("span"); r.id="a2hsRow"; r.style.display="contents"; r.innerHTML=`<button class="tool ic" id="a2hsBtn" title="הוסיפו למסך הבית" aria-label="איך מוסיפים את המשחק למסך הבית"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg></button>`; $("parBtn").parentNode.insertBefore(r,$("parBtn")); $("a2hsBtn").onclick=()=>{ sfx("click"); a2hsPopup(); }; } }
 
   $("lnkA11y").onclick=e=>{ e.preventDefault(); sfx("click"); legalBox("♿ הצהרת נגישות",`<p>"הרפתקאות הקריאה" הוא משחק קריאה בעברית לילדים. אנחנו רוצים שכמה שיותר ילדים יוכלו לשחק בו בנוחות ובעצמאות, וממשיכים לשפר אותו.</p>
     <h3 style="margin:16px 0 4px;font-size:19px;color:var(--sea2)">כלי נגישות במשחק</h3>
@@ -4025,7 +4041,7 @@ function hpCss(){
   .hp-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
   .hp-chip{background:#fff;border-radius:20px;padding:4px 14px;font-weight:800;direction:ltr}
   .hp-skip{background:none;border:0;color:#475569;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
-  .hp-stage{margin-top:12px;height:300px;border-radius:26px;background:linear-gradient(180deg,#7dd3fc,#d9f3ff);position:relative;overflow:hidden}
+  .hp-stage{margin-top:12px;height:clamp(150px,34dvh,300px);border-radius:26px;background:linear-gradient(180deg,#7dd3fc,#d9f3ff);position:relative;overflow:hidden}
   .hp-pg{position:absolute;left:16px;right:16px;top:18px;background:#fffdf5;border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 rgba(24,32,54,.15);text-align:right}
   .hp-tx{font-size:19px;font-weight:700;line-height:1.55}
   .hp-ch{margin-top:9px;border:3px solid #bae6fd;background:#f0f9ff;border-radius:16px;padding:8px 12px;font-size:18px;font-weight:700}
@@ -4489,7 +4505,7 @@ function renderBook(){
   bookPage = Math.max(0, Math.min(pages-1, bookPage));
   const page = j => { const id = ids[bookPage*2+j]; if(!id) return `<div class="bk-page"></div>`;
     return `<div class="bk-page"><h3 style="background:${STORIES[id].color};color:#fff;text-shadow:0 1px 3px #0006;border-color:#fff8">${artSvg(STORIES[id].emoji,30)||""}<span>${show(STORIES[id].title)}</span></h3><div class="bk-slots" style="margin-top:4px">${[1,2].map(n=>{ const k=stkKey(id,n), st=STICKERS[id][n-1], on=placed[k];
-      return `<div class="bk-slot${on?" full":""}" data-k="${k}"><span class="lb">${show("סוֹף")} ${n}</span>${on?`<div class="bk-stk" style="transform:rotate(${n==1?-4:4}deg)">${stkSvg(st[0])}</div>`:`<div class="bk-sil">${stkSvg(st[0])}</div>`}</div>`; }).join("")}</div><div class="bk-pn">${bookPage*2+j+1}</div></div>`; };
+      return `<div class="bk-slot${on?" full":""}${window._newStk===k?" isnew":""}" data-k="${k}"><span class="lb">${show("סוֹף")} ${n}</span>${on?`<div class="bk-stk" style="transform:rotate(${n==1?-4:4}deg)">${stkSvg(st[0])}</div>`:`<div class="bk-sil">${stkSvg(st[0])}</div>`}</div>`; }).join("")}</div><div class="bk-pn">${bookPage*2+j+1}</div></div>`; };
   const earned = stkEarned(), tray = earned.filter(([id,n])=>!placed[stkKey(id,n)]);
   const total = ids.length*2, done = Object.keys(placed).length;
   card.innerHTML = `
@@ -4499,9 +4515,9 @@ function renderBook(){
     <div class="bk-tray"><p>${tray.length ? show("גּוֹרְרִים כָּל מַדְבֵּקָה אֶל הַצֵּל שֶׁלָּהּ בַּסֵּפֶר.") : earned.length ? show("הִדְבַּקְתָּ אֶת כָּל הַמַּדְבֵּקוֹת! סַיְּמוּ סִפּוּרִים כְּדֵי לְקַבֵּל עוֹד.") : show("עוֹד אֵין מַדְבֵּקוֹת. כָּל סוֹף שֶׁתְּגַלּוּ בְּסִפּוּר נוֹתֵן מַדְבֵּקָה.")}</p>
       <div class="bk-tr" id="bkTr">${tray.map(([id,n],i)=>`<div class="bk-stk" data-k="${stkKey(id,n)}" data-p="${Math.floor(ids.indexOf(id)/2)}" style="transform:rotate(${[-5,4,-3,6,-4][i%5]}deg)">${stkSvg(STICKERS[id][n-1][0])}</div>`).join("")}</div></div>
     <div class="row"><button class="next-line" id="bkBack">${show("לַסִּיפּוּרִים")} 📚</button></div>`;
-  $("bkBack").onclick = ()=>{ sfx("click"); menu(); };
-  $("bkNext").onclick = ()=>{ sfx("click"); bookPage++; renderBook(); };
-  $("bkPrev").onclick = ()=>{ sfx("click"); bookPage--; renderBook(); };
+  $("bkBack").onclick = ()=>{ sfx("click"); window._newStk=null; menu(); };
+  $("bkNext").onclick = ()=>{ sfx("click"); window._newStk=null; bookPage++; renderBook(); };
+  $("bkPrev").onclick = ()=>{ sfx("click"); window._newStk=null; bookPage--; renderBook(); };
   bindBookDrag();
 }
 function bindBookDrag(){
@@ -4535,33 +4551,17 @@ function endStickerInfo(){
 function newStickerHtml(){
   const i=endStickerInfo(); if(!i) return "";
   const on=!!stkPlaced()[i.k];
-  return `<div class="bk-new" id="bkEnd" data-k="${i.k}"><div class="bk-endtxt">${show("קִבַּלְתָּ מַדְבֵּקָה חֲדָשָׁה:")} ${show(i.st[1])}<small>${on?show("הִיא כְּבָר בַּסֵּפֶר"):show("גּוֹרְרִים אוֹתָהּ אֶל הַסֵּפֶר")}</small></div>
-    <div class="bk-endrow"><div class="bk-slot bk-endslot${on?" full":""}" data-k="${i.k}">${on?`<div class="bk-stk">${stkSvg(i.st[0])}</div>`:`<div class="bk-sil">${stkSvg(i.st[0])}</div>`}</div>
-    ${on?"":`<div class="bk-arrow" aria-hidden="true">›</div><div class="bk-endtray"><div class="bk-stk" data-k="${i.k}" role="button" tabindex="0" aria-label="${show("הַדְבָּקָה בַּסֵּפֶר")}">${stkSvg(i.st[0])}</div></div>`}</div></div>`;
+  return `<div class="bk-new" id="bkEnd" data-k="${i.k}"><div class="bk-endtxt">${show("קִבַּלְתָּ מַדְבֵּקָה חֲדָשָׁה")}<br><b>${show(i.st[1])}</b></div>
+    <div class="bk-endrow"><div class="bk-endbig bk-pop">${stkSvg(i.st[0])}</div></div>
+    <button class="next-line" id="endToBook" style="font-size:20px;padding:10px 26px;margin-top:4px">${show("לְסֵפֶר הַמַּדְבֵּקוֹת")}</button></div>`;
 }
 function bkBurst(host){ for(let i=0;i<8;i++){ const a=i*Math.PI/4, st=document.createElement("i"); st.className="bk-star"; st.style.setProperty("--dx",Math.cos(a)*46+"px"); st.style.setProperty("--dy",Math.sin(a)*46+"px"); host.appendChild(st); setTimeout(()=>st.remove(),900); } }
 function bindEndSticker(){
-  const box=$("bkEnd"); if(!box) return; const t=box.querySelector(".bk-endtray .bk-stk"); if(!t) return;
-  const slot=box.querySelector(".bk-endslot"), k=box.dataset.k, info=endStickerInfo();
-  let ox=0,oy=0,sx=0,sy=0,moved=false,drag=false,home=null;
-  const place=()=>{ const p=stkPlaced(); p[k]=1; store.set("stk",p); sfx("sparkle");
-    slot.classList.add("full"); slot.innerHTML=`<div class="bk-stk bk-pop">${stkSvg(info.st[0])}</div>`; bkBurst(slot);
-    box.querySelector(".bk-endtray").remove(); const ar=box.querySelector(".bk-arrow"); if(ar) ar.remove();
-    box.querySelector("small").textContent=document.createTextNode("").textContent||"";
-    box.querySelector("small").innerHTML=show("הִדְבַּקְתָּ אוֹתָהּ בַּסֵּפֶר!"); };
-  const over=e=>{ for(const el of document.elementsFromPoint(e.clientX,e.clientY)){ if(el===slot||slot.contains(el)) return true; } return false; };
-  const mv=e=>{ if(!drag) return; if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6) moved=true; t.style.left=(e.clientX-ox)+"px"; t.style.top=(e.clientY-oy)+"px"; slot.classList.toggle("hot",over(e)); };
-  const up=e=>{ if(!drag) return; drag=false; document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up); document.removeEventListener("pointercancel",up);
-    slot.classList.remove("hot"); const hit=over(e); t.classList.remove("bk-drag"); t.style.left=t.style.top=t.style.width=t.style.height="";
-    home.parentNode.insertBefore(t,home); home.remove();
-    if(hit||!moved) place(); else sfx("wrong"); };
-  t.addEventListener("pointerdown",e=>{ e.preventDefault(); drag=true; moved=false; sx=e.clientX; sy=e.clientY; const r=t.getBoundingClientRect(); ox=e.clientX-r.left; oy=e.clientY-r.top;
-    home=document.createElement("div"); home.style.cssText="width:"+r.width+"px;height:"+r.height+"px;flex:none"; t.parentNode.insertBefore(home,t);
-    t.style.width=r.width+"px"; t.style.height=r.height+"px"; t.classList.add("bk-drag"); document.body.appendChild(t); mv(e); sfx("pop");
-    document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up); document.addEventListener("pointercancel",up); });
-  t.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); place(); } });
+  const btn=$("endToBook"); if(!btn) return;
+  btn.onclick=()=>{ const i=endStickerInfo(); if(!i) return; sfx("click");
+    const p=stkPlaced(); p[i.k]=1; store.set("stk",p); window._newStk=i.k;
+    bookPage=Math.max(0,Math.floor(Object.keys(STICKERS).filter(id=>STORIES[id]).indexOf(run.story)/2)); stickerBook(); };
 }
-
 function loginChip(){ return ""; }
 function bindLoginChip(){ const b=$("lgChip"); if(b) b.onclick=()=>{ sfx("click"); parentScreen(); }; }
 function loginNudge(){
