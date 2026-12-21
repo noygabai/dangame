@@ -3331,7 +3331,7 @@ function landHero(girl,hat){
   return svg;
 }
 function paintLanding(){
-  document.querySelectorAll(".lh-nav a").forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById(a.dataset.to); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
+  document.querySelectorAll(".landing a[data-to]").forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=document.getElementById(a.dataset.to); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); });
   try{ const sh=document.querySelector("#lShotsSrc img"), ph=document.getElementById("lhShot"); if(sh&&ph) ph.src=sh.src; }catch(e){}
   document.querySelectorAll(".landing [data-a]").forEach(el=>{ const a=ART[el.dataset.a]; if(a) el.innerHTML=`<svg viewBox="${a.vb}" style="height:auto;display:block;overflow:visible" aria-hidden="true">${a.s}</svg>`; });
   document.querySelectorAll(".landing [data-hero]").forEach(el=>{
