@@ -418,7 +418,9 @@
   .item.on{background:#f0fdf4!important}
   #tabbar{display:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);width:min(402px,calc(100% - 16px));z-index:60;background:#fff;border-radius:22px;box-shadow:0 -2px 14px #0003;padding:6px;direction:rtl}
   #tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;font:inherit;font-weight:800;font-size:13px;color:#64748b;padding:5px 2px;border-radius:14px;cursor:pointer;touch-action:manipulation;user-select:none}
-  #tabbar button.on{color:#0e7490;background:#e0f2fe}
+  #tabbar{background:#FFF7E6!important;border:3px solid #182036;border-radius:30px!important;box-shadow:0 3px 0 #182036!important;padding:5px!important}
+  #tabbar button{color:#475569!important;border-radius:22px!important;font-weight:700!important}
+  #tabbar button.on{background:#FACC15!important;color:#182036!important;box-shadow:inset 0 0 0 3px #182036}
   #tabbar button[data-tab=parents]{position:relative;overflow:hidden;isolation:isolate}
   #tabbar button[data-tab=parents]::before{content:"";position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(90deg,#f59e0b,#fbbf24);z-index:-1;border-radius:inherit}
   #tabbar button.holding{color:#78350f;background:#fef3c7}
@@ -748,6 +750,7 @@
   .bk-spread:before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 14px);width:28px;background:linear-gradient(90deg,transparent,#d9c8a066 45%,#c9b27c99 50%,#d9c8a066 55%,transparent);pointer-events:none}
   .bk-page{padding:14px 12px 8px;display:flex;flex-direction:column;min-height:320px;position:relative;background-image:radial-gradient(#e9dcb866 1px,transparent 1.2px);background-size:14px 14px}
   .bk-page h3{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;margin:0 0 12px;color:#4a2f12;font-weight:700;line-height:1.2;padding:6px 8px;border-radius:12px;border:2px solid rgba(0,0,0,.12)}
+  .bk-page h3{min-height:68px;box-sizing:border-box}
   .bk-page h3 svg{width:30px!important;height:30px!important;flex:none}
   .bk-slots{display:flex;flex-direction:column;gap:10px}
   .bk-slot{height:116px;border:2px dashed #b9a06a;border-radius:16px;background:#f3e8c8;box-shadow:inset 0 3px 8px #b9a06a55;display:flex;align-items:center;justify-content:center;padding:10px;position:relative}
@@ -904,6 +907,136 @@ body.fit .winLine{font-size:calc(var(--sfs,var(--fs)) * .85);line-height:1.35;ma
   .progress > div{position:relative;background:#fbbf24;border-radius:99px}
   .progress > div::after{content:"";position:absolute;inset-inline-end:-6px;top:-7px;width:18px;height:30px;background:#ef4444;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
   h1.title,.sub,.story-card b{font-weight:600}
+
+  /* סגנון אחיד: תפריט, חנות, ספר */
+  body.hasTab header .tool,body.hasTab header .pill,body.hasTab #coinPill{background:#fff!important;color:#182036!important;border:2px solid #182036!important;box-shadow:none!important;border-radius:30px!important;font-weight:700!important}
+  body.hasTab header #nikudBtn,body.hasTab header #soundBtn{background:#fff!important}
+  body.hasTab .card .playerbar{background:#fff!important;border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 4px 0 #182036}
+  body.hasTab .card .playerbar .tool{background:#fff!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important;border-radius:30px!important;color:#182036!important;font-weight:700!important}
+  body.hasTab .trackstrip{background:#fff!important;border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 4px 0 #182036;padding:10px 14px!important}
+  body.hasTab .trackstrip .ts-row{color:#182036!important;font-weight:900!important}
+  body.hasTab .trackstrip .ts-bar{height:14px!important;border:3px solid #182036;background:#fff!important;border-radius:10px!important}
+  body.hasTab .trackstrip .ts-bar i{background:#FACC15!important}
+  body.hasTab .trackstrip .ts-segs i{background:#e2e8f0!important}
+  body.hasTab .trackstrip .ts-segs i.on{background:#FACC15!important}
+  body.hasTab .shelfhd b{font-weight:900!important;font-size:26px!important;color:#182036!important}
+  body.hasTab .stile{border:3px solid #182036!important;border-radius:24px!important;box-shadow:0 3px 0 #182036!important}
+  body.hasTab .topBack button{background:#fff!important;color:#182036!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important}
+  body.hasTab .bk-cover{background:#FFF7E6!important;border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 3px 0 #182036!important}
+  body.hasTab .bk-label{background:#FACC15!important;color:#182036!important;border:3px solid #182036!important;border-radius:30px!important;box-shadow:0 4px 0 #182036!important;font-weight:900!important;text-shadow:none!important}
+  body.hasTab .bk-ribbon{background:#FACC15!important}
+  body.hasTab .bk-spread{background:#fff!important;border:3px solid #182036!important;border-radius:18px!important}
+  body.hasTab .bk-slot{border-color:#182036!important}
+  body.hasTab .stab{background:#fff!important;color:#182036!important;border:3px solid #182036!important;border-radius:30px!important;box-shadow:0 3px 0 #182036!important;font-weight:700!important}
+  body.hasTab .stab.on{background:#FACC15!important}
+  body.hasTab .item{border:3px solid #182036!important;border-radius:22px!important;box-shadow:0 4px 0 #182036!important;background:#fff!important}
+  html:has(body.hasTab),body.hasTab{background:#FFF7E6!important}
+  body.hasTab{background-image:none!important}
+  body.hasTab header{max-width:none!important;background:#7dd3fc;border-radius:0 0 34px 34px;padding:14px 16px 20px!important;margin-bottom:18px;justify-content:center}
+  body.hasTab .card{background:transparent!important;box-shadow:none!important;padding:0 2px 24px!important}
+  body.hasTab .card .playerbar{background:#fff!important;border:3px solid #182036!important;border-radius:28px!important;box-shadow:0 3px 0 #182036!important}
+  body.hasTab .trackstrip{background:#fff!important;border:3px solid #182036!important;border-radius:28px!important;box-shadow:0 3px 0 #182036!important;padding:12px 16px!important;margin:18px 0 !important}
+  body.hasTab .trackstrip .ts-row{color:#182036!important;font-weight:900!important;font-size:17px!important}
+  body.hasTab .trackstrip .ts-bar{height:16px!important;border:3px solid #182036;background:#fff!important;border-radius:10px!important}
+  body.hasTab .trackstrip .ts-bar i{background:#FACC15!important;border-right:3px solid #182036}
+  body.hasTab .trackstrip .ts-segs i{background:#fff!important;border:2px solid #182036;height:8px!important}
+  body.hasTab .trackstrip .ts-segs i.on{background:#FACC15!important}
+  body.hasTab .shelfhd{margin:26px 0 10px!important}
+  body.hasTab .shelfhd b{font-weight:900!important;font-size:30px!important;color:#182036!important;background:linear-gradient(transparent 62%,#FACC15 62%);padding:0 6px}
+  body.hasTab .shelfhd small,body.hasTab .shelfhd span{color:#475569!important;font-weight:500!important}
+  body.hasTab .stile{border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 4px 0 #182036!important;width:148px!important;height:184px!important}
+  body.hasTab .stile b{font-weight:900!important;font-size:18px!important}
+  body.hasTab .topBack button{background:#fff!important;color:#182036!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important}
+  body.hasTab .stab{background:#fff!important;color:#182036!important;border:3px solid #182036!important;border-radius:30px!important;box-shadow:0 3px 0 #182036!important;font-weight:700!important}
+  body.hasTab .stab.on{background:#FACC15!important}
+  body.hasTab .item{border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 3px 0 #182036!important;background:#fff!important}
+  body.hasTab .card .title,body.hasTab .card h1{font-weight:900!important;color:#182036!important}
+  body.hasTab .bk-cover{background:#fff!important;border:3px solid #182036!important;border-radius:28px!important;box-shadow:0 4px 0 #182036!important}
+  body.hasTab .bk-label{background:#FACC15!important;color:#182036!important;border:3px solid #182036!important;border-radius:30px!important;box-shadow:0 4px 0 #182036!important;font-weight:900!important;text-shadow:none!important}
+  body.hasTab .bk-ribbon{background:#F87171!important}
+  body.hasTab .bk-spread{background:#FFF7E6!important;border:3px solid #182036!important;border-radius:20px!important}
+  body.hasTab .bk-slot{border:3px dashed #182036!important;border-radius:18px!important}
+  body.hasTab .bk-pn,body.hasTab .bk-cover .bk-foot,body.hasTab .bk-cover *{color:#182036}
+  body.hasTab .bk-page h3{min-height:104px!important;box-shadow:none}
+  body.hasTab .bk-nav{color:#182036!important}
+  body.hasTab .bk-nav span{color:#182036!important;font-weight:900}
+  body.hasTab .bk-nav button{background:#FACC15!important;border:3px solid #182036!important;color:#182036!important;box-shadow:0 3px 0 #182036!important;border-radius:30px!important}
+  body.hasTab .bk-cover:before{display:none!important}
+  body.hasTab .bk-tray{background:#fff!important;border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 3px 0 #182036!important}
+  body.hasTab .bk-tray p{opacity:1!important;font-weight:700;color:#182036}
+  body.hasTab .bk-slot .lb{background:#fff!important;border:2px solid #182036!important;color:#182036!important}
+  body.hasTab .bk-pn{color:#475569!important}
+  html:has(body.hasTab){background:#FFF7E6!important}
+
+  /* סגנון אחיד: דמות וסיפור */
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]),body[data-scr=story]{background:#FFF7E6!important;background-image:none!important}
+  html:has(body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help])),html:has(body[data-scr=story]){background:#FFF7E6!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) header{max-width:none!important;background:#7dd3fc;border-radius:0 0 34px 34px;padding:14px 16px 20px!important;margin-bottom:18px;justify-content:center}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card,body[data-scr=story] .card{background:transparent!important;box-shadow:none!important}
+  body[data-scr=story] .card{padding:0 0 20px!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card{padding:0 2px 24px!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) header .tool,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) header .pill,body[data-scr=story] header .tool,body[data-scr=story] header .pill,body[data-scr=story] .sbtns .tool{background:#fff!important;color:#182036!important;border:2px solid #182036!important;box-shadow:none!important;border-radius:30px!important;font-weight:700!important}
+  body[data-scr=story] .progress{height:14px!important;background:#fff!important;border:3px solid #182036;border-radius:10px!important;overflow:hidden!important}
+  body[data-scr=story] .progress>div{background:#FACC15!important;border-radius:0!important;border-inline-end:3px solid #182036}
+  body[data-scr=story] .progress>div::after{display:none}
+  body[data-scr=story] .stage{border:3px solid #182036!important;border-radius:28px!important;box-shadow:0 3px 0 #182036!important;overflow:hidden}
+  body[data-scr=story] .scene-text,body[data-scr=story] .lines{background:#fff!important;border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 3px 0 #182036!important}
+  body[data-scr=story] .line{background:transparent!important}
+  body[data-scr=story] .choice{background:#fff!important;border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 3px 0 #182036!important;font-weight:700!important}
+  body[data-scr=story] .choice.right{background:#bbf7d0!important}
+  body[data-scr=story] .choice.wrong{background:#fecaca!important}
+  body[data-scr=story] .q-tag{background:#FACC15!important;color:#182036!important;border:3px solid #182036;font-weight:900!important}
+  body[data-scr=story] .answer-row input{border:3px solid #182036!important;border-radius:22px!important}
+  body:not([data-scr=landing]) .next-line:not(#landGo0):not(#landGo2){background:#FACC15!important;color:#182036!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important;font-family:"Fredoka","Noto Sans Hebrew",sans-serif;font-weight:900!important}
+  body:not([data-scr=landing]) .next-line:not(#landGo0):not(#landGo2):active{transform:translateY(3px);box-shadow:0 2px 0 #182036!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card .title{font-weight:900!important;color:#182036!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card input{border:3px solid #182036!important;border-radius:26px!important;box-shadow:0 3px 0 #182036}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) #gBoy{background:#7dd3fc!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) #gGirl{background:#fbcfe8!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) #gBoy,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) #gGirl{color:#182036!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .ptab{background:#fff!important;color:#182036!important;border:3px solid #182036!important;border-radius:30px!important;box-shadow:0 3px 0 #182036!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .ptab.on,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .ptab[aria-selected=true]{background:#FACC15!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .item,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .ppanel .tool{background:#fff!important;border:3px solid #182036!important;border-radius:18px!important;box-shadow:0 3px 0 #182036!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .item.on{background:#FACC15!important}
+  .pop-box:not(.hp-box){background:#FFF7E6!important;border:3px solid #182036;border-radius:30px!important;box-shadow:0 8px 0 rgba(24,32,54,.3)!important}
+  .pop-box .title{font-weight:900!important;color:#182036!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .topBack button{background:#fff!important;color:#182036!important;border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card input,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card select,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card textarea{border:3px solid #182036!important;border-radius:20px!important;background:#fff!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card [style*="background:#f0f9ff"],body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card [style*="background: #f0f9ff"]{background:#fff!important;border:3px solid #182036!important;border-radius:22px!important}
+  body[data-scr=shop] .stage,body[data-scr=shop] .shop-hero,body[data-scr=shop] .card>div:nth-child(2){border:3px solid #182036!important;border-radius:28px!important;box-shadow:0 3px 0 #182036!important;overflow:hidden}
+  body[data-scr=track] .card button:not(.next-line){border-color:#182036!important}
+  body.hasTab .bk-nav button:disabled{opacity:.55!important;filter:none!important;background:#fff!important}
+  body.hasTab .bk-nav span{background:#fff;border:3px solid #182036;border-radius:30px;padding:4px 14px}
+  body.hasTab .bk-new{background:#fff!important;border:3px solid #182036!important;border-radius:22px!important;color:#182036!important}
+  body[data-scr=story] [style*="background:#ede9fe"],body[data-scr=story] .hint,body[data-scr=story] .multi-note{background:#fff!important;border:3px solid #182036!important;border-radius:22px!important;color:#182036!important}
+  body.hasTab .bk-page h3,body.hasTab .bk-page h3 *{color:#fff!important;text-shadow:0 1px 3px #0008!important;font-weight:800}
+
+  /* פחות עומס: מסגרת כהה רק לכפתורים ראשיים, שאר הדברים שטוחים */
+  body.hasTab header .tool,body.hasTab header .pill,body.hasTab header #coinPill,body[data-scr=story] header .tool,body[data-scr=story] header .pill,body[data-scr=story] .sbtns .tool,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) header .tool,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) header .pill{border:0!important;box-shadow:none!important;background:#ffffffd9!important}
+  body.hasTab .card .playerbar,body.hasTab .trackstrip,body.hasTab .bk-cover,body.hasTab .bk-tray{border:0!important;box-shadow:0 2px 10px rgba(24,32,54,.12)!important}
+  body.hasTab .card .playerbar .tool{border:0!important;box-shadow:none!important;background:#eef6ff!important}
+  body.hasTab .trackstrip .ts-bar{border:0!important;background:#e8edf3!important}
+  body.hasTab .trackstrip .ts-segs i{border:0!important;background:#e8edf3!important}
+  body.hasTab .shelfhd b{background:none!important;padding:0!important}
+  body.hasTab .stile{border:0!important;box-shadow:0 4px 0 rgba(24,32,54,.35)!important}
+  body.hasTab .item,body.hasTab .bk-spread{border:0!important;box-shadow:0 2px 8px rgba(24,32,54,.12)!important}
+  body.hasTab .bk-spread{box-shadow:inset 0 0 0 2px #e8dcc0!important}
+  body.hasTab .bk-slot{border:2px dashed #cdbb8f!important}
+  body.hasTab .bk-slot .lb{border:0!important;background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  body.hasTab .bk-nav span{border:0!important;background:none!important;padding:0!important}
+  body.hasTab .bk-nav button:disabled{border-color:#cbd5e1!important;box-shadow:none!important;background:#fff!important}
+  body.hasTab .bk-label{border:0!important;box-shadow:0 3px 0 #b8941a!important}
+  body.hasTab .stab{border:0!important;box-shadow:none!important;background:#eef6ff!important}
+  body.hasTab .stab.on{background:#FACC15!important}
+  body[data-scr=shop] .card>div:nth-child(2),body[data-scr=shop] .stage{border:0!important;box-shadow:none!important}
+  body[data-scr=story] .stage{border:0!important;box-shadow:0 2px 10px rgba(24,32,54,.15)!important}
+  body[data-scr=story] .scene-text,body[data-scr=story] .lines{border:0!important;box-shadow:0 2px 10px rgba(24,32,54,.12)!important}
+  body[data-scr=story] .progress{border:0!important;background:#e8edf3!important}
+  body[data-scr=story] .progress>div{border:0!important}
+  body[data-scr=story] .choice{border:3px solid #182036!important;box-shadow:0 3px 0 #182036!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card input,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card select,body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .card textarea{border:2px solid #cbd5e1!important;box-shadow:none!important}
+  body:is([data-scr=profile],[data-scr=parent],[data-scr=feedback],[data-scr=picker],[data-scr=gift],[data-scr=help]) .ptab,body[data-scr=profile] .item{border:0!important;box-shadow:none!important;background:#eef6ff!important}
+  body[data-scr=profile] .ptab.on,body[data-scr=profile] .item.on{background:#FACC15!important}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3305757661163348" crossorigin="anonymous"></script>
 <style>
@@ -1389,6 +1522,7 @@ new MutationObserver(()=>ensureTopBack()).observe(document.getElementById("card"
   pb.addEventListener("click",e=>{ if(e.detail===0) parentScreen(); });
 })();
 function hud(){
+  document.body.dataset.scr=screen;
   const inStory = screen==="story";
   document.body.classList.toggle("fit", inStory);
   if(inStory){ $("sbR").append($("homeBtn"),$("backBtn")); $("sbL").append($("restartBtn")); }
@@ -3143,7 +3277,7 @@ function streakNow(){
 }
 function streakHtml(){
   const n=streakNow(); if(!n) return "";
-  return `<span id="streakPill" style="display:inline-block;align-self:flex-start;margin-top:3px;background:linear-gradient(180deg,#fff7ed,#fed7aa);color:#9a3412;border:2px solid #f97316;box-shadow:0 0 0 3px #fdba7455;border-radius:999px;padding:1px 12px 1px 10px;font-weight:900;font-size:16px"><svg viewBox="0 0 24 24" width="1.3em" height="1.3em" style="vertical-align:-.28em" aria-hidden="true"><path d="M12 2c1 4.5 6 6.5 6 12a6 6 0 0 1-12 0c0-2.4 1.2-3.8 2.4-5 .3 1.4 1 2.3 2.1 2.6C10 8.5 10.2 5 12 2z" fill="url(#hcFire)" stroke="#c2410c" stroke-width="1" stroke-linejoin="round"/><path d="M12 21a3.2 3.2 0 0 1-3.2-3.2c0-1.8 1.4-2.6 2-4.2.8 1 1.2 1.6 1.2 1.6s1.6-.8 1.8-2.2c1 1.2 1.4 2.6 1.4 4A3.2 3.2 0 0 1 12 21z" fill="#fde047"/></svg> ${n}</span>`;
+  return `<span id="streakPill" style="display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:3px;background:#FACC15;color:#182036;border:3px solid #182036;box-shadow:0 3px 0 #182036;border-radius:999px;padding:0 12px 0 8px;font-weight:900;font-size:16px;line-height:1.5"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2c1 4.5 6 6.5 6 12a6 6 0 0 1-12 0c0-2.4 1.2-3.8 2.4-5 .3 1.4 1 2.3 2.1 2.6C10 8.5 10.2 5 12 2z" fill="#fb923c" stroke="#182036" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 21a3.2 3.2 0 0 1-3.2-3.2c0-1.8 1.4-2.6 2-4.2.8 1 1.2 1.6 1.2 1.6s1.6-.8 1.8-2.2c1 1.2 1.4 2.6 1.4 4A3.2 3.2 0 0 1 12 21z" fill="#FDE047"/></svg>${n}</span>`;
 }
 let streakAsked=false;
 function streakCheck(){
@@ -3159,10 +3293,19 @@ function streakCheck(){
   addCoins(coins);
   const day=((n-1)%7)+1;
   const row=[1,2,3,4,5,6,7].map(i=>`<span style="display:inline-block;width:34px;height:34px;line-height:34px;border-radius:50%;margin:2px;font-size:18px;${i<=day?"background:#fb923c;":"background:#e5e7eb;opacity:.7;"}">${i<=day?"🔥":""}</span>`).join("");
-  popup(`<h1 class="title" style="font-size:28px">🔥 ${show(n===1?"יוֹם רִאשׁוֹן!":"רֶצֶף שֶׁל "+n+" יָמִים!")}</h1>
-    <p class="sub" style="font-size:22px">${show(bonus?"בּוֹנוּס שֶׁל שִׁבְעָה יָמִים!":"פְּרָס יוֹמִי")}<br>${show("קִבַּלְתֶּם")} ${coins} 🪙</p>
-    <div style="direction:rtl;margin:8px 0">${row}</div>
-    <p class="sub" style="font-size:17px">${show("חִזְרוּ מָחָר כְּדֵי לְהַמְשִׁיךְ אֶת הָרֶצֶף")}</p>`);
+  hpCss();
+  const FIRE=`<svg viewBox="0 0 24 24" width="${"{S}"}" height="${"{S}"}" aria-hidden="true"><path d="M12 2c1 4.500 6 6.500 6 12a6 6 0 0 1-12 0c0-2.400 1.200-3.800 2.400-5 .3 1.400 1 2.300 2.100 2.600C10 8.500 10.200 5 12 2z" fill="#fb923c" stroke="#182036" stroke-width="1.600" stroke-linejoin="round"/><path d="M12 21a3.200 3.200 0 0 1-3.200-3.200c0-1.800 1.400-2.600 2-4.200.8 1 1.200 1.600 1.200 1.600s1.600-.8 1.800-2.200c1 1.200 1.400 2.600 1.400 4A3.200 3.200 0 0 1 12 21z" fill="#FDE047"/></svg>`;
+  const days=[1,2,3,4,5,6,7].map(i=>`<span class="sk-d${i<=day?" on":""}">${i<=day?FIRE.replace(/\{S\}/g,"20"):""}</span>`).join("");
+  popup("");
+  const bx=document.querySelector("#popup .pop-box"); bx.classList.add("hp-box");
+  bx.innerHTML=`<div class="hp-stage" style="height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(180deg,#FDBA74,#FEF3C7)">${FIRE.replace(/\{S\}/g,"64")}<div style="font-family:'Fredoka','Noto Sans Hebrew',sans-serif;font-size:44px;font-weight:800;color:#182036;line-height:1">${n}</div></div>
+    <h2 class="hp-h">${show(n===1?"יוֹם רִאשׁוֹן":"רֶצֶף שֶׁל "+n+" יָמִים")}</h2>
+    <p class="hp-p" style="min-height:0">${show(bonus?"בּוֹנוּס שֶׁל שִׁבְעָה יָמִים":"פְּרָס יוֹמִי")}</p>
+    <div style="text-align:center;margin-top:10px"><span class="sk-rw">${COIN} +${coins}</span></div>
+    <div class="sk-days">${days}</div>
+    <p class="hp-p" style="font-size:16px;min-height:0;margin-top:6px">${show("חִזְרוּ מָחָר כְּדֵי לְהַמְשִׁיךְ אֶת הָרֶצֶף")}</p>
+    <button class="hp-btn" id="skOk">${show("יָאלְלָה")}</button>`;
+  $("skOk").onclick=closePopup;
   try{ sfx("coin"); }catch(e){}
   const el=$("streakPill"); if(!el){ const prof=$("toProfile"); if(prof) prof.insertAdjacentHTML("afterend",streakHtml()); }
 }
@@ -3176,12 +3319,11 @@ function menu(){
     ${resumeHtml()}
     ${trackStripHtml()}
     ${shelvesHtml()}
-    <hr style="border:0;border-top:2px dashed #e5d9c3;margin:26px 0 16px">
-    ${DONATE_URL?`<div style="text-align:center;margin:0 0 16px"><a href="${DONATE_URL}" target="_blank" rel="noopener" class="tool donate-btn sm" style="display:inline-block;text-decoration:none;font-size:17px;font-weight:700;padding:9px 20px;background:linear-gradient(135deg,#ff7eb3,#ff9a3c);color:#fff;border:2px solid #fff;box-shadow:0 4px 14px rgba(255,122,60,.55)">אהבתם את המשחק? אפשר לתמוך בנו<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="#fff" style="vertical-align:-4px;margin-inline-start:6px"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></a></div>`:""}
-    <div class="row" style="gap:8px;justify-content:center;align-items:stretch;margin:0 0 16px;flex-wrap:nowrap"><button class="tool" id="lnkAbout" style="font-size:15px;font-weight:800;padding:10px 6px;flex:1 1 0;min-width:0;line-height:1.2;background:#e0f2fe;color:#0c4a6e;border:3px solid #38bdf8;box-shadow:0 4px 0 #0ea5e9" aria-label="על המשחק ושאלות נפוצות">על המשחק</button><button class="tool" id="fbBtn" style="font-size:15px;font-weight:800;padding:10px 6px;flex:1 1 0;min-width:0;line-height:1.2;background:#ede9fe;color:#4c1d95;border:3px solid #c4b5fd" aria-label="ספרו לנו מה דעתכם">✉️ מה דעתכם?</button></div>
-    <div style="text-align:center;margin:0 0 6px;font-size:13px;opacity:.7;direction:rtl">© נוי גבאי · כל הזכויות שמורות<br><a href="#" id="lnkA11y" style="color:inherit">הצהרת נגישות</a> · <a href="privacy.html" id="lnkPriv" style="color:inherit">הצהרת פרטיות</a> · <a href="#" id="lnkTerms" style="color:inherit">תנאי שימוש</a></div>
-    <div style="text-align:center;margin:10px 0 4px"><button class="tool" id="resetBtn" style="font-size:13px;padding:4px 12px;background:transparent;color:#b91c1c;border:1px solid #fca5a5;opacity:.85"><svg viewBox="0 0 24 24" width="1.05em" height="1.05em" style="vertical-align:-.15em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> ${show("אִפּוּס הַמִּשְׂחָק")}</button></div>
-    <div style="text-align:center;margin:6px 0"><button class="tool" id="toHelp" style="font-size:15px;font-weight:800;padding:8px 16px;background:#fef9c3;color:#713f12;border:2px solid #fde047">❓ ${show("אֵיךְ מְשַׂחֲקִים?")}</button></div>`;
+    ${DONATE_URL?`<a href="${DONATE_URL}" target="_blank" rel="noopener" class="nb-sup">אהבתם? אפשר לתמוך בנו</a>`:""}
+    <div class="nb-row"><button class="tool" id="toHelp">${show("אֵיךְ מְשַׂחֲקִים?")}</button><button class="tool" id="lnkAbout" aria-label="על המשחק ושאלות נפוצות">על המשחק</button><button class="tool" id="fbBtn" aria-label="ספרו לנו מה דעתכם">מה דעתכם?</button></div>
+    <div class="nb-foot">© נוי גבאי · כל הזכויות שמורות<br><a href="#" id="lnkA11y">הצהרת נגישות</a> · <a href="privacy.html" id="lnkPriv">הצהרת פרטיות</a> · <a href="#" id="lnkTerms">תנאי שימוש</a></div>
+    <div style="text-align:center"><button class="nb-reset" id="resetBtn">${show("אִפּוּס הַמִּשְׂחָק")}</button></div>`;
+  hpCss();
   card.querySelectorAll(".stile").forEach(b=> b.onclick=()=>{
     if(b.classList.contains("lock")){ sfx("wrong"); const l=+b.dataset.l; toast(show(`סַיְּמוּ עוֹד ${Math.max(1,LV_NEED-doneIn(l-1))} סִיפּוּרִים בָּרָמָה הַקּוֹדֶמֶת`)); return; }
     sfx("whoosh"); clearRun(); startStory(b.dataset.id); });
@@ -3877,9 +4019,70 @@ function resumeHtml(){
     <svg class="rc-go" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>`;
 }
+function hpCss(){
+  if(!document.getElementById("hpCss")){ const st=document.createElement("style"); st.id="hpCss"; st.textContent=`
+  .hp-box{background:#FFF7E6!important;border:5px solid #182036;border-radius:34px!important;padding:16px 18px 18px!important;max-width:380px!important;box-shadow:0 10px 0 rgba(24,32,54,.25)!important}
+  .hp-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px}
+  .hp-chip{background:#fff;border-radius:20px;padding:4px 14px;font-weight:800;direction:ltr}
+  .hp-skip{background:none;border:0;color:#475569;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  .hp-stage{margin-top:12px;height:300px;border-radius:26px;background:linear-gradient(180deg,#7dd3fc,#d9f3ff);position:relative;overflow:hidden}
+  .hp-pg{position:absolute;left:16px;right:16px;top:18px;background:#fffdf5;border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 rgba(24,32,54,.15);text-align:right}
+  .hp-tx{font-size:19px;font-weight:700;line-height:1.55}
+  .hp-ch{margin-top:9px;border:3px solid #bae6fd;background:#f0f9ff;border-radius:16px;padding:8px 12px;font-size:18px;font-weight:700}
+  .hp-ch.hl{border-color:#FACC15;background:#FEF3C7;box-shadow:0 0 0 5px rgba(250,204,21,.45)}
+  .hp-ch.ok{border-color:#22c55e;background:#dcfce7}
+  .hp-h{margin:16px 0 0;font-family:"Fredoka","Noto Sans Hebrew",sans-serif;font-size:30px;font-weight:800;color:#182036;text-align:center;line-height:1.2}
+  .hp-p{margin:8px 0 0;font-size:19px;font-weight:500;line-height:1.5;color:#334155;text-align:center;min-height:56px}
+  .hp-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+  .hp-dots i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}.hp-dots i.on{background:#182036;width:26px;border-radius:6px}
+  .hp-btn{display:block;width:100%;margin-top:12px;background:#FACC15;border:4px solid #182036;border-radius:40px;padding:8px 0;font:inherit;font-weight:900;font-size:24px;color:#182036;box-shadow:0 5px 0 #182036;cursor:pointer}
+  .hp-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #182036}
+  .sk-days{display:flex;gap:6px;justify-content:center;direction:rtl;margin:14px 0 4px}
+  .sk-d{width:36px;height:36px;border-radius:50%;border:3px solid #182036;background:#fff;display:flex;align-items:center;justify-content:center}
+  .sk-d.on{background:#FACC15}
+  .sk-rw{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:30px;padding:6px 18px;font-weight:900;font-size:22px}
+  .nb-sup{display:block;background:#FACC15;border:4px solid #182036;border-radius:40px;padding:12px 10px;text-align:center;font-family:"Fredoka","Noto Sans Hebrew",sans-serif;font-weight:900;font-size:21px;color:#182036;box-shadow:0 5px 0 #182036;text-decoration:none;margin:26px 0 16px}
+  .nb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .nb-row button{background:#fff!important;border:3px solid #182036!important;border-radius:30px!important;padding:9px 4px!important;font-weight:700!important;font-size:15px!important;color:#182036!important;box-shadow:0 3px 0 #182036!important;white-space:nowrap;min-width:0}
+  .nb-foot{text-align:center;font-size:13px;color:#64748b;line-height:1.8}.nb-foot a{color:#64748b}
+  .nb-reset{background:none;border:0;color:#94a3b8;text-decoration:underline;font:inherit;font-size:13px;margin-top:6px;cursor:pointer}
+  .hp-more{background:none;border:0;color:#475569;text-decoration:underline;font:inherit;font-size:15px;margin-top:8px;cursor:pointer}
+  `; document.head.appendChild(st); }
+}
 function helpPopup(){
+  hpCss();
+  const STAR=`<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#FACC15" stroke="#182036" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const BULB=`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0012 3z" fill="#FDE047" stroke="#182036" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.500 20h5M10.500 22h3" stroke="#182036" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  const HAND=`<svg viewBox="0 0 40 48" width="54" height="64" aria-hidden="true"><path d="M14 20V8a3.500 3.500 0 017 0v12l8 2c3 .8 5 3.500 4.500 7L32 42H17l-9-11c-1.500-2-0-4.500 2.500-4.500 1.300 0 2.500.7 3.500 1.800z" fill="#fff" stroke="#182036" stroke-width="2.500" stroke-linejoin="round"/></svg>`;
+  const CUP=`<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M18 8h28v14c0 9-6 15-14 15s-14-6-14-15z" fill="#FACC15" stroke="#182036" stroke-width="3" stroke-linejoin="round"/><path d="M18 14H8c0 9 4 14 11 15M46 14h10c0 9-4 14-11 15" fill="none" stroke="#182036" stroke-width="3" stroke-linecap="round"/><path d="M32 37v10M22 56h20M25 47h14v9H25z" fill="#FACC15" stroke="#182036" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  const letters=["הַ","מִּ","סְ","עָ","דָ","ה"].map((t,i)=>`<span style="background:#fff;border-radius:12px;width:40px;height:58px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;${i===3?"outline:4px solid #FACC15;":""}">${t}</span>`).join("");
+  const wb=[["ש",1],["ע",0],["ה",1],[" ",2],["ש",0],["ל",1],["מ",0],["ה",1]].map(([c,r])=>r===2?'<span style="width:12px"></span>':`<span style="width:30px;height:40px;border-radius:9px;border:3px solid #182036;background:${r?"#fff":"#e2e8f0"};display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">${r?c:""}</span>`).join("");
+  const steps=[
+   {st:`<div class="hp-pg"><div class="hp-tx">${show("הוּא רוֹצֶה לַעֲזוֹר לְךָ.")}</div><div class="hp-ch">${show("אֲלַטֵּף אֶת הַדּוֹלְפִּין")}</div><div class="hp-ch hl">${show("אַמְשִׁיךְ לָשׁוּט לְבַד")}</div></div><div style="position:absolute;left:44px;top:140px;transform:rotate(-12deg)">${HAND}</div>`,h:"קוֹרְאִים וּבוֹחֲרִים",p:"כָּל בְּחִירָה מוֹבִילָה לְמָקוֹם אַחֵר"},
+   {st:`<div class="hp-pg"><div class="hp-tx">${show("אִיתִי נִכְנַס לִקְרוֹן")} <span style="background:#FDE047;border-radius:8px;padding:0 6px;box-shadow:0 0 0 3px #FACC15">${show("הַמִּסְעָדָה")}</span> ${show("וְהִזְמִין תֵּה.")}</div></div><div style="position:absolute;left:16px;right:16px;top:118px;background:#182036;border-radius:22px;padding:14px;text-align:center"><div style="display:flex;gap:5px;justify-content:center;direction:rtl">${letters}</div><div style="color:#fff;margin-top:8px;font-weight:700;font-size:15px">${show("אוֹת אַחַר אוֹת, עִם נִיקּוּד")}</div></div>`,h:"מִלָּה קָשָׁה? לוֹחֲצִים",p:"הִיא נִפְתַּחַת בְּגָדוֹל, אוֹת אַחַר אוֹת"},
+   {st:`<div class="hp-pg"><div class="hp-tx">${show("כַּמָּה זְמַן יֵשׁ לַחְקוֹר?")}</div><div class="hp-ch">${show("חֲמֵשׁ עֶשְׂרֵה דַּקּוֹת")}</div><div class="hp-ch ok">${show("שָׁעָה שְׁלֵמָה")}</div><div class="hp-ch">${show("שְׁלוֹשׁ שְׁנִיּוֹת")}</div></div><div style="position:absolute;left:0;right:0;bottom:14px;display:flex;gap:10px;justify-content:center;align-items:center"><span style="background:#fff;border-radius:30px;padding:5px 14px;display:flex;align-items:center;gap:6px;font-weight:900;font-size:19px">${STAR}${show("כּוֹכָב")}</span><span style="background:#fff;border-radius:30px;padding:5px 14px;display:flex;align-items:center;gap:6px;font-weight:900;font-size:19px">${COIN} 3+</span></div>`,h:"עוֹנִים עַל שְׁאֵלָה",p:"בְּלִי רֶמֶז מְקַבְּלִים כּוֹכָב וְעוֹד 3 מַטְבְּעוֹת"},
+   {st:`<div class="hp-pg"><div class="hp-tx">${show("כַּמָּה זְמַן יֵשׁ לַחְקוֹר?")}</div><div style="margin-top:12px;display:flex;gap:4px;justify-content:center;direction:rtl">${wb}</div></div><div style="position:absolute;left:50%;transform:translateX(-50%);bottom:22px;background:#a855f7;border:3px solid #182036;border-radius:30px;padding:7px 20px;display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;color:#fff;box-shadow:0 4px 0 #182036">${BULB}${show("רֶמֶז")} (2)</div>`,h:"תָּקוּעִים? יֵשׁ רֶמֶז",p:"יִתְגַּלּוּ עוֹד אוֹתִיּוֹת. עִם רֶמֶז אֵין כּוֹכָב"},
+   {st:`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><div style="background:#fff;border:3px solid #182036;border-radius:30px;padding:6px 18px;font-weight:900;font-size:19px">${show("פָּאס הַהַרְפַּתְקָן")}</div><div style="display:flex;gap:6px;direction:rtl">${[1,1,1,0,0].map(o=>`<span style="width:44px;height:44px;border-radius:50%;border:3px solid #182036;background:${o?"#FACC15":"#fff"};display:flex;align-items:center;justify-content:center">${o?STAR:""}</span>`).join("")}</div>${CUP}</div>`,h:"אוֹסְפִים כּוֹכָבִים",p:"הַכּוֹכָבִים פּוֹתְחִים פְּרָסִים בְּפָּאס הַהַרְפַּתְקָן"}
+  ];
+  popup("");
+  const box=document.querySelector("#popup .pop-box"); box.classList.add("hp-box");
+  let i=0;
+  const draw=()=>{
+    const last=i===steps.length-1, s=steps[i];
+    box.innerHTML=`<div class="hp-top"><span class="hp-chip">${i+1} / ${steps.length}</span>${last?"<span></span>":`<button class="hp-skip" id="hpSkip">${show("דַּלְּגוּ")}</button>`}</div>
+      <div class="hp-stage">${s.st}</div><h2 class="hp-h">${show(s.h)}</h2><p class="hp-p">${show(s.p)}</p>
+      <div class="hp-dots">${steps.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>
+      <button class="hp-btn" id="hpNext">${show(last?"יָאלְלָה, מְשַׂחֲקִים":"הַבָּא")}</button>
+      ${last?`<button class="hp-more" id="hpMore">${show("עוֹד טִיפִּים")}</button>`:""}`;
+    $("hpNext").onclick=()=>{ sfx("click"); if(last) closePopup(); else { i++; draw(); } };
+    if($("hpSkip")) $("hpSkip").onclick=()=>{ sfx("click"); closePopup(); };
+    if($("hpMore")) $("hpMore").onclick=()=>{ sfx("click"); helpTips(); };
+  };
+  draw();
+}
+function helpTips(){
   const items = HELP_ITEMS();
-  popup(`<h1 class="title" style="font-size:34px">❓ ${show("אֵיךְ מְשַׂחֲקִים?")}</h1><ul class="help-list" style="text-align:right">${items.map(([ic,t])=>`<li><span class="ic">${ic}</span><span>${show(t)}</span></li>`).join("")}</ul>`);
+  popup(`<h1 class="title" style="font-size:34px">${show("עוֹד טִיפִּים")}</h1><ul class="help-list" style="text-align:right">${items.map(([ic,t])=>`<li><span class="ic">${ic}</span><span>${show(t)}</span></li>`).join("")}</ul>`);
 }
 function HELP_ITEMS(){ return [
     ["📖","קוֹרְאִים אֶת הַסִּיפּוּר וּבוֹחֲרִים מָה לַעֲשׂוֹת. כָּל בְּחִירָה מוֹבִילָה לְמָקוֹם אַחֵר!"],
@@ -3887,7 +4090,7 @@ function HELP_ITEMS(){ return [
     ["⭐","עַל תְּשׁוּבָה נְכוֹנָה בְּלִי רֶמֶז מְקַבְּלִים כּוֹכָב, וְעוֹד 3 מַטְבְּעוֹת!"],
     ["💡","תָּקוּעַ בִּשְׁאֵלָה? לְחַץ עַל רֶמֶז, וְיִתְגַּלּוּ עוֹד אוֹתִיּוֹת. אֲבָל עִם רֶמֶז לֹא מְקַבְּלִים כּוֹכָב."],
     ["👆","לֹא מַצְלִיחַ לִקְרוֹא מִילָּה? לְחַץ עָלֶיהָ, וְהִיא תִּפָּתַח בְּגָדוֹל, עִם נִיקּוּד וְאוֹת אַחַר אוֹת."],
-    ["🏆","בְּכָל סִיפּוּר אֶפְשָׁר לְקַבֵּל פְּרָס מְיוּחָד, כּוֹבַע, חוּלְצָה אוֹ חַיַּת מַחְמָד, אִם עוֹנִים נָכוֹן עַל כָּל הַשְּׁאֵלוֹת בְּלִי רֶמֶז."],
+    ["🏆","הַכּוֹכָבִים שֶׁאוֹסְפִים בַּסִּיפּוּרִים פּוֹתְחִים פְּרָסִים בְּפָּאס הַהַרְפַּתְקָן."],
     [SHOP_ICON,"בַּחֲנוּת קוֹנִים לַדְּמוּת בְּגָדִים, כּוֹבָעִים וְחַיּוֹת, עִם הַמַּטְבְּעוֹת."],
     ["💾","יָצָאתָ בָּאֶמְצַע? הַמִּשְׂחָק שׁוֹמֵר, וּבַתַּפְרִיט אֶפְשָׁר לְהַמְשִׁיךְ מֵאֵיפֹה שֶׁעָצַרְתָּ."],
     ["💪","רוֹצֶה אֶתְגָּר? כַּבֵּה אֶת הַנִּיקּוּד לְמַעְלָה!"]
@@ -3900,7 +4103,7 @@ function help(){
     ["⭐","עַל תְּשׁוּבָה נְכוֹנָה בְּלִי רֶמֶז מְקַבְּלִים כּוֹכָב, וְעוֹד 3 מַטְבְּעוֹת! בְּכָל סִיפּוּר יֵשׁ 3 כּוֹכָבִים."],
     ["💡","תָּקוּעַ? הָרֶמֶז מַרְאֶה אֶת הָאוֹת הָרִאשׁוֹנָה וְכַמָּה אוֹתִיּוֹת יֵשׁ. אֲבָל עִם רֶמֶז לֹא מְקַבְּלִים כּוֹכָב."],
     ["🔊","לֹא מַצְלִיחַ לִקְרוֹא מִילָּה? לְחַץ עָלֶיהָ וְתִשְׁמַע אוֹתָהּ. יֵשׁ רַק 5 עֶזְרוֹת בְּכָל סִיפּוּר!"],
-    ["🏆","בְּכָל סִיפּוּר אֶפְשָׁר לְקַבֵּל פְּרָס מְיוּחָד, כּוֹבַע מֵהַסִּיפּוּר, אִם עוֹנִים נָכוֹן עַל כָּל הַשְּׁאֵלוֹת בְּלִי רֶמֶז."],
+    ["🏆","הַכּוֹכָבִים שֶׁאוֹסְפִים בַּסִּיפּוּרִים פּוֹתְחִים פְּרָסִים בְּפָּאס הַהַרְפַּתְקָן."],
     [SHOP_ICON,"בַּחֲנוּת קוֹנִים לַדְּמוּת כּוֹבָעִים, חוּלְצוֹת, מִשְׁקָפַיִים וְחַיּוֹת – עִם הַמַּטְבְּעוֹת."],
     ["➡️","חָזוֹר – לָעַמּוּד הַקּוֹדֵם. 🔄 – הַסִּיפּוּר מֵהַהַתְחָלָה. 🏠 – הַתַּפְרִיט."],
     ["💾","יָצָאתָ בָּאֶמְצַע? הַמִּשְׂחָק שׁוֹמֵר! בַּתַּפְרִיט לוֹחֲצִים ״לְהַמְשִׁיךְ מֵאֵיפֹה שֶׁעָצַרְתָּ״."],
